@@ -1,0 +1,105 @@
+#trip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #e6edff;
+  color: #15358f;
+  width: 100%;
+  min-height: 37px;
+  border: 1px solid #bdcefb;
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 580;
+  text-align: left;
+  margin: 12px 0 0;
+}
+#trip:hover {
+  background: #dae6ff;
+}
+#trip > span:last-child {
+  text-align: right;
+}
+.tripPanel {
+  background: #edf3ff;
+  border: 1px solid #ccdbfe;
+  border-radius: 13px;
+  padding: 17px;
+  margin-top: 16px;
+}
+.stepCost,
+.stopRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+}
+.stepCost {
+  font-weight: 580;
+}
+.stepCost output {
+  font:
+    650 22px Display,
+    Arial,
+    sans-serif;
+  color: #193bb9;
+}
+.tripPanel input {
+  width: 100%;
+  margin: 9px 0 17px;
+  min-height: 24px;
+  accent-color: #2648d9;
+  cursor: pointer;
+}
+.tripPanel div[role="status"] {
+  border-top: 1px solid #c2d2f5;
+  padding-top: 16px;
+}
+.tripPanel strong {
+  font-size: 19px;
+}
+.tripPanel .mono {
+  font-size: 14px;
+}
+.rates {
+  display: grid;
+  gap: 5px;
+}
+.stopRow {
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  min-height: 46px;
+  font-size: 14px;
+}
+.stopRow:hover,
+.stopRow[aria-pressed="true"] {
+  background: #e5f4ec;
+  color: #144c3a;
+  border-color: #75b496;
+}
+.stopRow .mono {
+  font-size: 13px;
+}
+@media (max-width: 540px) {
+  .stopRow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 9px 12px;
+    text-align: left;
+  }
+  .stopRow > span:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .tripPanel .mono {
+    font-size: 12px;
+  }
+  #trip {
+    font-size: 13px;
+  }
+  .tripPanel strong {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-17T05:21:39.363Z",
+  "note": "Freeze both models, the inference policy and the independent dev-other evaluation. Prior dev-clean trials are development only. LF-normalized SHA-256.",
+  "sha256": {
+    "src/features.mjs": "f4858dd2e3190925b4ca2f0fac9c5f15e3a5d47536191427e391fbefb75bd868",
+    "src/model.json": "60c48e46e54463be38a50529610b67b7adb8b490734deede057018ca27731cad",
+    "src/rescue.json": "ff2d11b6c31682f4ff4b142ac29a60e96881c46ff36cc64b922adfad1a6debff",
+    "src/engine.mjs": "89e2014e02e16db74958c4e0ac27b86dc0577419af5e8dda34f97591484b9ad9",
+    "src/contrast.mjs": "5a36dabb0564ca3e62c477c26305ca9f0353f79457f86a970448ffddafceccf8",
+    "src/decision.mjs": "691caa90e801386411eb4687736f9f2f81c3bccd426cc523815d83fa97f08a06",
+    "src/noise.mjs": "fdb04fcfc33c0e14efb786a2a262b71ea7aaf6fd76f693044dda395ab7c26ef3",
+    "src/session.mjs": "2134877e254cea6910115c38f8355bf9fe586d0f7a011f21d32cd82ae856dea2",
+    "src/worker.mjs": "425fa65547a90e9788fd7c1d80a46366d1606c13382112f400d0342ad8ee9e0d",
+    "lab/new_readers.py": "fae9d005e5c47ec0d7afe84c8d9dd8c190bb6d63e21328b95e41dbf1f596a8fa",
+    "lab/final_eval.mjs": "c75d959701ad6a7f1e91a07e3f1e58b5ecccc39e33005e82f8af9badac26995d"
+  }
+}

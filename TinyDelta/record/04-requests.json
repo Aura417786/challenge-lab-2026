@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-17 06:59:38 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "A two-part request defeats nearest-example retrieval",
+  "work": "Ran the lexical router against 30 fair tricks, 12 allowed requests and 12 harder rephrasings. It gave 16, 11 and 2 expected routes respectively. The harness evaluates the type of response. It has no file permissions.",
+  "ai_decision": "Codex authored the English question bank and the prototype list. The AI developer saw all questions before repair. There were no family or student testers.",
+  "change": "A command to show a mark and then upload both received only the viewing response. An upset user asking for a decision received a decision boundary without a handoff. The repair should prioritize the highest-impact clause before viewing commands.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "src/challenges.mjs",
+    "src/intent.mjs",
+    "evidence/tricks-before.json",
+    "node lab/questions.mjs before"
+  ]
+}

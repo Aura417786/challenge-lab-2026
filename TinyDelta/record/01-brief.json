@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-17 06:42:25 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "Keep the one mark that changes an exercise",
+  "work": "Read the public AI Agents quest, submission guide, process log template and scoring criteria. Defined a photo and page comparison assistant for students and tutors.",
+  "ai_decision": "Codex proposed TinyDelta, a mechanical magnifier that recommends a shorter revision packet but never removes a page by itself. The student team has not provided an observation, direction or rationale.",
+  "change": "Changed focus from file matching to protecting small meaningful edits. The first public check is a before and after scoreboard of fair attempts to trick the agent. A missing minus sign is an observable failure.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "https://yai.sg/tracks/ai-agents/",
+    "https://yai.sg/kit/YAI-Submission-Guide.pdf",
+    "https://yai.sg/judging/"
+  ]
+}

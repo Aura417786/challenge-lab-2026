@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Replay 72 instrumented reservations to see why a successful agent can still charge twice."
+    />
+    <meta name="theme-color" content="#f7f5ed" />
+    <title>OncePress | The double debit</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23162249' rx='6'/%3E%3Cpath d='M9 7h19v18H9z' fill='%23fc6449'/%3E%3Cpath d='M14 14h17v18H14z' fill='%23fff1dd'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./press.css" />
+    <script type="module" src="./press.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#experiment">Skip to trace comparison</a>
+    <header>
+      <a class="brand" href="#top" aria-label="OncePress home"
+        ><svg width="42" height="40" aria-hidden="true" viewBox="0 0 42 40">
+          <path fill="#f2634f" d="M1 1h25v25H1z" />
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M10 10h28v29H10zM17 17v15h14V17z"
+          />
+          <path fill="currentColor" d="M20 20h8v9h-8z" /></svg
+        >OncePress</a
+      >
+      <span class="tag">Tracing lab <span aria-hidden="true">/</span> 01</span>
+      <nav>
+        <a href="#results">Results</a><a href="#method">Method</a
+        ><a class="source" href="./source.zip" download
+          ><i data-lucide="file-code-2"></i>Source <span>ZIP</span></a
+        >
+      </nav>
+    </header>
+    <main id="top">
+      <div class="hero">
+        <div class="intro">
+          <p class="eyebrow">
+            <span aria-hidden="true"></span>Sentry Python SDK · Local capture
+          </p>
+          <h1 id="title">One order.<br />Two <em>debits.</em></h1>
+          <p id="lead">
+            A print-room agent confirms success. The ledger tells another story.
+            Follow a lost receipt through two recovery policies.
+          </p>
+        </div>
+        <svg
+          viewBox="0 0 410 222"
+          class="art"
+          role="img"
+          aria-label="A two-colour printing press issues two receipts for one reservation"
+        >
+          <defs>
+            <pattern
+              id="dots"
+              width="5"
+              height="5"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="1.5" cy="1.5" r="1.15" fill="#17254a" />
+            </pattern>
+            <pattern
+              id="hatch"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(48)"
+            >
+              <rect width="2.8" height="6" fill="#f2654d" />
+            </pattern>
+            <g id="sheet">
+              <path
+                fill="#fffef5"
+                stroke="currentColor"
+                stroke-width="2.6"
+                d="M0 0h123v126l-9-5-9 5-9-5-9 5-9-5-9 5-9-5-9 5-9-5-9 5-9-5-9 5-8-5-7 5z"
+              />
+              <path
+                fill="currentColor"
+                d="M15 14h36v6H15zm0 13h22v2H15zm0 17h90v3H15zm0 9h55v3H15zm0 11h44v3H15z"
+              />
+              <path
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-dasharray="3 3"
+                d="M15 79h90"
+              />
+              <rect x="15" y="90" width="35" height="15" fill="url(#dots)" />
+              <path
+                stroke="currentColor"
+                stroke-width="3"
+                d="M59 93h47m-47 7h47"
+              />
+              <circle cx="93" cy="23" r="10" fill="#f2654d" />
+            </g>
+          </defs>
+          <path
+            d="M20 44h23m-11-11v23m343 97h23m-11-11v23M116 176h22m-11-11v22M308 15h22m-11-11v22"
+            fill="none"
+            stroke="currentColor"
+          />
+          <path fill="url(#dots)" d="M29 89l199-46v91L29 179z" />
+          <path fill="#f2654d" d="M14 80l194-45 9 8-193 47z" />
+          <path fill="currentColor" d="M38 73l162-37v60L39 133z" />
+          <path fill="#f7f5ed" d="M55 114l129-29v7L55 121z" />
+          <ellipse
+            transform="rotate(-14 198 65)"
+            cx="198"
+            cy="65"
+            rx="18"
+            ry="30"
+            fill="#fffef5"
+            stroke="currentColor"
+            stroke-width="3"
+          />
+          <path fill="url(#hatch)" d="M178 172l167-90 32 76-152 54z" />
+          <g transform="translate(117 68) rotate(-13)"><use href="#sheet" /></g>
+          <g id="extraSheet" transform="translate(231 45) rotate(12)">
+            <use href="#sheet" />
+            <g transform="rotate(-29 77 76)">
+              <rect
+                x="13"
+                y="59"
+                width="118"
+                height="30"
+                fill="#fffef5"
+                stroke="#ce402c"
+                stroke-width="3"
+              />
+              <text
+                x="72"
+                y="80"
+                font-size="17"
+                font-weight="700"
+                fill="#be3926"
+                text-anchor="middle"
+                letter-spacing="1"
+              >
+                DUPLICATE
+              </text>
+            </g>
+          </g>
+          <g
+            id="fine"
+            transform="translate(238 60) rotate(8)"
+            visibility="hidden"
+          >
+            <circle
+              fill="#f7f5ed"
+              stroke="#08795f"
+              stroke-width="5"
+              r="38"
+              cx="44"
+              cy="44"
+            />
+            <path
+              stroke="#08795f"
+              fill="none"
+              stroke-width="9"
+              d="M23 43l13 13 28-29"
+            />
+          </g>
+        </svg>
+      </div>
+      <section id="experiment" aria-label="Interactive experiment">
+        <div class="controls">
+          <div role="group" aria-label="Failure timing" id="fault">
+            <button type="button" value="after" aria-pressed="true">
+              Lost receipt</button
+            ><button type="button" value="before" aria-pressed="false">
+              Lost request</button
+            ><button type="button" value="none" aria-pressed="false">
+              No fault
+            </button>
+          </div>
+          <div class="select">
+            <label for="case">Order</label
+            ><select id="case"></select
+            ><button id="prev" aria-label="Previous order">
+              <i data-lucide="chevron-left"></i></button
+            ><button id="next" aria-label="Next order">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+          <button class="play" id="run">
+            <i data-lucide="play"></i><span>Replay</span>
+          </button>
+        </div>
+        <div class="order">
+          <div id="request"></div>
+          <span class="note" id="speed"></span>
+        </div>
+        <div class="receipts" id="traces"></div>
+        <div class="hint">
+          <span
+            ><i data-lucide="mouse-pointer-click"></i> Select any span to
+            inspect its SDK fields.</span
+          ><span id="scale"></span>
+        </div>
+        <div class="explain" id="diagnosis"></div>
+        <div class="sr" role="status" id="announce"></div>
+      </section>
+      <section id="results">
+        <div class="shead">
+          <div>
+            <p class="eyebrow">Paired experiment</p>
+            <h2>Check the ledger.</h2>
+          </div>
+          <p class="subtitle" id="cohort"></p>
+        </div>
+        <div class="stats">
+          <div class="plot">
+            <h3>Agent time <small>ms</small></h3>
+            <p>
+              Each line joins the same order under both policies. Select a row
+              to replay it.
+            </p>
+            <div id="bars"></div>
+          </div>
+          <div>
+            <div id="table"></div>
+            <p class="detail">
+              Totals across orders, except for the median and 95th percentile.
+              The ledger counts reserved prints. No money changes hands.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="method">
+        <p class="eyebrow">Method &amp; scope</p>
+        <h2>What we measured</h2>
+        <div class="columns">
+          <div>
+            <h3>1 &nbsp; Ask once.</h3>
+            <p>
+              Six synthetic print requests, each repeated twice. A local
+              Qwen3.5-4B extracts ink and quantity into a constrained schema.
+              Every trial starts with its own empty SQLite ledger.
+            </p>
+          </div>
+          <div>
+            <h3>2 &nbsp; Lose one reply.</h3>
+            <p>
+              We inject a timeout before the write, after commit, or never. We
+              alternate which policy runs first. Both see the same approved
+              intent and run sequentially after one model warm-up.
+            </p>
+          </div>
+          <div>
+            <h3>3 &nbsp; Count receipts.</h3>
+            <p>
+              SQLite supplies the actual quota debit. A correct trial needs both
+              a matching extraction and the right final total. The broken policy
+              deliberately replaces the intent on retry. The repair binds one
+              key to one payload.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>How to read the evidence</summary>
+          <p id="origin"></p>
+          <p>
+            This site replays a fixed experiment. The timeline uses serialized
+            Sentry SDK span timestamps. The live Sentry dashboard is outside
+            this capture. Bar widths have a three-pixel minimum so even very
+            short lookups remain visible. The 95th percentile uses nearest rank.
+          </p>
+          <p>
+            The local model has no per-token API charge. Electricity and
+            hardware costs are unmeasured. These paired timings are specific to
+            one warm machine. The injection loses one acknowledgement
+            immediately, with no network wait. The replay cannot establish
+            real-world incident rates or protect external printer hardware.
+          </p>
+        </details>
+        <div class="files">
+          <a href="./replay.json" download
+            ><i data-lucide="download"></i>Download trace data</a
+          ><a href="./source.zip" download
+            ><i data-lucide="file-code-2"></i>Reproduce the study</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>OncePress &nbsp; / &nbsp; MIT</span
+      ><a href="./THIRD_PARTY.txt">Credits</a><a href="#top">Back to top ↑</a>
+    </footer>
+    <dialog id="inspect" aria-labelledby="span-name">
+      <form method="dialog">
+        <button aria-label="Close span details"><i data-lucide="x"></i></button>
+      </form>
+      <p class="eyebrow" id="span-kind"></p>
+      <h2 id="span-name"></h2>
+      <p id="span-meaning"></p>
+      <dl id="fields"></dl>
+      <p class="detail">
+        Visible fields are the public projection of the local SDK capture.
+      </p>
+    </dialog>
+  </body>
+</html>

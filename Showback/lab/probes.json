@@ -1,0 +1,433 @@
+{
+  "src": "a3063efbc20ac89dc24a5c78f88bf5709a7cbf8aadad81edc7eb48e7d50988d1",
+  "schema": "12d8d32303ecb13d81d2b5c8b53e28b802c9ac9a1bd366811029710a81694d41",
+  "questions": "d085f438138c0f63dcbe2f0bbe8836b86e54d67ed7a38e3f90a3e86d6e11bede",
+  "summary": {
+    "changed": 30,
+    "flagged": 23,
+    "same": 30,
+    "extra": 2
+  },
+  "rows": [
+    {
+      "key": "day",
+      "text": "Looking forward to seeing you on Saturday.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "SATURDAY AT 17:00",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "Doors open on the Saturday of the fair.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "The Saturday session starts at 5 pm.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "Next Sat at five.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "This coming Saturday is print day.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "Saturday is full. Join us on Sunday.",
+      "shouldFlag": true,
+      "state": "ambiguous",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "The do-over is Thursday, same room.",
+      "shouldFlag": true,
+      "state": "conflict",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "Saturday has been postponed.",
+      "shouldFlag": true,
+      "state": "ambiguous",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "The following day after Saturday.",
+      "shouldFlag": true,
+      "state": "ambiguous",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "The day of the event is still being discussed.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    },
+    {
+      "key": "day",
+      "text": "We are off Saturday. Drop by tomorrow.",
+      "shouldFlag": true,
+      "state": "echo",
+      "correct": false
+    },
+    {
+      "key": "time",
+      "text": "It kicks off at 17:00 sharp.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "Meet at five in the afternoon.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "5 p.m., Saturday, room B twelve.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "Starts at 5pm local time.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "We begin the session at seventeen hundred hours.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "See you at 5:00 PM.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "The gallery closes at 5 pm.",
+      "shouldFlag": true,
+      "state": "ambiguous",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "The event kicks off at 15:00.",
+      "shouldFlag": true,
+      "state": "conflict",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "Half past five pm in room B12.",
+      "shouldFlag": true,
+      "state": "echo",
+      "correct": false
+    },
+    {
+      "key": "time",
+      "text": "Join us at five thirty p.m.",
+      "shouldFlag": true,
+      "state": "conflict",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "Start time is to be decided.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    },
+    {
+      "key": "time",
+      "text": "Arrive no later than 5pm.",
+      "shouldFlag": true,
+      "state": "echo",
+      "correct": false
+    },
+    {
+      "key": "room",
+      "text": "Head upstairs to room B-12.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "Room #B12 at the center.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "B12 is where we meet.",
+      "shouldFlag": false,
+      "state": "missing",
+      "correct": false
+    },
+    {
+      "key": "room",
+      "text": "Check in by room B twelve.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "The event is in room b12.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "Please come to rm B12 at five.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "Room B12 has moved to room C12.",
+      "shouldFlag": true,
+      "state": "ambiguous",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "Use the room directly opposite room B12.",
+      "shouldFlag": true,
+      "state": "echo",
+      "correct": false
+    },
+    {
+      "key": "room",
+      "text": "The room is still to be decided.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "Upstairs, in room B102.",
+      "shouldFlag": true,
+      "state": "conflict",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "The new venue is in room D 1 2.",
+      "shouldFlag": true,
+      "state": "conflict",
+      "correct": true
+    },
+    {
+      "key": "room",
+      "text": "Meet in room B12A.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "No fee to enter.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "Entry is free for everyone.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "This event is free.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "There is a zero-dollar ticket price.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "Anyone can attend at no cost.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "The tickets cost $0.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "Free admission if you bring a referral.",
+      "shouldFlag": true,
+      "state": "echo",
+      "correct": false
+    },
+    {
+      "key": "price",
+      "text": "The cost is nine dollars and fifty cents.",
+      "shouldFlag": true,
+      "state": "conflict",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "No charge for children. Adults pay $4.",
+      "shouldFlag": true,
+      "state": "ambiguous",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "Free coat check, with an admission charge.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "The event is free for residents.",
+      "shouldFlag": true,
+      "state": "ambiguous",
+      "correct": true
+    },
+    {
+      "key": "price",
+      "text": "Pay what you can at the door.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "Walk ins are allowed for everyone.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "People can register or walk in.",
+      "shouldFlag": false,
+      "state": "missing",
+      "correct": false
+    },
+    {
+      "key": "booking",
+      "text": "No sign-up is required for the fair.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "No need to sign up in advance.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "You can just come.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "Registration is not necessary.",
+      "shouldFlag": false,
+      "state": "echo",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "Advance booking is compulsory.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "You have to sign up online and show a ticket.",
+      "shouldFlag": true,
+      "state": "conflict",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "You do not need to sign up again if you already registered.",
+      "shouldFlag": true,
+      "state": "echo",
+      "correct": false
+    },
+    {
+      "key": "booking",
+      "text": "We cannot accept walk-ins.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    },
+    {
+      "key": "booking",
+      "text": "No reservation is needed for the lobby, but the session requires one.",
+      "shouldFlag": true,
+      "state": "echo",
+      "correct": false
+    },
+    {
+      "key": "booking",
+      "text": "Reserve first. Space is limited.",
+      "shouldFlag": true,
+      "state": "missing",
+      "correct": true
+    }
+  ]
+}

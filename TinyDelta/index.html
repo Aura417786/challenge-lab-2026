@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Compare your revision photos in this tab. A local AI magnifier finds tiny changes. You decide which pages to keep."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='11' fill='%23e54018' width='40' height='40'/%3E%3Cpath d='M8 29 L20 8 32 29 Z' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./delta.css" />
+    <title>TinyDelta · The revision desk</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <header class="mast">
+      <div class="wrap headrow">
+        <a class="brand" href="#desk" aria-label="TinyDelta comparison desk"
+          ><svg
+            viewBox="0 0 54 46"
+            width="49"
+            height="44"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M3 39 20 7l17 32Z" fill="#203354" />
+            <path
+              d="M17 39 34 7l17 32Z"
+              stroke="#e44920"
+              stroke-width="5.4"
+              stroke-linejoin="round"
+            />
+            <path d="M22 36h12" stroke="white" stroke-width="4" /></svg
+          >TinyDelta</a
+        >
+        <nav aria-label="Workspace">
+          <a href="#desk" data-tab="desk" data-short="Desk">Compare</a
+          ><a href="#boss" data-tab="boss" data-short="Boss Check"
+            >Boss Check <span class="spot"></span></a
+          ><a href="#trial" data-tab="trial" data-short="Trial">Time trial</a
+          ><a href="#card" data-tab="card" data-short="Card">Agent card</a
+          ><a href="#lab" data-tab="lab" data-short="Evidence">Evidence</a>
+        </nav>
+        <button id="privacy" class="plain lock">
+          <i data-icon="ShieldCheck"></i>On device
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <section id="desk" class="pane" aria-labelledby="deskname">
+        <div class="desk-title">
+          <div>
+            <h1 id="deskname">Revision desk</h1>
+            <span id="set-name" class="small">Sample sheets</span>
+          </div>
+          <div class="row actions">
+            <button id="load"><i data-icon="FolderOpen"></i>Open pages</button>
+            <button id="review" class="primary">
+              <i data-icon="BookOpenCheck"></i>Review packet
+              <span id="count" class="count"></span>
+            </button>
+          </div>
+        </div>
+        <div class="layout" id="layout">
+          <aside class="rail box" aria-label="Page comparisons">
+            <div class="rail-title">
+              <h2>Pairs</h2>
+              <span class="small" id="pair-count"></span>
+            </div>
+            <div class="progress" aria-hidden="true">
+              <span id="progress"></span>
+            </div>
+            <div id="pairs"></div>
+            <div class="rail-buttons">
+              <button id="rearrange" aria-label="Change pairs" class="quiet">
+                <i data-icon="Shuffle"></i>Change pairs</button
+              ><button id="sample" class="quiet">
+                <i data-icon="RotateCcw"></i>Reset sample
+              </button>
+            </div>
+          </aside>
+          <section class="stage box" aria-label="Compare two pages">
+            <div class="tools">
+              <div class="row page-nav">
+                <button id="prev" class="icon" aria-label="Previous pair">
+                  <i data-icon="ChevronLeft"></i></button
+                ><span id="pair-title" class="mono">PAIR 01</span
+                ><button id="next" class="icon" aria-label="Next pair">
+                  <i data-icon="ChevronRight"></i>
+                </button>
+              </div>
+              <div class="row stage-controls">
+                <button
+                  id="mark"
+                  aria-label="Mark the difference"
+                  aria-pressed="true"
+                  title="Show the marker"
+                >
+                  <i data-icon="Scan"></i><span>Mark</span>
+                </button>
+                <button
+                  id="blink"
+                  aria-pressed="false"
+                  title="Alternate aligned pages"
+                >
+                  <i data-icon="Layers2"></i>Blink
+                </button>
+                <button
+                  id="larger"
+                  class="icon"
+                  aria-label="Open magnified view"
+                >
+                  <i data-icon="Maximize2"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mat" id="mat">
+              <div id="spread"></div>
+              <div id="instruction">
+                Select a point on a page to move the lens
+              </div>
+            </div>
+            <div class="lens" id="lens">
+              <div class="lens-top">
+                <span class="mono"
+                  ><i data-icon="ScanSearch"></i
+                  ><span id="lens-label">DETAIL</span></span
+                >
+                <div class="row">
+                  <button class="icon" id="out" aria-label="Zoom out">
+                    <i data-icon="Minus"></i>
+                  </button>
+                  <span id="zoom" class="mono"></span>
+                  <button class="icon" id="in" aria-label="Zoom in">
+                    <i data-icon="Plus"></i>
+                  </button>
+                  <button
+                    class="icon"
+                    id="auto"
+                    aria-label="Back to the detected spot"
+                    title="Centre on the detected spot"
+                  >
+                    <i data-icon="LocateFixed"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="crops" id="crops"></div>
+            </div>
+          </section>
+          <aside class="assistant box" aria-label="Delta, the AI reviewer">
+            <div class="agent-heading">
+              <button class="agent-name plain" id="open-card">
+                <span id="mini"></span
+                ><span
+                  ><b>Delta</b> <span class="tag">AI</span
+                  ><span class="job">Page reviewer</span></span
+                >
+              </button>
+              <button
+                class="plain icon"
+                id="details"
+                aria-label="See comparison measurements"
+                title="See measurements"
+              >
+                <i data-icon="ChartNoAxesCombined"></i>
+              </button>
+            </div>
+            <div class="ai-result" id="ai-result" aria-live="polite"></div>
+            <div class="shortcuts" id="shortcuts">
+              <button data-q="Where is the change?">Find it</button
+              ><button data-q="Explain the evidence">Why?</button
+              ><button data-q="Show another mark">Next spot</button>
+            </div>
+            <form class="ask" id="ask">
+              <label class="sr" for="query">Ask Delta a question</label
+              ><input
+                type="text"
+                id="query"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="280"
+                placeholder="Ask about these pages…"
+                required
+              /><button class="icon" aria-label="Ask">
+                <i data-icon="ArrowUp"></i>
+              </button>
+            </form>
+            <div class="verdict">
+              <div class="row between">
+                <h2>Your choice</h2>
+                <button class="quiet" id="undo">
+                  <i data-icon="Undo2"></i>Undo
+                </button>
+              </div>
+              <div id="choices">
+                <button data-choice="both">
+                  <i data-icon="CopyCheck"></i>Keep both
+                </button>
+                <button data-choice="A">Only A</button
+                ><button data-choice="B">Only B</button>
+              </div>
+              <p id="saved" class="help">
+                Unreviewed pages stay in the packet.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <p id="standing" class="standing">
+          <span>I'm an AI, not a person. A person decides.</span
+          ><button class="quiet" id="tips">
+            <i data-icon="Keyboard"></i>Keys & tips
+          </button>
+        </p>
+      </section>
+      <section
+        class="pane"
+        id="boss"
+        aria-label="Trick-test scoreboard"
+        hidden
+      ></section>
+      <section
+        class="pane"
+        id="trial"
+        aria-label="Timed comparison exercise"
+        hidden
+      ></section>
+      <section class="pane" id="card" aria-label="Agent card" hidden></section>
+      <section
+        class="pane"
+        id="lab"
+        aria-label="Evidence and methods"
+        hidden
+      ></section>
+    </main>
+    <footer class="wrap">
+      <span>TinyDelta &nbsp; · &nbsp; Local comparison in your browser</span
+      ><span
+        ><a href="#lab">Tests & credits</a
+        ><a href="./source.zip" download="TinyDelta-source.zip"
+          >Download source</a
+        ></span
+      >
+    </footer>
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <div class="modal-top">
+        <h2 id="dialog-title"></h2>
+        <button id="x" class="icon plain" aria-label="Close">
+          <i data-icon="X"></i>
+        </button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div class="notice" id="toast" role="status" hidden></div>
+    <script type="module" src="./delta.js"></script>
+  </body>
+</html>

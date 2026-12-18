@@ -1,0 +1,9 @@
+{
+  "when": "2026-12-17T07:43:31.717Z",
+  "sha256": {
+    "lab/spot.mjs": "55d802a665b014d9be9348537d49064736cd2ff5e6a76c472af2a16b2b579823",
+    "src/spot.mjs": "27f49c87dec801e1068efe3ef86762c8a94fda05180e5447eb7923a6c736a003",
+    "lab/field2.py": "eaba64deca81195369337b2dec66730078fa80dcacdb8d476613132552524c0b",
+    "lab/spot-synthetic.mjs": "b0f09990f6ef492c42d8aadaf0d7f30faae27f6fa4c4fe729514bea959332484"
+  }
+}

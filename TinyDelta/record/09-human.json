@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-17 07:52:33 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "Verify that people retain control",
+  "work": "Reopened a seven-page export, changed pairings, undid an exclusion, selected pages of a longer PDF, declined a damaged file and verified the editable text veto. Checked that a typed instruction cannot change a choice. Ran the 12-pair timed interaction with a software driver to check the controls.",
+  "ai_decision": "Codex chose a paired manual and assisted trial with randomized order. Two thousand schedule seeds passed balance checks. The development team has no independent participant results. A browser driver never counts as a student or a field trial.",
+  "change": "An early display left blank cells in the before and after chart and undersized targets on phones. The revised cells include two bands per question with numbers. The automated accessibility scan reported no violations across 14 desktop and phone views. Testing with assistive technology users is still needed.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "src/protocol.mjs",
+    "src/questions.mjs",
+    "src/desk.mjs",
+    "test/protocol.test.mjs",
+    "evidence/browser-check.json"
+  ]
+}

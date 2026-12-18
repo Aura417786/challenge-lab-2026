@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-17 06:50:23 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "A thumbnail can hide a meaningful change",
+  "work": "Wrote a failing registration test, then a multiscale affine registration and local residual detector. Verified translation, a missing stroke and malformed input. Ran 24 paired synthetic smoke trials.",
+  "ai_decision": "The AI developer chose an interpretable thumbnail similarity baseline and retained its wrong predictions. It reached 12/24. On nine of the twelve changed examples the first local marker was within 30 normalized pixels.",
+  "change": "Added paired perturbations. The changed image and unchanged control now share a camera transformation. Lighting cannot be used as an easy shortcut to the label. A high similarity must not decide what goes into a packet.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "test/vision.test.mjs",
+    "src/align.mjs",
+    "src/measure.mjs",
+    "lab/generate.mjs",
+    "node lab/generate.mjs smoke"
+  ]
+}

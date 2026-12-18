@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-17 08:03:32 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "Check the offline copy and the study protocol",
+  "work": "Replayed the complete PDF, photo, question, review and timed trial workflow in a browser with the network disabled. Recorded a captioned walkthrough, including a failed request. Added a paired analysis script and tried it on simulated inputs.",
+  "ai_decision": "The first offline build used a main-thread PDF decoder. A direct module worker then stalled on a local file. Codex changed the standalone route to a bundled classic worker with a startup check and a fallback. Two separate workers were visible after opening a PDF.",
+  "change": "A timed test needs to count missed changes first. The analysis now reconstructs the exact assignments from each seed and rejects inconsistent records. It summarizes order effects and interruptions separately. A scripted browser run cannot establish how a person performs.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "src/files.mjs",
+    "lab/pilot.mjs",
+    "test/pilot.test.mjs",
+    "lab/METHOD.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-17 07:49:40 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "Look at the border errors in a new layout",
+  "work": "The fixed model flagged 539/540 new worksheet edits, returned one for review and suggested no edited page as a repeat. Its first marker hit 534/540. A separate slide layout exposed a flaw. Chapter 1 gave 56/85 first hits.",
+  "ai_decision": "Codex reduced the weight of camera borders for a separate lens and checked whether a mark had a local ink counterpart. Chapter 1 then reached 76/85. Because those examples had been inspected, the lens code was frozen before loading Chapter 2. Neither score threshold nor classification was re-fitted.",
+  "change": "On 96 new Chapter 2 backgrounds the first spot improved from 58 to 86 hits. Ten misses are retained. These are controlled additions to rendered public lecture slides. Human usefulness remains untested.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "evidence/benchmarks.json",
+    "evidence/spot-freeze.json",
+    "evidence/spot-independent.json",
+    "lab/spot.mjs",
+    "https://www.openintro.org/book/os/"
+  ]
+}

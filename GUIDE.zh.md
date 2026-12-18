@@ -1,0 +1,16 @@
+# 作品试用指南
+
+每一项都能直接体验。选一条具体操作，再看结果和复现代码。所有作品均使用了 AI 辅助开发，表中列出了验证范围。
+
+| 现场问题 | 动手试一次 | 核查依据 |
+| --- | --- | --- |
+| [Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) 能否把物件装进一张纸折出的盒子 | 输入三边尺寸，调松紧，比较带盖盒和抽屉盒的展开图 | [几何测试](Foldwell) 用固定随机种子测了 4,800 组参数。纸张厚度和打印缩放仍需实测 |
+| [Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/) 字幕越播越慢怎么办 | 选择漂移样例，听一个片段，对照修复前后再确认 | [评估记录](Slipcut) 使用未参与训练的 33 位朗读者。误差来自人为加入的受控偏移 |
+| [Jetloom 9](https://jetloom-nine.huafeihua560.chatgpt.site/lab.html#finish) 胜负是哪一刻改变的 | 只改一次按键时长，再看终点和倒数三道门 | [独立项目](https://github.com/Aura417786/jetloom) 包含逐帧复算、测试、展台手册和工具使用说明 |
+| [PlotDuet](https://plotduet-listen.huafeihua560.chatgpt.site/) 只靠声音能找到曲线交叉点吗 | 先听两条发电量曲线，再用键盘核对相邻年份 | [能源数据与声音映射](PlotDuet) 可复算，尚未进行真人听辨实验 |
+| [OncePress](https://oncepress-trace-lab.huafeihua560.chatgpt.site/) 打印机为什么多打了一份 | 看一次丢失回执如何触发额外动作，按时间顺序查看两条执行记录 | [本地实验](OncePress) 记录了 72 次智能体试验。Sentry 事件保留在本机 |
+| [Showback](https://showback-review.huafeihua560.chatgpt.site/) 通知里的教室号有没有变 | 盲读后揭示原文，再逐项核对地点和时间 | [适配器和验证条件](Showback) 使用模拟上游。手语效果需要真实使用者验证 |
+| [Prop Relay](https://prop-relay-stage.huafeihua560.chatgpt.site/) 两家剧院如何凑齐一台戏的道具 | 预算设为 50 美元，授权查询第二家库存，摆放并查收据 | [双站实验](PropRelay) 可查看交换的数据和失败记录，未通过完整的主办方公网测试 |
+| [TinyDelta](https://tiny-delta-desk.huafeihua560.chatgpt.site/) 两页讲义只差一个符号怎么办 | 保留正负号有区别的两页，删除真正的重复页，再撤销 | [技术材料](TinyDelta) 区分模拟修改、真实课件和漏检，尚无学生实地使用证据 |
+
+[返回英文首页](README.md) · [各独立源包的校验值](SOURCES.md)

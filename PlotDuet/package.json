@@ -1,0 +1,19 @@
+{
+  "name": "plotduet",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "lucide": "1.93.0",
+    "papaparse": "5.7.2"
+  }
+}

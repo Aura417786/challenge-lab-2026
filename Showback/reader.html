@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; style-src 'unsafe-inline'; media-src data:; script-src 'sha256-__DIGEST__'">
+<title>Independent reading · Showback</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1230px;margin:auto;padding:24px;background:#fcfaf4;color:#202721;font:17px/1.42 system-ui,sans-serif}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #b5b7a8}
+header strong{font:600 30px Georgia,serif}
+header span{font:14px monospace}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr);gap:4vw;margin:32px 0}
+h1,h2,p{margin:0 0 12px}
+h1,h2{font:500 clamp(27px,3.8vw,45px)/1 Georgia,serif;letter-spacing:-.025em}
+video{max-height:425px;width:100%;background:#162622;border-radius:12px}
+#demo{padding:24px;border:1px dashed #614599;border-radius:12px;background:#eee9ff;margin-top:24px}
+#sample{font:26px/1.4 Georgia,serif;margin-top:18px}
+label,legend,button{font-size:15px;font-weight:650}
+label{display:block;margin-top:6px}
+select,input:not([type=radio]),textarea,button{background:#fff;color:#18231d;border:1px solid #737669;border-radius:7px;padding:10px;min-height:45px;font:inherit}
+input,select,textarea{max-width:100%}
+button{font-weight:650;cursor:pointer}
+button[type=submit]{background:#214c38;color:white;padding:12px 21px;margin-top:15px;width:100%}
+form{min-width:0}
+form select,form input:not([type=radio]),textarea{width:100%;display:block;margin-top:6px}
+form>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form>div label:last-child{grid-column:1/-1}
+fieldset{margin:12px 0;border:1px solid #7b8278;border-radius:8px}
+aside{margin:22px 0;background:#edf3e8;padding:16px;border-radius:9px;font-size:15px}
+:focus-visible{outline:3px solid #7143d2;outline-offset:2px}
+#reading{align-self:start;position:sticky;top:25px}
+#status,#warn{margin-top:13px;color:#304625;font-weight:600}
+[hidden]{display:none}
+@media(max-width:850px){main{grid-template-columns:1fr}#reading{position:static}body{padding:18px}}
+@media(max-width:480px){form>div{grid-template-columns:1fr}form>div label:last-child{grid-column:auto}}
+</style></head>
+<body>
+<header><strong>Showback</strong><span id="version"></span></header>
+<main>
+<div id="reading">
+<h1>Take a first look.</h1>
+<p id="info">What did the signed notice tell you? Replay at your own pace. No source text or machine reading is shown.</p>
+<div id="media" hidden>
+<video id="v" controls muted playsinline loop aria-label="Signed notice for independent review"></video>
+<section><button id="again">Play from start</button><label>Speed <select id="speed"><option value="1">1×</option><option value="0.75">0.75×</option><option value="0.5">0.5×</option></select></label></section>
+</div>
+<div id="demo" hidden><strong>Practice only · No ASL footage</strong><p id="sample"></p></div>
+<aside>This file works offline. Leave any uncertain field blank. A reply contains your answers, comment and a random copy reference. No name, recording or account is required. Only return the file to the person who invited you. You can stop at any time.</aside>
+</div>
+<form id="reply" autocomplete="off">
+<h2>What came through?</h2>
+<p>Missing details matter too. This is feedback on the notice, never a test of you.</p>
+<div>
+<label>Day<select id="day" name="day"><option value="">Unclear</option></select></label>
+<label>Start time<input type="time" name="time"></label>
+<label>Room code<input id="room" name="room" placeholder="Letter and/or digits" pattern="[A-Z]?[0-9]{1,3}" maxlength="4"></label>
+<label>Admission in USD<input type="number" name="price" min="0" max="99" placeholder="0 for free"></label>
+<label>Sign-up<select name="booking"><option value="">Unclear</option><option value="open">Optional or walk in</option><option value="required">Required</option></select></label>
+</div>
+<label>What was the event about? What should change?<textarea name="note" rows="3" maxlength="480" placeholder="Optional. Please omit personal details."></textarea></label>
+<fieldset><legend>Your recommendation</legend>
+<label><input type="radio" name="decision" value="revise" checked> Please revise or clarify</label>
+<label><input type="radio" name="decision" value="read"> Return my reading for comparison</label></fieldset>
+<button type="submit">Save reply file</button>
+<p id="warn" role="status"></p>
+</form></main>
+<script type="application/json" id="envelope">__ENVELOPE__</script>
+<script>__CODE__</script></body></html>

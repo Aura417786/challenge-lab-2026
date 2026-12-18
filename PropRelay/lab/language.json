@@ -1,0 +1,427 @@
+{
+  "model": "eea59ec13b1d66911efa4a49d4b647f51fcb258be72518ec6922d6d42bb9461f",
+  "correct": 59,
+  "total": 70,
+  "rows": [
+    {
+      "goal": "plan",
+      "input": "Price of this package?",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "Give me the current selection.",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "What am I taking?",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "Show me our packing diagram.",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "How many kits fit here?",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "What is the selected set?",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "What goes in the hatchback?",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "What is my total?",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "Recap this run.",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "plan",
+      "input": "Please explain the plan.",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "Any telephones free?",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "Which lamp can I pick?",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "Which seats are currently out?",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "List the remaining objects.",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "Do we still have luggage?",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "Show available props.",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "List all the lights.",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "Find a suitcase.",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "Chairs for these days?",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "stock",
+      "input": "What do we have on the shelf?",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "Most budget friendly option?",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "Can you trim rental costs?",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "Please get the least costly one.",
+      "intent": "other",
+      "uncertain": true
+    },
+    {
+      "goal": "cheap",
+      "input": "Cut down the fee.",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "I want to spend less.",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "The cheapest one, please.",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "Drop our cost.",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "What is your lowest total?",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "As little money as possible.",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "cheap",
+      "input": "Low price first.",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "Keep the total kg down.",
+      "intent": "other",
+      "uncertain": true
+    },
+    {
+      "goal": "light",
+      "input": "Too heavy for me.",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "Choose by weight.",
+      "intent": "light",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "Use the minimum payload.",
+      "intent": "light",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "Which option weighs the least?",
+      "intent": "light",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "Help us carry fewer kilos.",
+      "intent": "light",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "Anything more lightweight?",
+      "intent": "light",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "Can you shave off some weight?",
+      "intent": "light",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "I need a lighter kit.",
+      "intent": "light",
+      "uncertain": false
+    },
+    {
+      "goal": "light",
+      "input": "Mass matters more than price.",
+      "intent": "cheap",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "See what Lantern has.",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "Check stock next door.",
+      "intent": "other",
+      "uncertain": true
+    },
+    {
+      "goal": "partner",
+      "input": "Include the loft inventory.",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "How about the other stage?",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "Use a second source.",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "Look in both prop rooms.",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "Please try the partner shelf.",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "Connect another library.",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "Expand the search to both theatres.",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "partner",
+      "input": "Try our neighbors too.",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Can you reserve these pieces?",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Please book the items shown.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Hold these boxes for my group.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Hold that set for me.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Make a reservation for all four.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Reserve my current props.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Keep the selected kit on hold.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Place this kit on hold.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Put aside this set.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "hold",
+      "input": "Book locally.",
+      "intent": "hold",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "I want a refund.",
+      "intent": "other",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "Can you send email?",
+      "intent": "other",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "When is sunset?",
+      "intent": "other",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "Book me a hotel.",
+      "intent": "other",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "Explain how to use this app.",
+      "intent": "plan",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "Who built the theatre?",
+      "intent": "partner",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "I want to purchase a phone.",
+      "intent": "other",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "Call a taxi.",
+      "intent": "other",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "Discard my catalog.",
+      "intent": "stock",
+      "uncertain": false
+    },
+    {
+      "goal": "other",
+      "input": "Hello there.",
+      "intent": "other",
+      "uncertain": false
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Fix late, drifting and spliced captions with an on-device speech model. Listen, compare and export without uploading a recording."
+    />
+    <meta name="theme-color" content="#131517" />
+    <title>Slipcut · Caption timing studio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c8fe7c'/%3E%3Cpath d='M8 28L16 8h6l-8 20zm10 4L26 12h6l-8 20z' fill='%23131915'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./slip.css" />
+    <script type="module" src="./slip.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to editor</a>
+    <header>
+      <h1>
+        <svg aria-hidden="true" width="35" height="35" viewBox="0 0 40 40">
+          <rect width="40" height="40" rx="9" fill="currentColor" />
+          <path
+            d="M8 28L16 8h6l-8 20zm10 4L26 12h6l-8 20z"
+            fill="#131915"
+          /></svg
+        >Slipcut
+      </h1>
+      <span class="subbrand">Caption timing studio</span>
+      <nav>
+        <span class="local"
+          ><i data-lucide="shield-check"></i>Local processing</span
+        >
+        <button class="plain" id="showProof">
+          <i data-lucide="chart-no-axes-combined"></i>Benchmarks
+        </button>
+        <button class="plain" id="help" aria-label="Help and shortcuts">
+          <i data-lucide="circle-help"></i>
+        </button>
+        <button id="open" class="soft">
+          <i data-lucide="folder-open"></i>Open files
+        </button>
+      </nav>
+    </header>
+    <main id="work">
+      <div id="alert" role="alert" hidden></div>
+      <div class="session">
+        <div class="identity">
+          <div class="cover" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="50">
+              <rect width="64" height="64" fill="#fcc2a9" />
+              <path d="M0 28Q20 1 60 22L64 64H0Z" fill="#bc5b47" />
+              <path d="M0 25L21 22l43 7v11L0 50" fill="#283641" />
+              <path d="M0 34L33 32l31 5v28H0" fill="#162632" />
+              <path
+                d="M14 37L27 33l22 3L37 42H24zM34 29v5m-3-5h7"
+                stroke="#ffe0ad"
+                fill="none"
+                stroke-width="1.5"
+              />
+              <path
+                d="M8 46h39M24 49h22M13 53h20M8 58h33"
+                stroke="#84a7a5"
+                stroke-width="1"
+              />
+              <circle cx="42" cy="13" r="7" fill="#f9f6cd" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="name">The Second Tape</h2>
+            <div class="meta" id="properties">Opening example…</div>
+          </div>
+        </div>
+        <div class="choice">
+          <label for="scenario">Try a timing issue</label
+          ><select id="scenario">
+            <option value="cut">Midway edit</option>
+            <option value="drift">Clock drift</option>
+            <option value="late">Late captions</option>
+            <option value="aligned">Already aligned</option>
+            <option value="wrong">Wrong pairing</option>
+          </select>
+          <button
+            id="restart"
+            class="icon"
+            title="Run again"
+            aria-label="Run again"
+          >
+            <i data-lucide="refresh-cw"></i>
+          </button>
+        </div>
+      </div>
+      <div class="desk" id="desk" aria-busy="true">
+        <div class="left">
+          <section class="panel monitor" aria-labelledby="monitor-title">
+            <div class="monitor-top">
+              <h3 id="monitor-title">
+                <i data-lucide="audio-lines"></i>Listen &amp; compare
+              </h3>
+              <div class="switch" role="group" aria-label="Audition track">
+                <button id="trackA" aria-pressed="false">
+                  A <span>Original</span></button
+                ><button id="trackB" aria-pressed="true">
+                  B <span>Proposed</span>
+                </button>
+              </div>
+            </div>
+            <div id="captionStage">
+              <div class="stageLabel" id="onAir"></div>
+              <div id="line">Checking the source…</div>
+              <div class="now" id="onCue"></div>
+            </div>
+            <div id="timeline" class="timeline">
+              <canvas id="scope" aria-hidden="true"></canvas>
+              <input
+                type="range"
+                id="seek"
+                min="0"
+                max="1000"
+                step="1"
+                value="0"
+                aria-label="Seek audio"
+              />
+              <div class="needle" id="needle"></div>
+            </div>
+            <div class="transport">
+              <div class="row">
+                <button
+                  class="icon"
+                  id="back"
+                  aria-label="Previous cue"
+                  title="Previous cue"
+                >
+                  <i data-lucide="skip-back"></i>
+                </button>
+                <button
+                  id="play"
+                  aria-label="Play"
+                  title="Play or pause (Space)"
+                >
+                  <i data-lucide="play"></i>
+                </button>
+                <button
+                  class="icon"
+                  id="forward"
+                  aria-label="Next cue"
+                  title="Next cue"
+                >
+                  <i data-lucide="skip-forward"></i></button
+                ><output id="clock">00:00.00</output
+                ><span class="end" id="length"></span>
+              </div>
+              <div class="row">
+                <button
+                  class="plain"
+                  id="loop"
+                  aria-pressed="false"
+                  title="Repeat selected caption window"
+                >
+                  <i data-lucide="repeat-1"></i>Loop
+                </button>
+                <div class="volume">
+                  <i data-lucide="volume-2"></i
+                  ><input
+                    id="volume"
+                    aria-label="Volume"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="82"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="panel list" aria-labelledby="cue-title">
+            <div class="list-head">
+              <h3 id="cue-title">
+                Caption review<span class="count" id="count"></span>
+              </h3>
+              <button class="plain" id="undo">
+                <i data-lucide="undo-2"></i>Undo</button
+              ><button class="plain" id="reset">
+                <i data-lucide="history"></i>Reset
+              </button>
+            </div>
+            <div class="labels" aria-hidden="true">
+              <span>No.</span><span>Caption text</span><span>Original</span
+              ><span>New start</span><span>Shift</span><span></span>
+            </div>
+            <div id="cues" tabindex="0" aria-label="Caption rows"></div>
+          </section>
+        </div>
+        <aside class="right">
+          <section class="panel verdict">
+            <div class="kicker">
+              <i data-lucide="scan-line"></i>Timing diagnosis
+            </div>
+            <h3 id="finding">Listening…</h3>
+            <p id="reason">
+              Finding speech, fitting the clock and checking the proposed edit.
+            </p>
+            <div id="solution"></div>
+            <div class="gauge">
+              <div>
+                <span>Speech overlap</span
+                ><button
+                  class="plain"
+                  id="metric"
+                  aria-label="How speech overlap is measured"
+                >
+                  <i data-lucide="info"></i>
+                </button>
+              </div>
+              <div class="compare">
+                <span id="was">…</span><i data-lucide="arrow-right"></i
+                ><b id="is">…</b>
+              </div>
+              <div class="channel"><div id="fill-old"></div></div>
+              <div class="channel"><div id="fill-new"></div></div>
+            </div>
+            <div id="warning" hidden></div>
+            <div class="actions">
+              <button id="apply" class="primary">
+                <i data-lucide="check"></i>Accept timing
+              </button>
+              <button id="export" class="primary" hidden>
+                <i data-lucide="download"></i>Export captions
+              </button>
+              <button class="plain" id="review">
+                <i data-lucide="sliders-horizontal"></i>Edit a cue
+              </button>
+            </div>
+          </section>
+          <section class="panel agents">
+            <div class="list-head">
+              <h3><i data-lucide="workflow"></i>Agent log</h3>
+              <button
+                class="plain"
+                id="trail"
+                aria-label="Inspect all steps"
+                title="Inspect all steps"
+              >
+                <i data-lucide="expand"></i>
+              </button>
+            </div>
+            <div id="tasks"></div>
+            <button class="test" id="interrupt">
+              <i data-lucide="unplug"></i>Test worker interruption
+            </button>
+          </section>
+        </aside>
+      </div>
+      <div class="progress" id="loading" role="status">
+        <span id="stage">Starting the listener…</span
+        ><button id="cancel">Cancel</button>
+      </div>
+      <div class="sr" id="status" role="status"></div>
+      <footer>
+        <span>Slipcut 1.0 &nbsp;·&nbsp; 16 kHz on-device analysis</span
+        ><button class="plain" id="editList">Save edit list</button
+        ><button class="plain" id="loadList">Restore edits</button>
+        <input type="file" id="checkpoint" accept=".json" hidden /><a
+          href="./source.zip"
+          download
+          >Source ZIP <i data-lucide="arrow-down-to-line"></i></a
+        ><a href="./THIRD_PARTY.txt">Credits</a>
+      </footer>
+    </main>
+
+    <dialog id="files" aria-labelledby="openTitle">
+      <div class="modalhead">
+        <h2 id="openTitle">Open a pair</h2>
+        <button data-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p>
+        Choose a dialogue clip with clear pauses and its matching captions.
+        Files stay in this tab. Opening a new pair replaces the current session.
+      </p>
+      <form id="upload">
+        <label
+          >1 &nbsp; Audio or video<input
+            id="audioFile"
+            type="file"
+            accept="audio/*,video/mp4,video/webm"
+            required
+        /></label>
+        <label
+          >2 &nbsp; Plain SRT or WebVTT<input
+            id="srtFile"
+            type="file"
+            accept=".srt,.vtt"
+            required
+        /></label>
+        <p>
+          Use up to 10 minutes, 45 MB and 600 non-overlapping captions. Your
+          browser must support the audio codec. Styling directives and named cue
+          identifiers are unsupported.
+        </p>
+        <p class="error" role="alert"></p>
+        <button class="primary">Find timing issues</button>
+      </form>
+      <div class="below">
+        <a href="./sample.zip" download
+          >Download the example audio and caption files</a
+        >
+      </div>
+    </dialog>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <div class="modalhead">
+        <h2 id="editTitle">Edit cue</h2>
+        <button data-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p id="editing"></p>
+      <form id="change">
+        <div class="twocol">
+          <label>Start<input id="from" /></label
+          ><label>End<input id="until" /></label>
+        </div>
+        <p>
+          Times use hours, minutes, seconds and milliseconds. The caption text
+          stays intact.
+        </p>
+        <p class="error" role="alert"></p>
+        <button class="primary">Keep edit</button>
+      </form>
+    </dialog>
+    <dialog id="download" aria-labelledby="saveTitle">
+      <div class="modalhead">
+        <h2 id="saveTitle">Export captions</h2>
+        <button data-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p id="finalCheck"></p>
+      <div class="twocol">
+        <button class="primary" id="saveSrt">Download .srt</button
+        ><button class="soft" id="saveVtt">Download .vtt</button>
+      </div>
+      <p>
+        These are new files. The source remains untouched. A text-free edit list
+        lets you restore these exact times when you reopen the same pair.
+      </p>
+      <button class="soft" id="saveDecision">Save edit list</button>
+    </dialog>
+    <dialog id="audit" aria-labelledby="auditTitle">
+      <div class="modalhead">
+        <h2 id="auditTitle">Agent log</h2>
+        <button data-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p id="traceHeader"></p>
+      <ol id="trace"></ol>
+      <button class="soft" id="traceSave">Download log</button>
+    </dialog>
+    <dialog id="about" aria-labelledby="aboutTitle">
+      <div class="modalhead">
+        <h2 id="aboutTitle">Listen before you export</h2>
+        <button data-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p>
+        Select a row or scrub the waveform. Play the recording and switch
+        between A and B without moving the playhead. Loop repeats the selected
+        window, including both timings. Use the pencil to adjust individual
+        times. After listening, accept the edit to unlock export.
+      </p>
+      <h3>What counts as evidence?</h3>
+      <p>
+        Reed-48 estimates speech activity every 20 ms. When it cannot support an
+        edit, the coordinator may run Reed-72 on a copy with persistent noise
+        reduced. The player always uses the original recording. Speech overlap
+        measures how well a caption covers the estimated speech. It is twice the
+        estimated speech inside captions divided by all estimated speech plus
+        all caption time. A high value cannot confirm that the words match.
+      </p>
+      <p>
+        The aligner compares a shift of up to eight seconds, a clock rate within
+        six percent of real time, and one abrupt cut. The reviewer requires two
+        internal gaps of 210 ms or more and a 52-point contrast in speech
+        activity. For strong speech inside cues (91% or higher), it allows a
+        40-point contrast. It also checks timing, text, weak cues and competing
+        alignments. A hold blocks automatic acceptance. For indistinct pauses,
+        songs, mismatched dialogue or several edits, use a manual subtitle
+        editor.
+      </p>
+      <p>
+        Use Space to play or pause, A and B to change tracks, and the arrow keys
+        on the timeline to seek. Only your explicit downloads persist.
+      </p>
+    </dialog>
+    <dialog id="proof" aria-labelledby="proofTitle">
+      <div class="modalhead">
+        <h2 id="proofTitle">How well does it work?</h2>
+        <button data-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="evidence"></div>
+      <a href="./source.zip" download
+        >Inspect the benchmark code and measurements</a
+      >
+    </dialog>
+  </body>
+</html>

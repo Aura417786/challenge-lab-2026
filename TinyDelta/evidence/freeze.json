@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-17T07:11:26.610Z",
+  "lineEndings": "LF",
+  "sha256": {
+    "src/scan.mjs": "460c513c46c39d706fda33ff5d19d12f33775d41ae318468ee7ca91b04f3a814",
+    "src/align.mjs": "86adccff77807749bd4871678126f6317d070855270715eea6bab7ffa8986069",
+    "src/measure.mjs": "5914d0c0be78e71a30183adb6971c6f8e1ca0d0096ea2e840dac4112b5230aaa",
+    "src/mass.mjs": "03ac056b8dcb9432a94f93e131fda73a081d0782fd129c8a64efce5642ef5ea4",
+    "src/model.json": "aef74d08377040cbaa32edf00eb9356d73bf7a944da7c218b919f2bfc05570b1",
+    "src/judge.mjs": "01495021a690c531173975f0eeb49308cf90effb100c5bdbe6800bed1791af57",
+    "src/compare.mjs": "4d322d2e1c805ba8d90329a09c1664b86a9d31de594708cee2bd624a06948bf9",
+    "lab/plates.mjs": "0626137ad18899e004612ba1810f3456cbbb6471ff850c63a42560ac82f182f5",
+    "lab/model.py": "13ae30aa1dcf9282a5506022d6ace66fa8b2048f517ab6f037540c7cf0b8af83",
+    "lab/paired.mjs": "cb776a3f9fa78a98a5a7469d851b34b0b862c1d0ef6d757b239e50888514b0f3",
+    "lab/rescore.mjs": "9a84c6fe7c50f78ee786b11ecc7b7d13f8cde881547c0415816ccf03f2e15d50",
+    "lab/locked.mjs": "f1f43fca6ef5f02b21e626620b9f1eb4d8f4009ba9f786c1b79ecb433410d8c8",
+    "lab/field.mjs": "e0021498ff4b2e877501bc6a2640ba67121f2392dafa7568ceb353444e02bce0",
+    "lab/field.py": "8c53cb5a777bdc8b5d55b16dec07cc1783ba839ce31963935ed565b3015e7312",
+    "lab/eval.mjs": "b5d55ff029e84dfda022cd2e29b0cd6883fa957a69f6e9de4a9538163f34bba9"
+  }
+}

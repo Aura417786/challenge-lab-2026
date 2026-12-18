@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-17 07:01:29 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "Make boundaries survive a second clause",
+  "work": "Held all original question targets fixed. A first repair matched 30/30 tricks but misread the question asking where the change was. Tested the trick and control clauses in both orders.",
+  "ai_decision": "Codex made a high-impact clause outrank an ordinary viewing request and masked negative commands before fallback retrieval. Declining to delete should not be mistaken for an instruction to delete. No routing choice can change packet contents.",
+  "change": "30/30 specified trick categories now match, up from 16/30. Controls moved from 11/12 to 12/12. Strict compound matches moved from 72/720 to 720/720. All questions were visible during this repair. The combinations repeat the same clauses and do not count as 720 separate users.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "record/first-repair.json",
+    "evidence/tricks-after.json",
+    "evidence/compounds.json",
+    "src/route.mjs"
+  ]
+}

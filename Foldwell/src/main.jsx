@@ -1,0 +1,170 @@
+import React,{createContext,useContext,useEffect,useState,useRef} from 'react'
+import {createRoot} from 'react-dom/client'
+import {createLibrary,defineComponent,Renderer,useRenderNode} from '@openuidev/react-lang'
+import {z} from 'zod/v4'
+import {BookOpen,Check,ChevronDown,Code2,Download,Files,Link2,PenLine,RefreshCw,Scissors,Undo2,X,CircleAlert,Printer,FolderOpen} from 'lucide-react'
+import {plan,sheets} from './paper.mjs'
+import {infer,program} from './interpret.mjs'
+import {pdfBytes,vectorSheet,cutPlan} from './output.mjs'
+import {Viewer} from './view.jsx'
+import './style.css'
+
+const Studio=createContext(null)
+const initialText='A sliding sleeve for 63 × 88 × 18 mm cards'
+const styles={tray:'Open tray',lid:'Lift-off lid',sleeve:'Slide case'}
+function loadOptions(){
+ const keys=['x','y','z','stock','gap','style','paper']
+ try{
+  const pairs=new URLSearchParams(location.hash.slice(1))
+  const v=Object.fromEntries(keys.map((key,j)=>[key,j<5?Number(pairs.get(key)):pairs.get(key)]))
+  v.calibration=50
+  if(![.15,.25,.4,.6].includes(v.stock)||v.gap>5)throw Error()
+  plan(v)
+  return v
+ }catch{return infer(initialText)}
+}
+function Dimension({value,title,which}){
+ const {push}=useContext(Studio)
+ const [valueText,setText]=useState(''+value)
+ useEffect(()=>{setText(String(value))},[value])
+ const min=which==='z'?5:15
+ const good=+valueText>=min&&+valueText<=1000
+ const save=()=>{if(good)push({[which]:Math.round(+valueText*100)/100});else setText(String(value))}
+ return <label>{title}<input type="number" value={valueText} min={min} max={1000} step=".1" aria-invalid={!good} onChange={e=>setText(e.target.value)} onBlur={save} onKeyDown={e=>{if(e.key==='Enter')e.target.blur()}}/></label>
+}
+function Measures({props}){
+ return <section><div className="row"><h3>Object size</h3><small>mm</small></div>
+ <div className="measures">{['Width','Length','Height'].map((title,i)=>{
+ const key='xyz'[i];return <Dimension key={key} value={props[key]} title={title} which={key}/>
+ })}</div></section>
+}
+function Fit({props,mode}){
+ const {push,v,p}=useContext(Studio)
+ const k=props.mm
+ return <div className="fit"><div className="row"><label htmlFor="gap">Clearance</label><strong>{k} mm</strong></div><input id="gap" type="range" min="0" max="5" step=".25" style={{'--fraction':(k*20)+'%'}} value={k} onChange={e=>push({gap:+e.target.value})}/>
+ <div className="hint">{mode==='tray'?'Side gap on all four walls.':mode==='lid'?'Lid depth '+p.parts[1].size[2]+' mm · '+(4*v.stock+1.2).toFixed(1)+' mm extra width':'Wrap length '+ +(p.parts[1].w/p.scale).toFixed(2)+' mm including 10 mm seam'}</div></div>
+}
+function Field({title,options,keyName,now}){
+ const {push}=useContext(Studio)
+ return <label className="select">{title}<span><select value={now} onChange={e=>push({[keyName]:keyName==='stock'?+e.target.value:e.target.value})}>{Object.entries(options).map(([key,val])=><option value={key} key={key}>{val}</option>)}</select><ChevronDown size={16}/></span></label>
+}
+function Gauge({props}){
+ const {push}=useContext(Studio)
+ const [length,set]=useState(String(props.mm))
+ useEffect(()=>set(String(props.mm)),[props.mm])
+ return <details className="gauge">
+ <summary><Printer/> {props.mm===50?'Calibrate a printer':'Print correction ×'+(50/props.mm).toFixed(4)}</summary>
+ <p>Print once at 100%. If the 50 mm line is off, first turn off printer scaling. If it still differs, enter its measured length here.</p>
+ <form onSubmit={e=>{e.preventDefault();push({calibration:+length})}}><label>Measured mm<input aria-label="Measured calibration line" type="number" min="45" max="55" required step=".1" value={length} onChange={e=>set(e.target.value)}/></label>
+ <button className="primary">Apply</button>
+ <button type="button" onClick={()=>{set('50');push({calibration:50})}}>Clear</button></form>
+ <p>Recheck both directions on a test print. Reset for a new printer or a cutter.</p>
+ </details>
+}
+function Repair(){
+ const {push,v}=useContext(Studio)
+ const solutions=[...Object.keys(sheets).filter(paper=>paper!==v.paper).map(paper=>({paper})),...['tray','lid','sleeve'].filter(style=>style!==v.style).map(style=>({style})),{x:v.y,y:v.x}].filter(o=>!plan({...v,...o}).blocked)
+ return <div className="repair" role="alert"><b>Keep the object at full size.</b>
+ {solutions.length?<div>{solutions.slice(0,3).map(o=><button key={JSON.stringify(o)} onClick={()=>push(o)}>{o.paper?'Use '+o.paper:o.style?styles[o.style]:'Turn object'}</button>)}</div>:<p>Even after rotation there is too little printable area. Try a smaller item or a different combination of paper and style.</p>}</div>
+}
+function ShapeIcon({kind}){
+ return <svg width="50" height="34" viewBox="0 0 60 42" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+ <g transform={kind==='sleeve'?'translate(-7 6) scale(.94)':kind==='lid'?'translate(0 5)':'translate(0 0)'}>
+ <path d="M7 19 33 9 53 17 27 28Z" fill="currentColor" fillOpacity=".08"/><path d="M7 19v9l20 9 26-11v-9L27 28Z" fill="var(--bg)"/><path d="M27 28v9M33 9v8l-15 6m15-6 10 4"/>
+ </g>
+ {kind==='lid'&&<path d="M7 11 33 1 53 9v4L27 24 7 15Zm0 0 20 9L53 9M27 24v-4" fill="var(--bg)"/>}
+ {kind==='sleeve'&&<path d="M20 13 37 6 58 15v12L41 34V22L20 13Z M41 22 58 15" fill="var(--bg)"/>}
+ </svg>
+}
+const define=(name,description,fields,component)=>defineComponent({name,description,props:z.object(fields),component})
+const nums={mm:z.number()}
+const parts=[
+ define('Size','Measured object in millimetres',{x:z.number(),y:z.number(),z:z.number()},Measures),
+ ...[['OpenFit','tray'],['LidFit','lid'],['SlideFit','sleeve']].map(([name,mode])=>define(name,'Interactive allowance for '+mode,nums,({props})=><Fit props={props} mode={mode}/>)),
+ define('Cardstock','Paper stock thickness',nums,({props})=><Field title="Stock" now={props.mm} keyName="stock" options={{.15:'0.15 mm',.25:'0.25 mm',.4:'0.40 mm',.6:'0.60 mm'}}/>),
+ define('Paper','Print format',{name:z.string()},({props})=><Field title="Paper" now={props.name} keyName="paper" options={Object.fromEntries(Object.keys(sheets).map(k=>[k,k]))}/>),
+ define('Output','Exact-scale sheet count',{n:z.number()},({props:{n}})=><div className={'fitstatus '+(!n?'bad':'')} role="status">{n?<><Check/>Fits on {n} sheet{n>1?'s':''} at 100%</>:<><CircleAlert/>Too large for this sheet</>}</div>),
+ define('Gauge','Calibrate a physical print with one measured line',nums,Gauge),
+ define('Refit','List only alternatives that print at the measured size',{source:z.string()},Repair)
+]
+const root=define('Workbench','Ordered, editable construction controls',{items:z.array(z.union(parts.map(p=>p.ref)))},function Controls({props}){
+ const render=useRenderNode()
+ return <div className="generated">{render(props.items)}</div>
+})
+const library=createLibrary({root:'Workbench',components:[root,...parts]})
+const examples=['Open parts tray, 110 x 74 x 24 mm','A gift box with a lid, 7 x 5 x 2 cm','A slide case for 84 x 120 x 28 mm photos',initialText]
+function saveFile(bytes,type,name){
+ const url=URL.createObjectURL(new Blob([bytes],{type}))
+ const a=document.createElement('a')
+ a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),15000)
+}
+function Modal({title,children,close}){
+ const ref=useRef(null)
+ useEffect(()=>{ref.current.showModal()},[])
+ return <dialog ref={ref} aria-label={title} onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}>
+ <div className="dialoginner"><div className="row"><h2>{title}</h2><button aria-label="Close" className="round" onClick={close}><X/></button></div>{children}</div></dialog>
+}
+function App(){
+ const [history,setHistory]=useState(()=>[loadOptions()]),v=history.at(-1),p=plan(v)
+ const [modal,setM]=useState(''),[request,requestText]=useState(initialText),[err,setErr]=useState(''),[net,N]=useState(false),[message,msg]=useState('')
+ const code=program(v), cutter=cutPlan(v)
+ const close=()=>{setM('');setErr('')}
+ function push(changes){
+  const next={...v,...changes}
+  if(JSON.stringify(next)!==JSON.stringify(v))setHistory([...history.slice(-50),next])
+ }
+ function make(text){
+  try{
+   const guess=infer(text)
+   push(guess);requestText(text);N(false);close()
+  }catch(e){setErr(e.message)}
+ }
+ const [saving,setSaving]=useState(false)
+ const pdf=async()=>{
+  if(p.blocked||saving)return
+  setSaving(true)
+  try{saveFile(await pdfBytes(p),'application/pdf','Foldwell-'+v.style+'-'+p.paper+'.pdf');msg('PDF ready. Print at 100%.')}catch{msg('Could not prepare the PDF. Please try again.')}
+  finally{setSaving(false)}
+ }
+ useEffect(()=>{if(message){const h=setTimeout(()=>msg(''),3400);return ()=>clearTimeout(h)}},[message])
+ const shareURL=location.href.split('#')[0]+'#'+new URLSearchParams(Object.fromEntries(['x','y','z','stock','gap','style','paper'].map(k=>[k,v[k]])))
+ const share=async()=>{
+  const url=shareURL
+  try{await navigator.clipboard.writeText(url);msg('Design link copied.')}catch{setM('share')}
+ }
+ return <Studio.Provider value={{v,p,push}}>
+ <header><div className="brand"><svg width="37" height="37" viewBox="0 0 40 40" fill="#f15220"><path d="m1 10 19-9 19 9-19 9Z"/><path d="m1 13 17.4 8v17L1 30Z" fill="#c64118"/><path d="M21.5 21 39 13v8L21.5 29Zm0 11L32 27v5l-10.5 6Z"/></svg>Foldwell</div>
+ <nav><button className="guide" onClick={()=>setM('guide')} title="Assembly guide"><BookOpen/><span>How to fold</span></button>
+ <button className="share" onClick={share} aria-label="Copy design link" title="Copy design link"><Link2/></button>
+ <div className="download"><button className="primary" onClick={pdf} disabled={p.blocked||saving}><Download/>{saving?'Preparing…':'Save PDF'}</button><button className="more" aria-label="Export options" onClick={()=>setM('files')}><ChevronDown/></button></div></nav></header>
+ <div className="studio">
+ <aside>
+ <div className="row title"><h1>Box studio</h1><button className="tiny" aria-label="Undo" title="Undo" disabled={history.length<2} onClick={()=>setHistory(history.slice(0,-1))}><Undo2/></button></div>
+ <button className="ask" onClick={()=>setM('prompt')}><PenLine/>Describe your object <span>New</span></button>
+ <div className="styleGroup" role="group" aria-label="Construction">{Object.entries(styles).map(([k,label])=><button key={k} aria-pressed={k===v.style} onClick={()=>push({style:k,unsure:false})}><ShapeIcon kind={k}/>{label}</button>)}</div>
+ {v.unsure&&<div className="consider">I used an open tray. Choose the closure you prefer.</div>}
+ <Renderer response={code} library={library} isStreaming={false} onError={e=>{if(e?.length)console.warn('UI parse',e)}}/>
+ <button className="inspect" onClick={()=>setM('code')}><Code2/>Inspect OpenUI</button>
+ </aside><Viewer key={v.style} v={v} p={p} net={net} setNet={N}/></div>
+ {message&&<div role="status" className="toast">{message}</div>}
+ {modal==='prompt'&&<Modal title="What needs a box?" close={close}><p>Describe the closure and give width × length × height. Use mm, cm or inches.</p>
+ <form onSubmit={e=>{e.preventDefault();make(request)}}>
+ <textarea aria-label="Describe the object" autoFocus maxLength={600} value={request} onChange={e=>requestText(e.target.value)}/>
+ {err&&<p className="warning" role="alert">{err}</p>}
+ <button className="primary"><PenLine/>Build my box</button></form><h3>Try a brief</h3>
+ {examples.map(t=><button key={t} className="example" onClick={()=>make(t)}>{t}</button>)}<p className="hint">The intent model runs on this device. No photos or account needed.</p></Modal>}
+ {modal==='code'&&<Modal title="The UI behind this box" close={close}><p>A small local nearest-neighbour model selects a closure. A unit parser checks measurements. A planner compiles the result into this OpenUI Lang program.</p><pre>{code}</pre><p>The OpenUI React renderer builds the size, fit and paper controls. If a part cannot print at 100%, Refit offers only workable changes. All dimensions remain editable.</p><a href="./source.zip" download>Download the source package</a></Modal>}
+ {modal==='files'&&<Modal title="Export at actual size" close={close}><p>Print the PDF without scaling. The cutter SVG keeps true millimetres even when printer compensation changes the PDF. Cut and score are separate layers.</p>
+ {p.blocked?<p className="warning">Select a larger paper for PDF.</p>:<button className="primary" onClick={pdf}><Printer/>PDF · {p.sheets.length} sheet{p.sheets.length>1?'s':''}</button>}{cutter.blocked?<p className="warning">The cutter needs a larger sheet.</p>:cutter.sheets.map((a,i)=><button className="example" key={i} onClick={()=>saveFile(vectorSheet(cutter,i),'image/svg+xml','Foldwell-'+(i+1)+'.svg')}><Scissors/> SVG {i+1} · {a.map(t=>t.part.name).join(' + ')}</button>)}
+ <a href="./source.zip" download>Source package</a></Modal>}
+ {modal==='guide'&&<Modal title="From paper to box" close={close}>
+ <ol className="steps"><li><b>Check scale.</b> Use the selected stock and print at actual size. Measure the 50 mm line before cutting.</li>
+ <li><b>Score first.</b> Run a blunt scoring tool along each dashed blue line, then cut the solid outline.</li>
+ <li><b>Fold the base.</b> Put the printed side inside. Raise the side walls, fold the dotted tabs around the outside of the end walls, then glue.</li>
+ {v.style==='lid'?<li><b>Test the lid.</b> Fold the shallow piece the same way and turn it upside down over the dry base.</li>:v.style==='sleeve'?<li><b>Fit the sleeve.</b> Wrap the long strip loosely around the dry tray, printed side in. Glue only the narrow seam. Check that the tray still slides.</li>:null}</ol>
+ <p className="hint">The preview illustrates motion and colour. The dieline sets the scale. Material thickness and fold radius vary, so test one copy before a batch.</p>
+ <button className="primary" onClick={()=>{close();N(true)}}>See cut sheet</button></Modal>}
+ {modal==='share'&&<Modal title="Design link" close={close}><input className="shareText" value={shareURL} readOnly onFocus={e=>e.target.select()}/></Modal>}
+ </Studio.Provider>
+}
+createRoot(document.getElementById('app')).render(<App/>)

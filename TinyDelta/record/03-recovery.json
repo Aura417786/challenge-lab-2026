@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-17 06:57:26 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "Recover when a ruled line fools registration",
+  "work": "Revisited the 76 low-correlation edits in the first 480 development documents. Matched a small set of coarse offsets before refining the affine map. Added ink-colour, stroke and local cluster features and a tree learner.",
+  "ai_decision": "Codex diagnosed local minima from the repetitive rows and decided to pay a small cost in processing time for multiple starting positions. In a selected failure subset the first marker was within 30 px on 19/76 before and 72/76 after.",
+  "change": "These figures describe a repair set only. The second training set also varies which copy has the extra stroke and perturbs both cameras. We will reserve fresh document seeds and a separate layout family for testing.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "lab/alignment-audit.mjs",
+    "lab/model.py",
+    "src/align.mjs",
+    "lab/paired.mjs"
+  ]
+}

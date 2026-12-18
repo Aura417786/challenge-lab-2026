@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+.idea/workspace.xml
+
+.ruff_cache/
+.scratch/
+scratch/
+__pycache__/
+coverage/

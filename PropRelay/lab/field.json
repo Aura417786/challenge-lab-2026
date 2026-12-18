@@ -1,0 +1,108 @@
+{
+  "dates": [
+    "2027-02-04",
+    "2027-02-09",
+    "2027-02-12",
+    "2027-02-14"
+  ],
+  "days": 3,
+  "caps": [
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85
+  ],
+  "comparison": [
+    {
+      "extra": 0,
+      "briefs": 396,
+      "houseFit": 270,
+      "loftFit": 360,
+      "oneFit": 360,
+      "eitherFit": 360,
+      "houseEra": 67,
+      "loftEra": 54,
+      "oneEra": 113,
+      "eitherEra": 180,
+      "upgraded": 127,
+      "split": 288
+    },
+    {
+      "extra": 2,
+      "briefs": 396,
+      "houseFit": 270,
+      "loftFit": 360,
+      "oneFit": 360,
+      "eitherFit": 360,
+      "houseEra": 67,
+      "loftEra": 54,
+      "oneEra": 113,
+      "eitherEra": 174,
+      "upgraded": 97,
+      "split": 250
+    },
+    {
+      "extra": 5,
+      "briefs": 396,
+      "houseFit": 270,
+      "loftFit": 360,
+      "oneFit": 360,
+      "eitherFit": 360,
+      "houseEra": 67,
+      "loftEra": 54,
+      "oneEra": 113,
+      "eitherEra": 164,
+      "upgraded": 85,
+      "split": 242
+    },
+    {
+      "extra": 10,
+      "briefs": 396,
+      "houseFit": 270,
+      "loftFit": 360,
+      "oneFit": 360,
+      "eitherFit": 360,
+      "houseEra": 67,
+      "loftEra": 54,
+      "oneEra": 113,
+      "eitherEra": 154,
+      "upgraded": 51,
+      "split": 164
+    },
+    {
+      "extra": 20,
+      "briefs": 396,
+      "houseFit": 270,
+      "loftFit": 360,
+      "oneFit": 360,
+      "eitherFit": 360,
+      "houseEra": 67,
+      "loftEra": 54,
+      "oneEra": 113,
+      "eitherEra": 135,
+      "upgraded": 22,
+      "split": 30
+    },
+    {
+      "extra": 30,
+      "briefs": 396,
+      "houseFit": 270,
+      "loftFit": 360,
+      "oneFit": 360,
+      "eitherFit": 360,
+      "houseEra": 67,
+      "loftEra": 54,
+      "oneEra": 113,
+      "eitherEra": 117,
+      "upgraded": 4,
+      "split": 4
+    }
+  ]
+}

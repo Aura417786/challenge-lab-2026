@@ -1,0 +1,38 @@
+import { build } from "esbuild";
+import {
+  readFile,
+  readdir,
+  writeFile,
+  mkdir,
+  copyFile,
+} from "node:fs/promises";
+import { zipSync } from "fflate";
+await mkdir("dist", { recursive: true });
+await build({
+  entryPoints: ["src/main.mjs"],
+  outfile: "dist/duet.js",
+  bundle: true,
+  format: "esm",
+  minify: true,
+  loader: { ".csv": "text", ".woff2": "file" },
+});
+await copyFile("index.html", "dist/index.html");
+await copyFile("THIRD_PARTY.txt", "dist/THIRD_PARTY.txt");
+const files = [
+  "README.md",
+  "LICENSE",
+  "THIRD_PARTY.txt",
+  ".gitignore",
+  "index.html",
+  "build.mjs",
+  "serve.mjs",
+  "package.json",
+  "package-lock.json",
+  "prepare.py",
+];
+for (const dir of ["src", "test", "data"])
+  for (const name of await readdir(dir))
+    if (/^[\w.-]+\.(csv|mjs|css)$/.test(name)) files.push(dir + "/" + name);
+const source = {};
+for (const name of files.sort()) source[name] = await readFile(name);
+await writeFile("dist/source.zip", zipSync(source, { level: 8 }));

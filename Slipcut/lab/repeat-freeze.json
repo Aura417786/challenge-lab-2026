@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-17T05:14:35.007Z",
+  "note": "First data preparation stopped before inference. Reader 24 had only three eligible new utterances. The repeat set permits up to 15.5 seconds, uses deterministic surplus clips where needed and adds end padding. Inference and evaluation scripts unchanged.",
+  "sha256": {
+    "src/features.mjs": "f4858dd2e3190925b4ca2f0fac9c5f15e3a5d47536191427e391fbefb75bd868",
+    "src/model.json": "60c48e46e54463be38a50529610b67b7adb8b490734deede057018ca27731cad",
+    "src/engine.mjs": "89e2014e02e16db74958c4e0ac27b86dc0577419af5e8dda34f97591484b9ad9",
+    "src/contrast.mjs": "5a36dabb0564ca3e62c477c26305ca9f0353f79457f86a970448ffddafceccf8",
+    "lab/readers.py": "8ae5998bf9940b7d8dfea8aed2c0fa097707874b2bca52b32eb1fd8ffd6385ac",
+    "lab/readers.mjs": "cfb3274de0aede9dca949c4f80a5d0bf00f46a683acbb69b2ed86873fb06e7c7",
+    "lab/negative.mjs": "c160bbb183792fbb5be6dd445889d8b5bb51ae5f00806450773197bf0d9200cf"
+  }
+}

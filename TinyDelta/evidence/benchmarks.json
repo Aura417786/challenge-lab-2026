@@ -1,0 +1,870 @@
+{
+  "frozen": "2026-12-17T07:11:26.610Z",
+  "measured": "2026-12-17T07:29:35.716Z",
+  "reports": {
+    "locked": {
+      "name": "locked",
+      "documents": 540,
+      "rows": 1080,
+      "threshold": 0.17,
+      "baselines": {
+        "thumbnail": {
+          "correct": 540,
+          "missed": 68,
+          "accuracy": 0.5,
+          "auc": 0.503488,
+          "gainCI": [
+            0.497222,
+            0.5
+          ]
+        },
+        "alignment": {
+          "correct": 550,
+          "missed": 188,
+          "accuracy": 0.509259,
+          "auc": 0.520689,
+          "gainCI": [
+            0.483333,
+            0.49537
+          ]
+        },
+        "trees": {
+          "correct": 1079,
+          "missed": 1,
+          "accuracy": 0.999074,
+          "auc": 1,
+          "gainCI": [
+            0,
+            0
+          ]
+        }
+      },
+      "classification": {
+        "edits": {
+          "repeat": 0,
+          "review": 1,
+          "change": 539
+        },
+        "copies": {
+          "repeat": 454,
+          "review": 86,
+          "change": 0
+        }
+      },
+      "editMissCI": [
+        0,
+        0.007064
+      ],
+      "repeatCoverageCI": [
+        0.807486,
+        0.869181
+      ],
+      "hits": 534,
+      "hitCI": [
+        0.975973,
+        0.994898
+      ],
+      "details": {
+        "bar": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 60
+          },
+          "copies": {
+            "repeat": 53,
+            "review": 7,
+            "change": 0
+          }
+        },
+        "digit": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 60
+          },
+          "copies": {
+            "repeat": 48,
+            "review": 12,
+            "change": 0
+          }
+        },
+        "note": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 60
+          },
+          "copies": {
+            "repeat": 45,
+            "review": 15,
+            "change": 0
+          }
+        },
+        "point": {
+          "edits": {
+            "repeat": 0,
+            "review": 1,
+            "change": 59
+          },
+          "copies": {
+            "repeat": 50,
+            "review": 10,
+            "change": 0
+          }
+        },
+        "power": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 60
+          },
+          "copies": {
+            "repeat": 56,
+            "review": 4,
+            "change": 0
+          }
+        },
+        "sign": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 60
+          },
+          "copies": {
+            "repeat": 50,
+            "review": 10,
+            "change": 0
+          }
+        },
+        "tick": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 60
+          },
+          "copies": {
+            "repeat": 46,
+            "review": 14,
+            "change": 0
+          }
+        },
+        "tint": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 60
+          },
+          "copies": {
+            "repeat": 54,
+            "review": 6,
+            "change": 0
+          }
+        },
+        "underline": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 60
+          },
+          "copies": {
+            "repeat": 52,
+            "review": 8,
+            "change": 0
+          }
+        }
+      },
+      "examples": [
+        {
+          "sheet": 31069,
+          "kind": "point",
+          "advice": "review",
+          "score": 0.126797,
+          "distance": 238.075618
+        },
+        {
+          "sheet": 31175,
+          "kind": "note",
+          "advice": "change",
+          "score": 0.997662,
+          "distance": 334.498132
+        },
+        {
+          "sheet": 31193,
+          "kind": "note",
+          "advice": "change",
+          "score": 0.998333,
+          "distance": 459.810831
+        },
+        {
+          "sheet": 31294,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.990262,
+          "distance": 338.551326
+        },
+        {
+          "sheet": 31402,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.998677,
+          "distance": 265.277213
+        },
+        {
+          "sheet": 31430,
+          "kind": "power",
+          "advice": "change",
+          "score": 0.998218,
+          "distance": 386.848808
+        }
+      ]
+    },
+    "stress": {
+      "name": "stress",
+      "documents": 270,
+      "rows": 540,
+      "threshold": 0.17,
+      "baselines": {
+        "thumbnail": {
+          "correct": 270,
+          "missed": 2,
+          "accuracy": 0.5,
+          "auc": 0.500027,
+          "gainCI": [
+            0.466667,
+            0.490741
+          ]
+        },
+        "alignment": {
+          "correct": 276,
+          "missed": 79,
+          "accuracy": 0.511111,
+          "auc": 0.520357,
+          "gainCI": [
+            0.453704,
+            0.481481
+          ]
+        },
+        "trees": {
+          "correct": 529,
+          "missed": 8,
+          "accuracy": 0.97963,
+          "auc": 0.995549,
+          "gainCI": [
+            0,
+            0
+          ]
+        }
+      },
+      "classification": {
+        "edits": {
+          "repeat": 0,
+          "review": 13,
+          "change": 257
+        },
+        "copies": {
+          "repeat": 96,
+          "review": 172,
+          "change": 2
+        }
+      },
+      "editMissCI": [
+        0,
+        0.014028
+      ],
+      "repeatCoverageCI": [
+        0.300851,
+        0.414313
+      ],
+      "hits": 250,
+      "hitCI": [
+        0.888362,
+        0.95154
+      ],
+      "details": {
+        "bar": {
+          "edits": {
+            "repeat": 0,
+            "review": 1,
+            "change": 29
+          },
+          "copies": {
+            "repeat": 8,
+            "review": 22,
+            "change": 0
+          }
+        },
+        "digit": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 30
+          },
+          "copies": {
+            "repeat": 9,
+            "review": 21,
+            "change": 0
+          }
+        },
+        "note": {
+          "edits": {
+            "repeat": 0,
+            "review": 2,
+            "change": 28
+          },
+          "copies": {
+            "repeat": 7,
+            "review": 23,
+            "change": 0
+          }
+        },
+        "point": {
+          "edits": {
+            "repeat": 0,
+            "review": 2,
+            "change": 28
+          },
+          "copies": {
+            "repeat": 9,
+            "review": 21,
+            "change": 0
+          }
+        },
+        "power": {
+          "edits": {
+            "repeat": 0,
+            "review": 3,
+            "change": 27
+          },
+          "copies": {
+            "repeat": 13,
+            "review": 17,
+            "change": 0
+          }
+        },
+        "sign": {
+          "edits": {
+            "repeat": 0,
+            "review": 2,
+            "change": 28
+          },
+          "copies": {
+            "repeat": 10,
+            "review": 20,
+            "change": 0
+          }
+        },
+        "tick": {
+          "edits": {
+            "repeat": 0,
+            "review": 1,
+            "change": 29
+          },
+          "copies": {
+            "repeat": 11,
+            "review": 18,
+            "change": 1
+          }
+        },
+        "tint": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 30
+          },
+          "copies": {
+            "repeat": 15,
+            "review": 14,
+            "change": 1
+          }
+        },
+        "underline": {
+          "edits": {
+            "repeat": 0,
+            "review": 2,
+            "change": 28
+          },
+          "copies": {
+            "repeat": 14,
+            "review": 16,
+            "change": 0
+          }
+        }
+      },
+      "examples": [
+        {
+          "sheet": 41003,
+          "kind": "note",
+          "advice": "review",
+          "score": 0.526761,
+          "distance": 137.6489
+        },
+        {
+          "sheet": 41010,
+          "kind": "bar",
+          "advice": "review",
+          "score": 0.235709,
+          "distance": 201.65501
+        },
+        {
+          "sheet": 41031,
+          "kind": "sign",
+          "advice": "change",
+          "score": 0.995756,
+          "distance": 318.475616
+        },
+        {
+          "sheet": 41035,
+          "kind": "tick",
+          "advice": "review",
+          "score": 0.771492,
+          "distance": 459.580577
+        },
+        {
+          "sheet": 41038,
+          "kind": "underline",
+          "advice": "review",
+          "score": 0.38575,
+          "distance": 549.020318
+        },
+        {
+          "sheet": 41059,
+          "kind": "point",
+          "advice": "review",
+          "score": 0.00024,
+          "distance": 202.907918
+        },
+        {
+          "sheet": 41067,
+          "kind": "sign",
+          "advice": "change",
+          "score": 0.972315,
+          "distance": 497.164569
+        },
+        {
+          "sheet": 41069,
+          "kind": "power",
+          "advice": "change",
+          "score": 0.998548,
+          "distance": 323.341073
+        },
+        {
+          "sheet": 41072,
+          "kind": "tint",
+          "advice": "change",
+          "score": 0.74945,
+          "distance": 88.260581
+        },
+        {
+          "sheet": 41105,
+          "kind": "power",
+          "advice": "review",
+          "score": 0.720981,
+          "distance": 159.478149
+        },
+        {
+          "sheet": 41111,
+          "kind": "note",
+          "advice": "change",
+          "score": 0.99819,
+          "distance": 528.193537
+        },
+        {
+          "sheet": 41125,
+          "kind": "tick",
+          "advice": "change",
+          "score": 0.760272,
+          "distance": 365.988198
+        },
+        {
+          "sheet": 41132,
+          "kind": "power",
+          "advice": "review",
+          "score": 0.476465,
+          "distance": 243.018871
+        },
+        {
+          "sheet": 41139,
+          "kind": "sign",
+          "advice": "review",
+          "score": 0.43142,
+          "distance": 0.933894
+        },
+        {
+          "sheet": 41141,
+          "kind": "power",
+          "advice": "change",
+          "score": 0.999299,
+          "distance": 136.124436
+        },
+        {
+          "sheet": 41165,
+          "kind": "note",
+          "advice": "review",
+          "score": 0.17232,
+          "distance": 19.188463
+        },
+        {
+          "sheet": 41185,
+          "kind": "point",
+          "advice": "review",
+          "score": 0.309944,
+          "distance": 205.603798
+        },
+        {
+          "sheet": 41192,
+          "kind": "note",
+          "advice": "change",
+          "score": 0.998682,
+          "distance": 389.519247
+        },
+        {
+          "sheet": 41218,
+          "kind": "underline",
+          "advice": "review",
+          "score": 0.541854,
+          "distance": 428.066216
+        },
+        {
+          "sheet": 41222,
+          "kind": "power",
+          "advice": "change",
+          "score": 0.926579,
+          "distance": 419.955491
+        },
+        {
+          "sheet": 41237,
+          "kind": "note",
+          "advice": "change",
+          "score": 0.995674,
+          "distance": 699.799645
+        },
+        {
+          "sheet": 41247,
+          "kind": "sign",
+          "advice": "review",
+          "score": 0.407575,
+          "distance": 603.81611
+        }
+      ]
+    },
+    "field": {
+      "name": "field",
+      "documents": 85,
+      "rows": 170,
+      "threshold": 0.17,
+      "baselines": {
+        "thumbnail": {
+          "correct": 86,
+          "missed": 11,
+          "accuracy": 0.505882,
+          "auc": 0.506021,
+          "gainCI": [
+            0.335294,
+            0.429412
+          ]
+        },
+        "alignment": {
+          "correct": 87,
+          "missed": 2,
+          "accuracy": 0.511765,
+          "auc": 0.542284,
+          "gainCI": [
+            0.329412,
+            0.423529
+          ]
+        },
+        "trees": {
+          "correct": 151,
+          "missed": 3,
+          "accuracy": 0.888235,
+          "auc": 0.976609,
+          "gainCI": [
+            0,
+            0
+          ]
+        }
+      },
+      "classification": {
+        "edits": {
+          "repeat": 0,
+          "review": 6,
+          "change": 79
+        },
+        "copies": {
+          "repeat": 37,
+          "review": 36,
+          "change": 12
+        }
+      },
+      "editMissCI": [
+        0,
+        0.043239
+      ],
+      "repeatCoverageCI": [
+        0.334958,
+        0.541226
+      ],
+      "hits": 56,
+      "hitCI": [
+        0.553131,
+        0.750781
+      ],
+      "details": {
+        "line": {
+          "edits": {
+            "repeat": 0,
+            "review": 4,
+            "change": 18
+          },
+          "copies": {
+            "repeat": 6,
+            "review": 13,
+            "change": 3
+          }
+        },
+        "point": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 21
+          },
+          "copies": {
+            "repeat": 14,
+            "review": 6,
+            "change": 1
+          }
+        },
+        "question": {
+          "edits": {
+            "repeat": 0,
+            "review": 2,
+            "change": 19
+          },
+          "copies": {
+            "repeat": 5,
+            "review": 10,
+            "change": 6
+          }
+        },
+        "tint": {
+          "edits": {
+            "repeat": 0,
+            "review": 0,
+            "change": 21
+          },
+          "copies": {
+            "repeat": 12,
+            "review": 7,
+            "change": 2
+          }
+        }
+      },
+      "examples": [
+        {
+          "sheet": 4,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.999723,
+          "distance": 707.509011
+        },
+        {
+          "sheet": 7,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.998198,
+          "distance": 135.003704
+        },
+        {
+          "sheet": 11,
+          "kind": "question",
+          "advice": "review",
+          "score": 0.37192,
+          "distance": 232.310138
+        },
+        {
+          "sheet": 15,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.999559,
+          "distance": 185.067555
+        },
+        {
+          "sheet": 17,
+          "kind": "line",
+          "advice": "review",
+          "score": 0.651525,
+          "distance": 263.387547
+        },
+        {
+          "sheet": 19,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.970933,
+          "distance": 127.062977
+        },
+        {
+          "sheet": 23,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.999744,
+          "distance": 541.584712
+        },
+        {
+          "sheet": 30,
+          "kind": "tint",
+          "advice": "change",
+          "score": 0.99942,
+          "distance": 416.076916
+        },
+        {
+          "sheet": 32,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.998985,
+          "distance": 724.60334
+        },
+        {
+          "sheet": 36,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.999589,
+          "distance": 335.638198
+        },
+        {
+          "sheet": 40,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.999637,
+          "distance": 347.588838
+        },
+        {
+          "sheet": 43,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.999767,
+          "distance": 752.279868
+        },
+        {
+          "sheet": 44,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.999615,
+          "distance": 258.304084
+        },
+        {
+          "sheet": 48,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.999644,
+          "distance": 197.273921
+        },
+        {
+          "sheet": 51,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.998544,
+          "distance": 513.007797
+        },
+        {
+          "sheet": 53,
+          "kind": "line",
+          "advice": "change",
+          "score": 0.999502,
+          "distance": 376.127638
+        },
+        {
+          "sheet": 55,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.999767,
+          "distance": 270.564225
+        },
+        {
+          "sheet": 56,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.999447,
+          "distance": 198.080792
+        },
+        {
+          "sheet": 57,
+          "kind": "line",
+          "advice": "review",
+          "score": 0.538927,
+          "distance": 303.310072
+        },
+        {
+          "sheet": 59,
+          "kind": "question",
+          "advice": "review",
+          "score": 0.533761,
+          "distance": 615.018699
+        },
+        {
+          "sheet": 61,
+          "kind": "line",
+          "advice": "review",
+          "score": 0.484737,
+          "distance": 441.814441
+        },
+        {
+          "sheet": 63,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.999748,
+          "distance": 413.400532
+        },
+        {
+          "sheet": 65,
+          "kind": "line",
+          "advice": "review",
+          "score": 0.467294,
+          "distance": 269.601558
+        },
+        {
+          "sheet": 68,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.99944,
+          "distance": 333.928136
+        },
+        {
+          "sheet": 69,
+          "kind": "line",
+          "advice": "change",
+          "score": 0.999325,
+          "distance": 419.952378
+        },
+        {
+          "sheet": 77,
+          "kind": "line",
+          "advice": "change",
+          "score": 0.999459,
+          "distance": 302.443383
+        },
+        {
+          "sheet": 80,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.999669,
+          "distance": 212.492353
+        },
+        {
+          "sheet": 83,
+          "kind": "question",
+          "advice": "change",
+          "score": 0.782245,
+          "distance": 518.555686
+        },
+        {
+          "sheet": 84,
+          "kind": "point",
+          "advice": "change",
+          "score": 0.999479,
+          "distance": 527.932761
+        }
+      ]
+    }
+  }
+}

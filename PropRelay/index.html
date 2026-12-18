@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Find a matching kit of theatre props, check dates and fit four cases into one vehicle. Compare stock from a second prop room only after approval."
+    />
+    <title>Prop Relay · Theatre planner</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='9' fill='%232644ed'/%3E%3Cpath fill='white' d='M8 9h14a9 9 0 0 1 0 18h-6v6H8z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="sr jump" href="#question">Jump to assistant</a>
+    <header class="mast">
+      <nav aria-label="Inventory" class="wrap">
+        <div class="word">
+          <svg viewBox="0 0 42 42" width="42" height="42" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M3 8L20 1L38 8V29L21 39V17L3 11ZM3 14L17 20V39L3 31Z"
+            />
+            <path fill="white" d="M24 18L34 13V17L24 22Z" /></svg
+          >Prop Relay
+        </div>
+        <div class="navset">
+          <button class="navlink" id="room">
+            <i data-lucide="package-open"></i>Prop room
+            <span id="stockCount">12</span></button
+          ><button class="navlink" id="ledger">
+            <i data-lucide="bookmark"></i>Holds
+            <span id="holdCount">0</span></button
+          ><button class="navlink" id="logs">
+            <i data-lucide="workflow"></i>Agent log
+          </button>
+        </div>
+        <button class="bare" id="guide">
+          <i data-lucide="circle-help"></i>Guide
+        </button>
+      </nav>
+    </header>
+    <div class="wrap product">
+      <main>
+        <section class="brief">
+          <div>
+            <p class="eyebrow">
+              <span class="smallDot"></span
+              ><span id="label">DEMO PRODUCTION</span>
+            </p>
+            <h1>
+              <label
+                ><span id="title">Night train</span
+                ><i data-lucide="chevron-down"></i
+                ><select id="scene" aria-label="Production"></select
+              ></label>
+            </h1>
+          </div>
+          <div class="briefActions">
+            <button class="border" id="dates">
+              <i data-lucide="calendar-days"></i><span id="run"></span></button
+            ><button class="border" id="edit">
+              <i data-lucide="sliders-horizontal"></i>Edit brief
+            </button>
+          </div>
+        </section>
+        <section aria-label="Run constraints" class="filters">
+          <label class="field"
+            ><i data-lucide="truck"></i
+            ><select id="van" aria-label="Vehicle"></select
+            ><i data-lucide="chevron-down"></i
+          ></label>
+          <label class="field"
+            ><i data-lucide="target"></i
+            ><select id="goal" aria-label="Optimization priority"></select
+            ><i data-lucide="chevron-down"></i
+          ></label>
+          <label class="field amount"
+            ><span>Cap $</span
+            ><input
+              id="limit"
+              aria-label="Budget in dollars"
+              inputmode="numeric"
+              type="number"
+              min="0"
+              max="3996"
+              step="1"
+              required
+          /></label>
+          <button id="join" class="loft">
+            <i data-lucide="link-2"></i><span>Link Lantern Loft</span>
+          </button>
+        </section>
+        <section id="proposal" aria-label="Selected kit">
+          <div id="picks"></div>
+          <div class="strip" id="summary">
+            <div class="metric">
+              <strong id="bill"></strong><span id="balance"></span>
+            </div>
+            <div class="quality">
+              <i data-lucide="clapperboard"></i><span id="period"></span>
+            </div>
+            <button class="mainBtn" id="hold">
+              <i data-lucide="bookmark-plus"></i>Hold this kit
+            </button>
+          </div>
+        </section>
+        <section id="noMatch" hidden aria-labelledby="problem">
+          <i data-lucide="package-search"></i>
+          <div>
+            <h2 id="problem"></h2>
+            <p id="explain"></p>
+            <div id="fixes"></div>
+          </div>
+        </section>
+        <button id="trip" type="button" hidden></button>
+        <section class="graphic" id="packing">
+          <div id="plan" role="group" aria-label="Packing layout"></div>
+          <div class="numbers">
+            <div>
+              <p class="eyebrow">LOAD PLAN <span id="orientation"></span></p>
+              <h2 id="proofHeading"></h2>
+              <p id="proof"></p>
+            </div>
+            <div class="barrow">
+              <span id="weight"></span><span id="area"></span>
+            </div>
+            <div class="bar"><div></div></div>
+            <div class="buttons">
+              <button id="details" class="blueLink">
+                Explore layout<i data-lucide="arrow-up-right"></i></button
+              ><button id="sheet" class="blueLink">
+                <i data-lucide="download"></i>Pick list
+              </button>
+            </div>
+          </div>
+        </section>
+        <p id="toast" role="status"></p>
+        <div class="safety">
+          <span id="local">Sample inventory · Holds stay on this device.</span
+          ><button id="reset" class="link">Reset brief</button>
+        </div>
+      </main>
+      <aside aria-label="Production assistant">
+        <div class="asideTitle">
+          <div class="avatar"><i data-lucide="messages-square"></i></div>
+          <div>
+            <h2>Stage desk</h2>
+            <span id="mode">On-device planner</span>
+          </div>
+          <button
+            class="iconBtn"
+            id="clearChat"
+            aria-label="Clear conversation"
+            title="Clear conversation"
+          >
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <div
+          class="talk"
+          id="transcript"
+          role="log"
+          aria-live="polite"
+          tabindex="0"
+          aria-label="Planner messages"
+        ></div>
+        <div id="starter">
+          <button data-say="What fits for $50?">What fits for $50?</button
+          ><button data-say="Show a cheaper option">Cut the fee</button
+          ><button data-say="Check Lantern Loft">Check both rooms</button>
+        </div>
+        <form id="talk" autocomplete="off">
+          <div class="ask">
+            <textarea
+              id="question"
+              data-agent-check="input"
+              aria-label="Ask the stage desk. Enter sends. Shift Enter starts a new line."
+              maxlength="1600"
+              rows="2"
+              placeholder="Ask about fees, stock or space…"
+              required
+            ></textarea
+            ><button
+              type="submit"
+              class="mainBtn"
+              data-agent-check="send"
+              id="send"
+              aria-label="Send"
+            >
+              <i data-lucide="arrow-up"></i></button
+            ><button
+              type="button"
+              class="stop"
+              hidden
+              id="stop"
+              aria-label="Stop turn"
+            >
+              <i data-lucide="square"></i>
+            </button>
+          </div>
+        </form>
+        <div id="model">
+          <div class="modelTop">
+            <label for="key" id="providerLabel">OpenRouter key · optional</label
+            ><button id="config" class="link">
+              <i data-lucide="settings-2"></i>Model
+            </button>
+          </div>
+          <form id="keys" autocomplete="off">
+            <input
+              id="key"
+              type="password"
+              data-agent-check="key"
+              placeholder="Use your own API key"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="1024"
+            /><button
+              class="border"
+              type="submit"
+              data-agent-check="key-save"
+              id="connect"
+            >
+              Connect
+            </button>
+          </form>
+          <button class="border" id="forget" hidden>
+            Forget key &amp; return to local
+          </button>
+          <p id="terms">
+            Connect to send prompts, tool results and your key to the chosen
+            provider. Fees may apply. Key held in memory.
+          </p>
+          <p id="keyError" role="alert"></p>
+        </div>
+      </aside>
+    </div>
+    <footer class="wrap">
+      <span>Prop Relay &nbsp; / &nbsp; Open Agentic Web</span>
+      <div>
+        <a href="./agent-manifest.json">Network</a
+        ><a href="./prop_relay.network.json">Agent graph</a
+        ><a href="./source.zip" download>Source &amp; tests</a>
+      </div>
+    </footer>
+    <dialog id="overlay" aria-labelledby="panelTitle">
+      <div class="inside">
+        <button class="iconBtn close" aria-label="Close" id="close">
+          <i data-lucide="x"></i>
+        </button>
+        <p class="eyebrow" id="panelKicker"></p>
+        <h2 id="panelTitle"></h2>
+        <div id="content"></div>
+      </div>
+    </dialog>
+    <dialog id="decision" aria-labelledby="decisionTitle">
+      <div class="inside">
+        <p class="eyebrow" id="dType"></p>
+        <h2 id="decisionTitle"></h2>
+        <p id="dCopy"></p>
+        <div id="dDetails"></div>
+        <label id="grant"
+          ><input id="batch" type="checkbox" />Also allow the remaining public
+          inventory reads from this origin in this turn only, up to the contact
+          limit.</label
+        >
+        <div class="confirm">
+          <button id="decline" class="border" data-d="decline">Decline</button
+          ><button id="approve" class="mainBtn" data-d="approve">
+            Allow once
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

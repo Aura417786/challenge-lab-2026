@@ -1,0 +1,534 @@
+[
+  {
+    "seed": 1103,
+    "orig": 0.7594811299619619,
+    "after": 0.759481130212387,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1115,
+    "orig": 0.3319704746892156,
+    "after": 0.9345858662475147,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1131,
+    "orig": 0.7701597693269485,
+    "after": 0.7701597691223898,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1132,
+    "orig": 0.4805014469647556,
+    "after": 0.937141073483642,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1147,
+    "orig": 0.7486266845199494,
+    "after": 0.7486266852944347,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1148,
+    "orig": 0.497143219637327,
+    "after": 0.9281743299741667,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1162,
+    "orig": 0.48699612344125903,
+    "after": 0.9306802264033981,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1167,
+    "orig": 0.7675057899874024,
+    "after": 0.7675057788343908,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1169,
+    "orig": 0.7482313998388502,
+    "after": 0.7482313994691807,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1173,
+    "orig": 0.32717598646012336,
+    "after": 0.7476962033527127,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1174,
+    "orig": 0.33831015977461704,
+    "after": 0.9358338482315504,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1190,
+    "orig": 0.503494470730426,
+    "after": 0.9295980835978352,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1192,
+    "orig": 0.43523387649409917,
+    "after": 0.928563392777941,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1193,
+    "orig": 0.39334361638453563,
+    "after": 0.9378627417779059,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1194,
+    "orig": 0.682344808551832,
+    "after": 0.9795519681352135,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1200,
+    "orig": 0.41335388014439206,
+    "after": 0.9343404943072977,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1211,
+    "orig": 0.605958329084789,
+    "after": 0.9344493528989725,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1226,
+    "orig": 0.7709810189570538,
+    "after": 0.7709810188459479,
+    "previousHit": false,
+    "nowHit": false
+  },
+  {
+    "seed": 1229,
+    "orig": 0.5017596558551011,
+    "after": 0.9309942102301428,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1236,
+    "orig": 0.3760024240357526,
+    "after": 0.9438594314797241,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1240,
+    "orig": 0.68368077195933,
+    "after": 0.9790145925672155,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1241,
+    "orig": 0.7735123452752906,
+    "after": 0.7735123452752906,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1255,
+    "orig": 0.7716974203175881,
+    "after": 0.7716974203175881,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1262,
+    "orig": 0.38228203787540344,
+    "after": 0.9320154374557195,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1265,
+    "orig": 0.748700839491037,
+    "after": 0.7487008394374569,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1266,
+    "orig": 0.7669199868212476,
+    "after": 0.7669199867530685,
+    "previousHit": false,
+    "nowHit": false
+  },
+  {
+    "seed": 1269,
+    "orig": 0.7619053540623691,
+    "after": 0.7619053543817395,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1270,
+    "orig": 0.75335747281846,
+    "after": 0.7533574605037944,
+    "previousHit": false,
+    "nowHit": false
+  },
+  {
+    "seed": 1271,
+    "orig": 0.512557357242662,
+    "after": 0.9161776933755149,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1273,
+    "orig": 0.7624623559388976,
+    "after": 0.7624623559328594,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1277,
+    "orig": 0.37598572585353235,
+    "after": 0.7335447670981798,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1279,
+    "orig": 0.520444977283497,
+    "after": 0.9296223276419925,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1285,
+    "orig": 0.3437085978083705,
+    "after": 0.9440980611916044,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1302,
+    "orig": 0.5710169121162829,
+    "after": 0.9351214751483714,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1303,
+    "orig": 0.49032964338290563,
+    "after": 0.9323569892419101,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1304,
+    "orig": 0.42495503650615213,
+    "after": 0.9278375168710683,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1311,
+    "orig": 0.4263013684721226,
+    "after": 0.922467384238548,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1313,
+    "orig": 0.416607385880637,
+    "after": 0.9371338377359457,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1321,
+    "orig": 0.5299340033077233,
+    "after": 0.9278576316665216,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1322,
+    "orig": 0.47996900745003646,
+    "after": 0.9305820279668985,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1323,
+    "orig": 0.4439417675986112,
+    "after": 0.9399861395891834,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1331,
+    "orig": 0.7592865424947756,
+    "after": 0.7592865424947756,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1333,
+    "orig": 0.7698345417414031,
+    "after": 0.7698345420373623,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1359,
+    "orig": 0.41521068590665205,
+    "after": 0.9365538412271639,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1360,
+    "orig": 0.38902268618283803,
+    "after": 0.9437049169578389,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1363,
+    "orig": 0.46296306711170426,
+    "after": 0.9306492872288061,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1366,
+    "orig": 0.45689237160079277,
+    "after": 0.9440414104938725,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1371,
+    "orig": 0.31211182260328807,
+    "after": 0.7593413523842654,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1380,
+    "orig": 0.774779959312046,
+    "after": 0.774779959312046,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1385,
+    "orig": 0.40869540910155455,
+    "after": 0.9416992708165428,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1390,
+    "orig": 0.49114920117690464,
+    "after": 0.7781738282370037,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1395,
+    "orig": 0.4309633486142842,
+    "after": 0.929768428750326,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1398,
+    "orig": 0.5427694233407916,
+    "after": 0.9424679076940949,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1402,
+    "orig": 0.7575578857749915,
+    "after": 0.7575578857749915,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1425,
+    "orig": 0.3531944880366242,
+    "after": 0.9282780885077583,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1426,
+    "orig": 0.42652816414329225,
+    "after": 0.9228262634681614,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1435,
+    "orig": 0.6931972302210205,
+    "after": 0.9782214388113335,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1437,
+    "orig": 0.43425882097457674,
+    "after": 0.9269655584072382,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1462,
+    "orig": 0.41969567338533564,
+    "after": 0.9195062257403445,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1464,
+    "orig": 0.7647121587249305,
+    "after": 0.7647121587249305,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1473,
+    "orig": 0.4197414765589578,
+    "after": 0.9185407022438675,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1476,
+    "orig": 0.4197847582891998,
+    "after": 0.9424111098815753,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1486,
+    "orig": 0.29460177628346884,
+    "after": 0.9378163210484384,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1487,
+    "orig": 0.7733434217345638,
+    "after": 0.7733434238068431,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1491,
+    "orig": 0.7787653957829038,
+    "after": 0.7787654025858836,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1492,
+    "orig": 0.48116208449826164,
+    "after": 0.7839620622431731,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1499,
+    "orig": 0.431207483552531,
+    "after": 0.9295248314197315,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1506,
+    "orig": 0.4881680694291852,
+    "after": 0.940492071683811,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1510,
+    "orig": 0.7627782381308167,
+    "after": 0.7627782382614661,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1523,
+    "orig": 0.4906315679828807,
+    "after": 0.934649936090465,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1526,
+    "orig": 0.5880244237520598,
+    "after": 0.9370175143737789,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1531,
+    "orig": 0.5043300495406857,
+    "after": 0.9316951636399847,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1548,
+    "orig": 0.4356354076509032,
+    "after": 0.9303306681225647,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1550,
+    "orig": 0.7714668577828361,
+    "after": 0.7714668588986756,
+    "previousHit": true,
+    "nowHit": true
+  },
+  {
+    "seed": 1554,
+    "orig": 0.40354403690179996,
+    "after": 0.9435606321614033,
+    "previousHit": false,
+    "nowHit": true
+  },
+  {
+    "seed": 1577,
+    "orig": 0.7280145832353107,
+    "after": 0.7280145414739113,
+    "previousHit": false,
+    "nowHit": false
+  }
+]

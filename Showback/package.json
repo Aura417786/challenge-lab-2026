@@ -1,0 +1,21 @@
+{
+  "name": "showback-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A blind second reading for signed community notices, with a local Sign-Speak bridge.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "lucide": "1.93.0",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2"
+  }
+}

@@ -1,0 +1,136 @@
+[
+  {
+    "w": 1366,
+    "h": 768,
+    "id": "desk",
+    "version": "4.14.1",
+    "passes": 23,
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch"
+    ],
+    "findings": []
+  },
+  {
+    "w": 1366,
+    "h": 768,
+    "id": "boss",
+    "version": "4.14.1",
+    "passes": 26,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 1366,
+    "h": 768,
+    "id": "trial",
+    "version": "4.14.1",
+    "passes": 24,
+    "incomplete": [
+      "color-contrast"
+    ],
+    "findings": []
+  },
+  {
+    "w": 1366,
+    "h": 768,
+    "id": "card",
+    "version": "4.14.1",
+    "passes": 22,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 1366,
+    "h": 768,
+    "id": "lab",
+    "version": "4.14.1",
+    "passes": 20,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 1366,
+    "h": 768,
+    "id": "review",
+    "version": "4.14.1",
+    "passes": 17,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 1366,
+    "h": 768,
+    "id": "load",
+    "version": "4.14.1",
+    "passes": 20,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "id": "desk",
+    "version": "4.14.1",
+    "passes": 24,
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch"
+    ],
+    "findings": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "id": "boss",
+    "version": "4.14.1",
+    "passes": 26,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "id": "trial",
+    "version": "4.14.1",
+    "passes": 24,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "id": "card",
+    "version": "4.14.1",
+    "passes": 22,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "id": "lab",
+    "version": "4.14.1",
+    "passes": 20,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "id": "review",
+    "version": "4.14.1",
+    "passes": 17,
+    "incomplete": [],
+    "findings": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "id": "load",
+    "version": "4.14.1",
+    "passes": 20,
+    "incomplete": [],
+    "findings": []
+  }
+]

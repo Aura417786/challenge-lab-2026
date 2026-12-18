@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Showback · Signed notice review</title>
+    <meta
+      name="description"
+      content="Check a signed public notice without giving away the answers. Compare critical details and invite an independent reading, offline."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%231c4938'/%3E%3Ccircle cx='12' cy='16' r='7' fill='none' stroke='%23c7b7f9' stroke-width='4'/%3E%3Ccircle cx='20' cy='16' r='7' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./desk.css" />
+    <script type="module" src="./desk.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#check">Skip to detail check</a>
+    <header>
+      <nav class="wrap" aria-label="Desk">
+        <div class="logo">
+          <svg
+            width="46"
+            height="36"
+            viewBox="0 0 48 36"
+            aria-hidden="true"
+            fill="none"
+            stroke-width="4.5"
+            stroke="currentColor"
+          >
+            <ellipse
+              cx="18"
+              cy="18"
+              rx="11"
+              ry="15.5"
+              transform="rotate(39 18 18)"
+            />
+            <ellipse
+              cx="30"
+              cy="18"
+              rx="11"
+              ry="15.5"
+              transform="rotate(39 30 18)"
+            />
+            <circle
+              cx="24"
+              cy="18"
+              r="2.6"
+              stroke="none"
+              fill="currentColor"
+            /></svg
+          >Showback
+        </div>
+        <div class="navMore">
+          <button data-open="guide" class="plain">
+            <i data-lucide="book-open"></i>How it works</button
+          ><button class="plain" data-open="record">
+            <i data-lucide="scroll-text"></i>Evidence</button
+          ><button class="primary" id="new">
+            <i data-lucide="plus"></i>New notice
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="heading" aria-labelledby="headline">
+        <div>
+          <p class="tiny">
+            <span id="identity">PRACTICE 01 / 04</span
+            ><span id="revision"></span>
+          </p>
+          <h1 id="headline">Print fair</h1>
+        </div>
+        <div class="actions">
+          <label class="choose"
+            ><span class="sr">Choose practice notice</span
+            ><i data-lucide="layers"></i
+            ><select id="examples" aria-label="Choose practice notice">
+              <option disabled value="mine">My notice</option></select
+            ><i data-lucide="chevron-down"></i
+          ></label>
+          <button class="outline" id="revise">
+            <i data-lucide="pencil-line"></i>Revise
+          </button>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="screen" aria-labelledby="mediaTitle">
+          <div class="top">
+            <h2 id="mediaTitle">Reading</h2>
+            <span id="kind"></span>
+          </div>
+          <div id="graphic"></div>
+          <video
+            id="clip"
+            controls
+            playsinline
+            muted
+            hidden
+            aria-label="Signed draft for review"
+          ></video>
+          <div id="clipTools" hidden>
+            <button id="again"><i data-lucide="repeat"></i>Loop cue</button
+            ><label
+              >Playback
+              <select id="speed" aria-label="Playback speed">
+                <option value="1">1×</option>
+                <option value="0.75">0.75×</option>
+                <option value="0.5">0.5×</option>
+              </select></label
+            >
+          </div>
+          <div class="track">
+            <div
+              class="rail"
+              id="rail"
+              role="group"
+              aria-label="Select a passage"
+            ></div>
+            <div class="passage">
+              <button id="previous" aria-label="Previous passage">
+                <i data-lucide="chevron-left"></i>
+              </button>
+              <div>
+                <div id="elapsed" class="tiny"></div>
+                <p id="text" aria-live="polite"></p>
+              </div>
+              <button id="next" aria-label="Next passage">
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="check" aria-labelledby="checkTitle">
+          <div class="top">
+            <h2 id="checkTitle">Detail check</h2>
+            <span id="attention"></span>
+          </div>
+          <div class="colHead tiny">
+            <span>Detail</span><span>Intended</span
+            ><span id="backLabel">Read back</span><span></span>
+          </div>
+          <div id="rows"></div>
+          <div id="reason"><i data-lucide="scan-eye"></i><span></span></div>
+          <button class="underline" data-open="sheet" id="seeCopy">
+            <i data-lucide="align-left"></i>View full comparison<i
+              data-lucide="arrow-up-right"
+            ></i>
+          </button>
+        </section>
+      </div>
+      <section id="independent">
+        <div class="stamp" aria-hidden="true"><i data-lucide="mails"></i></div>
+        <div class="copy">
+          <h2 id="secondTitle">Ask for a second reading</h2>
+          <p id="prompt"></p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="pack">
+            <i data-lucide="download"></i>Save reading card
+          </button>
+          <button class="outline" id="bring">
+            <i data-lucide="file-up"></i>Load reply</button
+          ><input type="file" id="reply" accept=".json" hidden />
+        </div>
+      </section>
+      <p role="status" id="status"></p>
+      <section id="answer" hidden>
+        <h2>Independent reading</h2>
+        <div id="table"></div>
+        <p id="note"></p>
+        <div class="actions">
+          <button id="report" class="primary">
+            <i data-lucide="download"></i>Save comparison</button
+          ><button id="remove" class="outline">Remove reply</button>
+        </div>
+      </section>
+      <footer>
+        <p id="privacy"></p>
+        <div class="actions">
+          <button class="underline" id="organizer">Save my copy</button
+          ><button class="underline" id="restore">Reopen</button
+          ><input type="file" id="case" accept=".showback" hidden /><button
+            class="underline"
+            id="clear"
+          >
+            Clear desk</button
+          ><a href="./source.zip" download>Source &amp; tests</a>
+        </div>
+      </footer>
+    </main>
+    <dialog id="sheet" aria-labelledby="sTitle">
+      <div class="inside">
+        <button class="x" aria-label="Close" data-close>×</button>
+        <p class="tiny">Copy review</p>
+        <h2 id="sTitle">Read in context</h2>
+        <h3>Organizer’s notice</h3>
+        <blockquote id="original"></blockquote>
+        <h3 id="readingTitle">English reading</h3>
+        <div id="transcript"></div>
+        <p class="guidance">
+          English wording can differ even when the meaning is clear. Ask a
+          fluent ASL reviewer about context, expression, pacing, identity and
+          access needs.
+        </p>
+      </div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="gTitle">
+      <div class="inside">
+        <button class="x" aria-label="Close" data-close>×</button>
+        <p class="tiny">Field guide</p>
+        <h2 id="gTitle">Leave the answers out.</h2>
+        <p>
+          An ASL draft can look plausible and still send someone to the wrong
+          room. Start with these five details. Have a Deaf ASL reviewer judge
+          the whole notice, including names, tone and context.
+        </p>
+        <h3>1 &nbsp; Try a practice notice</h3>
+        <p>
+          The four built-in readings are hand-written examples. The artwork is
+          an event poster. There is no signed footage, provider call or measured
+          accuracy in these examples. Select any row to inspect the relevant
+          passage.
+        </p>
+        <h3>2 &nbsp; Make a card</h3>
+        <p>
+          Save the self-contained HTML file and open it offline. Practice cards
+          show the example reading. For real clips the card includes the video
+          and a blank form. It omits the intended details and the machine’s
+          answer. Share only with permission and agree on compensation with the
+          reviewer.
+        </p>
+        <h3>3 &nbsp; Compare, then revise</h3>
+        <p>
+          Before closing the tab, use Save my copy to keep a private .showback
+          file, including any clip. Keep this separate from the reading card.
+          Reopen your copy to recover the exact version later. Load the returned
+          JSON file on this desk. An unclear answer or a request for changes
+          keeps the notice open. A matching reading still needs an editorial
+          decision. There is no publish function.
+        </p>
+        <h3>4 &nbsp; Bring your own clip</h3>
+        <p>
+          Choose New notice. Review a short MP4 locally or run the optional
+          Sign-Speak bridge on your own computer. No account is needed for local
+          review. Only low-risk, pre-recorded public notices belong here. Keep a
+          clear written alternative and an accessible way to request a human
+          interpreter.
+        </p>
+        <p class="guidance">
+          Do not use for emergencies, medical, legal or individual decisions. No
+          personal data. The
+          <a
+            href="https://wfdeaf.org/wfd-charter-2/"
+            target="_blank"
+            rel="noreferrer"
+            >WFD charter</a
+          >
+          and
+          <a
+            href="https://wfdeaf.org/wfd-wasli-issue-statement-signing-avatars/"
+            target="_blank"
+            rel="noreferrer"
+            >WFD and WASLI statement</a
+          >
+          informed these boundaries. There is no endorsement or claim of
+          community testing.
+        </p>
+      </div>
+    </dialog>
+    <dialog id="create" aria-labelledby="cTitle">
+      <div class="inside">
+        <button class="x" aria-label="Close" data-close>×</button>
+        <p class="tiny">One event · one short clip</p>
+        <h2 id="cTitle">New notice</h2>
+        <form id="compose" autocomplete="off">
+          <label
+            >Event title<input
+              id="event"
+              name="title"
+              required
+              maxlength="50"
+              minlength="2"
+              placeholder="Print fair"
+          /></label>
+          <div class="formGrid">
+            <label>Day<select name="day" id="day"></select></label>
+            <label>Local time<input type="time" name="time" required /></label>
+            <label
+              >Room<input
+                name="room"
+                pattern="[A-Za-z]?[0-9]{1,3}"
+                required
+                maxlength="4"
+                placeholder="B12"
+            /></label>
+            <label
+              >Entry in USD<input
+                name="price"
+                type="number"
+                min="0"
+                max="99"
+                required
+                placeholder="0 for free"
+            /></label>
+            <label
+              >Sign-up<select name="booking">
+                <option value="open">Optional</option>
+                <option value="required">Required</option>
+              </select></label
+            >
+            <label
+              >Source<select name="source" id="source">
+                <option value="local">My MP4</option>
+                <option value="api">Sign-Speak v1</option>
+              </select></label
+            >
+          </div>
+          <div id="previewCopy" class="guidance"></div>
+          <div id="localPanel">
+            <label
+              >Signed clip · MP4 up to 16 MiB and 3 minutes<input
+                type="file"
+                accept="video/mp4,.mp4"
+                id="file"
+            /></label>
+            <label
+              >Optional independent English reading<textarea
+                rows="2"
+                name="reading"
+                maxlength="2200"
+                placeholder="If blank, only a returned card will be compared."
+              ></textarea>
+            </label>
+            <p>
+              The clip stays in this tab until you save a card. Use only
+              authorized public material. A downloaded card contains the full
+              video.
+            </p>
+          </div>
+          <div id="apiPanel" hidden>
+            <p>
+              SLG 3 creates a signed draft. IRIS 5 reads the resulting clip
+              without the original text. Sign-Speak receives your notice and the
+              generated video. Both steps may consume credits. Polling can pause
+              while remote processing continues.
+            </p>
+            <p>
+              Provider results and media may be retained for 30 days, with
+              status and usage kept longer.
+              <a
+                href="https://docs.sign-speak.com/guides/jobs"
+                target="_blank"
+                rel="noreferrer"
+                >Provider policy</a
+              >
+            </p>
+            <div id="available"></div>
+          </div>
+          <label class="checkBox"
+            ><input type="checkbox" id="consent" required /><span
+              id="consentText"
+            ></span
+          ></label>
+          <p class="problem" role="alert"></p>
+          <button class="primary" type="submit" id="start">
+            Open for review
+          </button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="record" aria-labelledby="rTitle">
+      <div class="inside">
+        <button class="x" aria-label="Close" data-close>×</button>
+        <p class="tiny">Evidence &amp; scope</p>
+        <h2 id="rTitle">What ran here?</h2>
+        <p id="runType"></p>
+        <div id="trail"></div>
+        <h3>What the rule checks can see</h3>
+        <p>
+          English day, start time, room, entry price and sign-up policy.
+          Unsupported wording can be missed. Multiple values and uncertain
+          phrases should be reviewed. The checker cannot assess ASL grammar or
+          human understanding. The two models may share errors.
+        </p>
+        <div id="bench"></div>
+        <p>
+          Read EVIDENCE.md in the source for the cases, known misses and test
+          procedure. No live API benchmark or Deaf user study is claimed.
+        </p>
+        <div class="actions">
+          <button class="primary" id="save">
+            <i data-lucide="download"></i>Save evidence</button
+          ><a href="./source.zip" download>Get source</a>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="remote" aria-labelledby="workTitle">
+      <div class="inside">
+        <p class="tiny">Sign-Speak · local bridge</p>
+        <h2 id="workTitle">Draft in progress</h2>
+        <p id="step"></p>
+        <div id="history"></div>
+        <p id="connection" role="status"></p>
+        <div class="actions">
+          <button class="outline" id="pause">Pause polling</button
+          ><button class="outline" id="cancel">Request cancellation</button
+          ><button class="primary" id="receipt">Save log</button
+          ><button class="outline" id="closeTask">Leave session</button>
+        </div>
+        <p>
+          Pausing only stops local checks. A remote job may still run and incur
+          charges. Leaving or closing the tab loses this handle. Check the
+          service dashboard before retrying uncertain work.
+        </p>
+      </div>
+    </dialog>
+  </body>
+</html>

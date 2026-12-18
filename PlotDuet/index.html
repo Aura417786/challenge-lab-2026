@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171826" />
+    <meta
+      name="description"
+      content="Listen to two time series together, compare exact values and find every change of lead with a keyboard. A private, browser-based chart instrument."
+    />
+    <title>PlotDuet · Listen to a chart</title>
+    <link rel="stylesheet" href="./duet.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a href="#listen" class="skip">Skip to playback</a>
+    <header>
+      <div class="frame">
+        <div class="logo">
+          <svg
+            viewBox="0 0 38 36"
+            fill="none"
+            stroke-width="4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M3 10v16M11 4v18M19 12v10" stroke="#bfa7ff" />
+            <path d="M19 27v4M27 9v20M35 4v14" stroke="#94e4ce" />
+          </svg>
+          PlotDuet
+        </div>
+        <nav aria-label="Workspace">
+          <button
+            id="keys"
+            aria-label="Keyboard shortcuts"
+            title="Keyboard shortcuts"
+          >
+            <i data-lucide="keyboard"></i><span>Shortcuts</span>
+          </button>
+          <button id="import" aria-label="Open CSV" class="framebtn">
+            <i data-lucide="upload"></i><span>Open CSV</span>
+          </button>
+          <button id="save" aria-label="Save WAV" class="framebtn">
+            <i data-lucide="download"></i><span>Save WAV</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="heading">
+        <div>
+          <h1 id="title">U.S. electricity generation</h1>
+          <p id="subtitle"></p>
+        </div>
+        <label class="select"
+          ><span class="sr">Choose data</span
+          ><select id="example">
+            <option value="grid">Coal and natural gas</option>
+            <option value="renewables">Wind and hydropower</option>
+            <option value="exercise">A tie and a missing value</option></select
+          ><i data-lucide="chevron-down"></i
+        ></label>
+      </div>
+      <div class="workspace">
+        <section class="graph" aria-label="Chart player">
+          <div class="legend" id="legend">
+            <button id="left" aria-pressed="true" class="voice l">
+              <i data-lucide="volume-2"></i
+              ><span
+                ><span class="small">Left · pure tone</span><b id="nameA"></b
+              ></span>
+            </button>
+            <button id="right" aria-pressed="true" class="voice r">
+              <i data-lucide="volume-2"></i
+              ><span
+                ><span class="small">Right · reed</span><b id="nameB"></b
+              ></span>
+            </button>
+            <button
+              id="hide"
+              class="linebtn"
+              aria-pressed="false"
+              title="Mask the chart for listening"
+            >
+              <i data-lucide="eye-off"></i><span>Hide plot</span>
+            </button>
+          </div>
+          <div id="chart-holder">
+            <div id="chart"></div>
+            <div id="quiz" hidden>
+              <i data-lucide="headphones"></i>
+              <h2>Which voice finishes higher?</h2>
+              <p>Play the full chart, then pick the higher pitch at the end.</p>
+              <div id="quizBtns"></div>
+              <p role="status" id="quizResult"></p>
+            </div>
+          </div>
+          <div class="control">
+            <button
+              class="play"
+              id="listen"
+              aria-keyshortcuts="k"
+              aria-label="Play chart"
+            >
+              <i data-lucide="play" fill="currentColor"></i>
+            </button>
+            <div class="timeline">
+              <div>
+                <span id="time">0.0 s</span><span id="duration">10 s</span>
+              </div>
+              <input
+                type="range"
+                aria-label="Position in series"
+                aria-describedby="scrubHelp"
+                id="scrub"
+                min="0"
+                max="10000"
+                step="1"
+                value="0"
+              /><span class="sr" id="scrubHelp"
+                >Use the left and right arrow keys to hear adjacent
+                observations.</span
+              >
+            </div>
+            <label class="select speed"
+              ><span class="sr">Playback speed</span
+              ><select id="speed">
+                <option value="20">0.5×</option>
+                <option value="10" selected>1×</option>
+                <option value="5">2×</option></select
+              ><i data-lucide="chevron-down"></i
+            ></label>
+          </div>
+        </section>
+        <aside aria-label="Inspect a point">
+          <div id="readout">
+            <div class="bar">
+              <h2 id="year">2000</h2>
+              <div>
+                <button id="prev" aria-label="Previous point">
+                  <i data-lucide="chevron-left"></i></button
+                ><button id="next" aria-label="Next point">
+                  <i data-lucide="chevron-right"></i>
+                </button>
+              </div>
+            </div>
+            <div class="values">
+              <div class="l">
+                <span id="labelA"></span><strong id="a"></strong>
+              </div>
+              <div class="r">
+                <span id="labelB"></span><strong id="b"></strong>
+              </div>
+            </div>
+            <p id="gap"></p>
+          </div>
+          <div id="pass">
+            <h3>
+              <i data-lucide="git-compare-arrows"></i
+              ><span id="eventTitle"></span>
+            </h3>
+            <p id="event"></p>
+            <button class="jump" id="jump" aria-keyshortcuts="j">
+              <i data-lucide="locate-fixed"></i><span>Hear crossing</span>
+            </button>
+          </div>
+          <div class="options">
+            <label
+              ><input type="checkbox" id="marks" checked />Event chimes</label
+            ><label><input type="checkbox" id="mono" />Mono</label>
+          </div>
+        </aside>
+      </div>
+      <div id="help">
+        <i data-lucide="headphones"></i
+        ><span
+          >Higher pitches mean higher values. Use headphones for left and right,
+          or select mono. <button id="how">How it sounds</button></span
+        >
+      </div>
+      <div class="subrow">
+        <button id="table"><i data-lucide="table-2"></i>Read data table</button
+        ><span id="source"></span><a href="./source.zip">Source code</a>
+      </div>
+      <p
+        id="announce"
+        class="sr"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="bar">
+        <h2 id="dialogTitle"></h2>
+        <button aria-label="Close" id="close"><i data-lucide="x"></i></button>
+      </div>
+      <section id="uploader" hidden>
+        <p>
+          Paste a CSV with a numeric x-axis and two value columns. Leave missing
+          values empty. Each series needs two adjacent values. The data stays on
+          your device.
+        </p>
+        <input
+          type="file"
+          id="file"
+          aria-label="Select CSV"
+          accept=".csv,text/csv"
+        /><textarea
+          aria-label="CSV data"
+          id="paste"
+          spellcheck="false"
+        ></textarea>
+        <label
+          >Chart title
+          <input id="customTitle" maxlength="70" placeholder="My comparison"
+        /></label>
+        <label
+          >Unit <input id="customUnit" maxlength="14" placeholder="Optional"
+        /></label>
+        <p class="warning" id="csvError" role="alert"></p>
+        <button class="jump" id="apply">Play my data</button>
+      </section>
+      <section id="shortcuts" hidden>
+        <dl>
+          <dt>K</dt>
+          <dd>Play or pause the chart</dd>
+          <dt>Left / Right</dt>
+          <dd>Step one measured point</dd>
+          <dt>Home / End</dt>
+          <dd>First or last point</dd>
+          <dt>J</dt>
+          <dd>Hear the next event in context</dd>
+          <dt>1 / 2</dt>
+          <dd>Toggle the left or right voice</dd>
+          <dt>H</dt>
+          <dd>Toggle the listening exercise</dd>
+          <dt>T</dt>
+          <dd>Open the data table</dd>
+          <dt>?</dt>
+          <dd>Show this guide</dd>
+        </dl>
+        <label
+          ><input id="letters" type="checkbox" checked /> Enable single-key
+          shortcuts</label
+        >
+        <p>
+          Tab and Enter also work. Press Escape to close a dialog. Shortcuts
+          pause when typing in a form.
+        </p>
+      </section>
+      <section id="notes" hidden>
+        <p>
+          The lowest value of either series sounds at 165 Hz and the highest at
+          660 Hz. Equal values share a pitch. A nearly pure tone sits on the
+          left and a reed-like sound sits on the right. Either can be muted.
+          Mono keeps both timbres.
+        </p>
+        <p>
+          The horizontal axis sets playback time. Between adjacent observations,
+          pitches follow a straight line in data space. A gap silences that
+          voice until its next connected segment. Step to an isolated value to
+          hear it on its own.
+        </p>
+        <p>
+          An upper chime marks a change of lead. A lower chime marks a touch or
+          a tie. A crossing between two samples is an estimate, never a measured
+          date. Closely spaced events may merge audibly. Use the point reader
+          and table for precise values.
+        </p>
+        <p>
+          WAV export uses the same synthesizer, duration, channel, mono and
+          chime settings. There is no narration track.
+        </p>
+      </section>
+      <section id="tabular" hidden>
+        <div id="dataGrid"></div>
+        <div class="bar">
+          <button id="before">Previous</button><span id="page"></span
+          ><button id="after">Next</button>
+        </div>
+      </section>
+    </dialog>
+    <script type="module" src="./duet.js"></script>
+  </body>
+</html>

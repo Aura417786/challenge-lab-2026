@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-17 07:11:42 UTC",
+  "role": "AI development record. Not a student log.",
+  "title": "Freeze the advice rule before testing",
+  "work": "Trained 125 small decision trees on 3,960 paired views and used 900 separate validation cases for the repeat cut. Stored the model and normalized SHA-256 digests. Started evaluation on new sheets, camera stress and external layout examples.",
+  "ai_decision": "Codex chose the model with local mass features. Fixed-cut validation reached 900/900 compared with 881/900 without them. A 0.17 maximum repeat score and additional geometry checks allowed 370 of 450 controls to be suggested as repeats. The other 80 were deferred.",
+  "change": "No change to the scoring pipeline is allowed during the held evaluations. The split is by generated sheet. The templates are shared. Separate stress and third-party layouts should indicate what this polished validation result misses.",
+  "help": "OpenAI Codex, with no student contribution observed in this step.",
+  "evidence": [
+    "evidence/validation.json",
+    "evidence/freeze.json",
+    "src/model.json",
+    "lab/eval.mjs"
+  ]
+}

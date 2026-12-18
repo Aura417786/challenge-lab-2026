@@ -1,0 +1,962 @@
+[
+  {
+    "i": 0,
+    "gap": 1,
+    "before": 0.7778434684416026,
+    "after": 0.7778434684416026,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 0,
+    "gap": 12,
+    "before": 0.7793207176358952,
+    "after": 0.7793207176358952,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 0,
+    "gap": 29,
+    "before": 0.7628181114753622,
+    "after": 0.7628181114753622,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 1,
+    "gap": 1,
+    "before": 0.7547608463599332,
+    "after": 0.7547608463599332,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 1,
+    "gap": 12,
+    "before": 0.8138332074359399,
+    "after": 0.8138332074359399,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 1,
+    "gap": 29,
+    "before": 0.774063719587496,
+    "after": 0.774063719587496,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 2,
+    "gap": 1,
+    "before": 0.7547710005031231,
+    "after": 0.7547710005031231,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 2,
+    "gap": 12,
+    "before": 0.8101759642955427,
+    "after": 0.8101759642955427,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 2,
+    "gap": 29,
+    "before": 0.8004407343946897,
+    "after": 0.8004407343946897,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 3,
+    "gap": 1,
+    "before": 0.7787319465324629,
+    "after": 0.7787319465324629,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 3,
+    "gap": 12,
+    "before": 0.7106045083075042,
+    "after": 0.7106045083075042,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 3,
+    "gap": 29,
+    "before": 0.775009446110916,
+    "after": 0.775009446110916,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 4,
+    "gap": 1,
+    "before": 0.7141603855227343,
+    "after": 0.7141603855227343,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 4,
+    "gap": 12,
+    "before": 0.6905146636051657,
+    "after": 0.6905146636051657,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 4,
+    "gap": 29,
+    "before": 0.7114962012697891,
+    "after": 0.7114962012697891,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 5,
+    "gap": 1,
+    "before": 0.8050607365161675,
+    "after": 0.8050607365161675,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 5,
+    "gap": 12,
+    "before": 0.8533212861618901,
+    "after": 0.8533212861618901,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 5,
+    "gap": 29,
+    "before": 0.7330120555944897,
+    "after": 0.7330120555944897,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 6,
+    "gap": 1,
+    "before": 0.7248877407546448,
+    "after": 0.7248877407546448,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 6,
+    "gap": 12,
+    "before": 0.7183580425745689,
+    "after": 0.7183580425745689,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 6,
+    "gap": 29,
+    "before": 0.7460865732090308,
+    "after": 0.7460865732090308,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 7,
+    "gap": 1,
+    "before": 0.6930759923571266,
+    "after": 0.6930759923571266,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 7,
+    "gap": 12,
+    "before": 0.726244306486083,
+    "after": 0.726244306486083,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 7,
+    "gap": 29,
+    "before": 0.6740387320976615,
+    "after": 0.6740387320976615,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 8,
+    "gap": 1,
+    "before": 0.7490595388028461,
+    "after": 0.7490595388028461,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 8,
+    "gap": 12,
+    "before": 0.6997296428827747,
+    "after": 0.6997296428827747,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 8,
+    "gap": 29,
+    "before": 0.7710115186483312,
+    "after": 0.7710115186483312,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 9,
+    "gap": 1,
+    "before": 0.7444792676847729,
+    "after": 0.7444792676847729,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 9,
+    "gap": 12,
+    "before": 0.6895526074543483,
+    "after": 0.6895526074543483,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 9,
+    "gap": 29,
+    "before": 0.7047401959974383,
+    "after": 0.7047401959974383,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 10,
+    "gap": 1,
+    "before": 0.6908029256597653,
+    "after": 0.6908029256597653,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 10,
+    "gap": 12,
+    "before": 0.6413832851941025,
+    "after": 0.6413832851941025,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 10,
+    "gap": 29,
+    "before": 0.6901116040483299,
+    "after": 0.6901116040483299,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 11,
+    "gap": 1,
+    "before": 0.7810203463185118,
+    "after": 0.7810203463185118,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 11,
+    "gap": 12,
+    "before": 0.8131175427071174,
+    "after": 0.8131175427071174,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 11,
+    "gap": 29,
+    "before": 0.785174808914065,
+    "after": 0.785174808914065,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 12,
+    "gap": 1,
+    "before": 0.778393692282533,
+    "after": 0.778393692282533,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 12,
+    "gap": 12,
+    "before": 0.7478656357002502,
+    "after": 0.7478656357002502,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 12,
+    "gap": 29,
+    "before": 0.7540742430568446,
+    "after": 0.7540742430568446,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 13,
+    "gap": 1,
+    "before": 0.7428868590377457,
+    "after": 0.7428868590377457,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 13,
+    "gap": 12,
+    "before": 0.8091429293916071,
+    "after": 0.8091429293916071,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 13,
+    "gap": 29,
+    "before": 0.7691134683758873,
+    "after": 0.7691134683758873,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 14,
+    "gap": 1,
+    "before": 0.7586472582094016,
+    "after": 0.7586472582094016,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 14,
+    "gap": 12,
+    "before": 0.6546065076641279,
+    "after": 0.6546065076641279,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 14,
+    "gap": 29,
+    "before": 0.7691485631670752,
+    "after": 0.7691485631670752,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 15,
+    "gap": 1,
+    "before": 0.7282468675658712,
+    "after": 0.7282468675658712,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 15,
+    "gap": 12,
+    "before": 0.7666363904547671,
+    "after": 0.7666363904547671,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 15,
+    "gap": 29,
+    "before": 0.7254305848709957,
+    "after": 0.7254305848709957,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 16,
+    "gap": 1,
+    "before": 0.730160205474725,
+    "after": 0.730160205474725,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 16,
+    "gap": 12,
+    "before": 0.7824829291951124,
+    "after": 0.7824829291951124,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 16,
+    "gap": 29,
+    "before": 0.7539248571480276,
+    "after": 0.7539248571480276,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 17,
+    "gap": 1,
+    "before": 0.8076588023303216,
+    "after": 0.8076588023303216,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 17,
+    "gap": 12,
+    "before": 0.7716913262920377,
+    "after": 0.7716913262920377,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 17,
+    "gap": 29,
+    "before": 0.8414812217757058,
+    "after": 0.8414812217757058,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 18,
+    "gap": 1,
+    "before": 0.7687389550591726,
+    "after": 0.7687389550591726,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 18,
+    "gap": 12,
+    "before": 0.6985546004012863,
+    "after": 0.6985546004012863,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 18,
+    "gap": 29,
+    "before": 0.7967858937932675,
+    "after": 0.7967858937932675,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 19,
+    "gap": 1,
+    "before": 0.813500044448145,
+    "after": 0.813500044448145,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 19,
+    "gap": 12,
+    "before": 0.8268823111700568,
+    "after": 0.8268823111700568,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 19,
+    "gap": 29,
+    "before": 0.829845680528842,
+    "after": 0.829845680528842,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 20,
+    "gap": 1,
+    "before": 0.6885207472878806,
+    "after": 0.6885207472878806,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 20,
+    "gap": 12,
+    "before": 0.7080566707560239,
+    "after": 0.7080566707560239,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 20,
+    "gap": 29,
+    "before": 0.775832481872387,
+    "after": 0.775832481872387,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 21,
+    "gap": 1,
+    "before": 0.7139015645448836,
+    "after": 0.7139015645448836,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 21,
+    "gap": 12,
+    "before": 0.6783182895068023,
+    "after": 0.6783182895068023,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 21,
+    "gap": 29,
+    "before": 0.6433236783123538,
+    "after": 0.6433236783123538,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 22,
+    "gap": 1,
+    "before": 0.7736771015198373,
+    "after": 0.7736771015198373,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 22,
+    "gap": 12,
+    "before": 0.7614767976325303,
+    "after": 0.7614767976325303,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 22,
+    "gap": 29,
+    "before": 0.7636112613477339,
+    "after": 0.7636112613477339,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 23,
+    "gap": 1,
+    "before": 0.7803951045064584,
+    "after": 0.7803951045064584,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 23,
+    "gap": 12,
+    "before": 0.7762160889842152,
+    "after": 0.7762160889842152,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 23,
+    "gap": 29,
+    "before": 0.8195237954020597,
+    "after": 0.8195237954020597,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 24,
+    "gap": 1,
+    "before": 0.735880010988493,
+    "after": 0.735880010988493,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 24,
+    "gap": 12,
+    "before": 0.7220570271600575,
+    "after": 0.7220570271600575,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 24,
+    "gap": 29,
+    "before": 0.7357026090034305,
+    "after": 0.7357026090034305,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 25,
+    "gap": 1,
+    "before": 0.730047342123505,
+    "after": 0.730047342123505,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 25,
+    "gap": 12,
+    "before": 0.8119109535218986,
+    "after": 0.8119109535218986,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 25,
+    "gap": 29,
+    "before": 0.7750155981112241,
+    "after": 0.7750155981112241,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 26,
+    "gap": 1,
+    "before": 0.7646377859607186,
+    "after": 0.7646377859607186,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 26,
+    "gap": 12,
+    "before": 0.7147249586032888,
+    "after": 0.7147249586032888,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 26,
+    "gap": 29,
+    "before": 0.7429834540623089,
+    "after": 0.7429834540623089,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 27,
+    "gap": 1,
+    "before": 0.7845623230519699,
+    "after": 0.7845623230519699,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 27,
+    "gap": 12,
+    "before": 0.7890870607204374,
+    "after": 0.7890870607204374,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 27,
+    "gap": 29,
+    "before": 0.789982648268656,
+    "after": 0.789982648268656,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 28,
+    "gap": 1,
+    "before": 0.7087923214191858,
+    "after": 0.7087923214191858,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 28,
+    "gap": 12,
+    "before": 0.709746580140838,
+    "after": 0.709746580140838,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 28,
+    "gap": 29,
+    "before": 0.7827752087455898,
+    "after": 0.7827752087455898,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 29,
+    "gap": 1,
+    "before": 0.7071439300747716,
+    "after": 0.7071439300747716,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 29,
+    "gap": 12,
+    "before": 0.7794310032722549,
+    "after": 0.7794310032722549,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 29,
+    "gap": 29,
+    "before": 0.8010538549200963,
+    "after": 0.8010538549200963,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 30,
+    "gap": 1,
+    "before": 0.7326792405372903,
+    "after": 0.7326792405372903,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 30,
+    "gap": 12,
+    "before": 0.7340916432121021,
+    "after": 0.7340916432121021,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 30,
+    "gap": 29,
+    "before": 0.741711236028117,
+    "after": 0.741711236028117,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 31,
+    "gap": 1,
+    "before": 0.7112521833609843,
+    "after": 0.7112521833609843,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 31,
+    "gap": 12,
+    "before": 0.7297405348291284,
+    "after": 0.7297405348291284,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 31,
+    "gap": 29,
+    "before": 0.756369813779525,
+    "after": 0.756369813779525,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 32,
+    "gap": 1,
+    "before": 0.8003698742084774,
+    "after": 0.8003698742084774,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 32,
+    "gap": 12,
+    "before": 0.8046225263085912,
+    "after": 0.8046225263085912,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 32,
+    "gap": 29,
+    "before": 0.7125853399690865,
+    "after": 0.7125853399690865,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 33,
+    "gap": 1,
+    "before": 0.7331066684536282,
+    "after": 0.7331066684536282,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 33,
+    "gap": 12,
+    "before": 0.7602219655141813,
+    "after": 0.7602219655141813,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 33,
+    "gap": 29,
+    "before": 0.7542303533001887,
+    "after": 0.7542303533001887,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 34,
+    "gap": 1,
+    "before": 0.6559248667148733,
+    "after": 0.6559248667148733,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 34,
+    "gap": 12,
+    "before": 0.7014397438200766,
+    "after": 0.7014397438200766,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 34,
+    "gap": 29,
+    "before": 0.7541211649517484,
+    "after": 0.7541211649517484,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 35,
+    "gap": 1,
+    "before": 0.7344043608779867,
+    "after": 0.7344043608779867,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 35,
+    "gap": 12,
+    "before": 0.761256579298252,
+    "after": 0.761256579298252,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 35,
+    "gap": 29,
+    "before": 0.7884444949877533,
+    "after": 0.7884444949877533,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 36,
+    "gap": 1,
+    "before": 0.7494697575774888,
+    "after": 0.7494697575774888,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 36,
+    "gap": 12,
+    "before": 0.70909990329504,
+    "after": 0.70909990329504,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 36,
+    "gap": 29,
+    "before": 0.7203662689515348,
+    "after": 0.7203662689515348,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 37,
+    "gap": 1,
+    "before": 0.7133449598774272,
+    "after": 0.7133449598774272,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 37,
+    "gap": 12,
+    "before": 0.7825804178264066,
+    "after": 0.7825804178264066,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 37,
+    "gap": 29,
+    "before": 0.7036359007319497,
+    "after": 0.7036359007319497,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 38,
+    "gap": 1,
+    "before": 0.7233535170448572,
+    "after": 0.7233535170448572,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 38,
+    "gap": 12,
+    "before": 0.6849274081309644,
+    "after": 0.6849274081309644,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 38,
+    "gap": 29,
+    "before": 0.7606907988496701,
+    "after": 0.7606907988496701,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 39,
+    "gap": 1,
+    "before": 0.7800947457539616,
+    "after": 0.7800947457539616,
+    "chosen": "hold",
+    "reason": "Predicted pauses still contain too much speech. Check the recording and subtitle pairing."
+  },
+  {
+    "i": 39,
+    "gap": 12,
+    "before": 0.7644578468428144,
+    "after": 0.7644578468428144,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  },
+  {
+    "i": 39,
+    "gap": 29,
+    "before": 0.8072451239868316,
+    "after": 0.8072451239868316,
+    "chosen": "hold",
+    "reason": "Two distant shifts explain this audio equally well. A human needs to choose."
+  }
+]
