@@ -18,7 +18,7 @@ A collection of small, testable answers to real problems. Open a demo, change on
 
 | Live demo | What to try | Evidence and limits |
 |:--|:--|:--|
-| **[Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)**<br>[Source](Foldwell) | Measure 10 cards, enter 80, then try 100 on A5. Print a tiled master or move to A4 for a direct cut. | 180 paper limits checked by counting and 25 PDF pages read back. Verify a physical proof before a batch. |
+| **[Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)**<br>[Source](Foldwell) | Enter a stack of 100 cards. Switch between A4 and A5, then print two strips to check the fit. | 13 PDF exports and 31 pages checked independently. A physical fit still needs a test fold. |
 | **[Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/)**<br>[Source](Slipcut) | Move the caption track out of sync, then listen before accepting each suggested edit. | Mean absolute boundary error fell from 806.4 to 66.8 ms in 165 controlled cases across 33 held-out speakers. One case was held for review. |
 | **[Jetloom 9](https://jetloom-nine.huafeihua560.chatgpt.site/)**<br>[Source](https://github.com/Aura417786/jetloom) | Fly a 36-second heat. In the flight recorder, hold one input for another 200 ms. The lead changes hands. | Two independent implementations agreed across 2,399,760 sampled simulation ticks. Real controllers still need field testing. |
 | **[PlotDuet](https://plotduet-listen.huafeihua560.chatgpt.site/)**<br>[Source](PlotDuet) | Listen to the [same six clips](https://plotduet-listen.huafeihua560.chatgpt.site/#ear=41), check measured rows and tell a touch from a reversal. | All 48 WAV cue onsets were within one stereo frame of the calculated crossing. No human listening study. |

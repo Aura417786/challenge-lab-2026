@@ -5,7 +5,7 @@ Each linked download is a standalone build input. The SHA-256 column refers to t
 
 | Source | Archive | SHA-256 |
 |:--|:--|:--|
-| [Foldwell](Foldwell) | [Download](https://foldwell-paper-lab.huafeihua560.chatgpt.site/source.zip) | b682544c4945d925eb603d51c250fd55dd527bac0e9355e1c37f868fc8d2ac6e |
+| [Foldwell](Foldwell) | [Download](https://foldwell-paper-lab.huafeihua560.chatgpt.site/source.zip) | 4555c866047387fddc242e3ae54185617a28ac7a4697021afbf507309af8a3bb |
 | [Slipcut](Slipcut) | [Download](https://slipcut-captions.huafeihua560.chatgpt.site/source.zip) | 425f72bb678a54bcb107ce2801690d5aeb5981f68b0288b77a4ef61c0397760f |
 | [Jetloom 9](https://github.com/Aura417786/jetloom) | [Download](https://jetloom-nine.huafeihua560.chatgpt.site/source.zip) | aeea8271770e08cbea1ea794589cb6c17f80c46b0a1082c59df78138f26ac20d |
 | [PlotDuet](PlotDuet) | [Download](https://plotduet-listen.huafeihua560.chatgpt.site/source.zip) | c56fdacf61213b50e375cf51a919ba9034571ff45e90392756ade531e93a5db0 |

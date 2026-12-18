@@ -17,6 +17,7 @@ import { zipSync } from 'fflate'
 const files = [
   'proof/fixtures.mjs',
   'proof/readback.py',
+  'proof/trials.py',
   'README.md',
   'LICENSE',
   'THIRD_PARTY.txt',

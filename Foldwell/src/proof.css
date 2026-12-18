@@ -1,0 +1,248 @@
+.proofOpener {
+  display: flex;
+  gap: 0.56rem;
+  align-items: center;
+  justify-content: flex-start;
+  background: #faf6f2;
+  border: 1px solid #eddfd4;
+  color: #7d3a1d;
+  padding: 0.64rem 0.78rem;
+}
+.proofOpener:hover:not(:disabled) {
+  background: #f8ece1;
+}
+.proofOpener > svg:first-child {
+  color: #b24316;
+}
+.proofOpener small {
+  font-size: 0.81rem;
+  color: #78492f;
+  font-weight: 510;
+  margin-left: auto;
+}
+.proofOpener > svg:last-child {
+  width: 1rem;
+}
+dialog:has(.proofStudio) {
+  width: min(94vw, 51rem);
+}
+.proofStudio {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  margin-top: 1.24rem;
+  gap: 1.7rem;
+}
+.proofPreview {
+  background-color: #f1f4f2;
+  background-image: radial-gradient(#c8d6ce 0.7px, transparent 0.8px);
+  background-size: 13px 13px;
+  padding: 1.6rem 0.89rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.92rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.proofPaper {
+  width: min(84%, 11.2rem);
+  height: auto;
+  box-shadow:
+    0 2px 3px #1a3e3120,
+    0 9px 20px #182d2520;
+  margin-bottom: 1.3rem;
+  border: 1px solid #d0d9d4;
+}
+.proofCta {
+  font-weight: 740;
+  line-height: 1.4;
+}
+.proofPreview small {
+  font-variant-numeric: tabular-nums;
+  margin: 0.22rem 0 0.12rem;
+  color: #475a54;
+  font-size: 0.86rem;
+}
+.proofPreview .primary {
+  margin-top: 0.88rem;
+}
+.proofNotice {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #235448;
+  max-width: 14rem;
+}
+.proofNotice:not(:empty) {
+  margin-top: 0.82rem;
+}
+.proofSteps h3 {
+  font-size: 1.03rem;
+  margin: 1rem 0 0;
+  display: flex;
+  gap: 0.52rem;
+  align-items: center;
+  line-height: 1.24;
+}
+.proofSteps h3:first-child {
+  margin-top: 0;
+}
+.proofSteps h3 span {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e4f1ed;
+  color: #076354;
+  font-size: 0.84rem;
+}
+.proofSteps p {
+  font-size: 0.918rem;
+  line-height: 1.51;
+  margin: 0.48rem 0 0;
+}
+.proofReadings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0.86rem 0 0.52rem;
+}
+.proofReadings label > span:first-child {
+  display: block;
+  color: #485450;
+  font-size: 0.89rem;
+  font-weight: 620;
+  margin-bottom: 0.32rem;
+}
+.proofInput {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #9caaa3;
+  border-radius: 0.67rem;
+  background: #fff;
+}
+.proofInput:focus-within {
+  outline: 3px solid #286eaf;
+  outline-offset: 2px;
+}
+.proofInput span {
+  font-size: 0.875rem;
+  padding-right: 0.64rem;
+  color: #53635c;
+}
+.proofInput input {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  background: none;
+  padding: 0.69rem 0.26rem 0.65rem 0.68rem;
+  border: 0;
+  border-radius: 0.7rem;
+  outline: none;
+}
+#printRule,
+.proofSteps .proofCaution {
+  color: #505d5a;
+  font-size: 0.82rem;
+  line-height: 1.47;
+}
+.proofSteps .proofCaution {
+  color: #94401d;
+}
+.proofResult {
+  margin: 0.75rem 0;
+  padding: 0.8rem 1rem 0.92rem;
+  background: #eff7f3;
+  border-radius: 0.84rem;
+  border-left: 3px solid #15705d;
+  color: #0e5546;
+}
+.proofResult.caution {
+  background: #fff2e9;
+  border-color: #b8471b;
+  color: #8c3516;
+}
+.proofResult p {
+  font-size: 0.876rem;
+  line-height: 1.45;
+  margin-top: 0.32rem;
+}
+.applyProof {
+  background: #145f51;
+  color: white;
+  margin-top: 0.56rem;
+  padding: 0.55rem 1rem;
+}
+.applyProof:hover:not(:disabled) {
+  background: #0d473b;
+}
+@media (max-width: 680px) {
+  .proofStudio {
+    display: block;
+    margin-top: 1rem;
+  }
+  .proofPreview {
+    padding: 0.92rem;
+    display: grid;
+    grid-template-columns: 28% minmax(0, 1fr);
+    gap: 0 1rem;
+    text-align: left;
+    margin-bottom: 1.28rem;
+  }
+  .proofPaper {
+    grid-row: 1/4;
+    align-self: center;
+    width: 100%;
+    max-height: 8rem;
+    margin: 0;
+    justify-self: center;
+  }
+  .proofPreview small {
+    font-size: 0.8rem;
+  }
+  .proofCta {
+    font-size: 0.92rem;
+  }
+  .proofPreview .primary {
+    font-size: 0.85rem;
+    padding: 0.53rem 0.61rem;
+    margin-top: 0.36rem;
+  }
+  .proofPreview .lucide {
+    width: 1rem;
+  }
+  .proofNotice {
+    grid-column: 1/-1;
+    max-width: none;
+  }
+  .proofOpener {
+    gap: 0.43rem;
+  }
+  .proofOpener small {
+    font-size: 0.76rem;
+  }
+  .proofSteps h3 {
+    font-size: 0.98rem;
+  }
+}
+@media (max-width: 375px) {
+  .proofPreview {
+    padding: 0.62rem;
+    gap: 0 0.74rem;
+  }
+  .proofPreview .lucide,
+  .proofOpener > svg:last-child {
+    display: none;
+  }
+  .proofReadings {
+    gap: 0.5rem;
+  }
+  .proofInput span {
+    font-size: 0.8rem;
+  }
+  .proofReadings label > span:first-child {
+    font-size: 0.84rem;
+  }
+}

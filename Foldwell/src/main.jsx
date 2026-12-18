@@ -23,6 +23,7 @@ import { Viewer } from './view.jsx'
 import { TiledButton, TiledExport } from './Tiled.jsx'
 import { tiles } from './tiles.mjs'
 import './style.css'
+import { ProofCard, ProofStudio } from './Proof.jsx'
 
 const Studio = createContext(null)
 const initialText = 'A sliding sleeve for 63 × 88 × 18 mm cards'
@@ -243,8 +244,8 @@ function Gauge({ props }) {
           : 'Print correction ×' + (50 / props.mm).toFixed(4)}
       </summary>
       <p>
-        Print once at 100%. If the 50 mm line is off, first turn off printer scaling. If it still
-        differs, enter its measured length here.
+        Use the original, uncorrected 50 mm line with printer scaling off. Enter one reading only if
+        both directions agree. For two measurements, use the test fold above.
       </p>
       <form
         onSubmit={(e) => {
@@ -400,6 +401,15 @@ const parts = [
       )}
     </div>
   )),
+  define(
+    'FitProof',
+    'Test the printer and the two tray sections that fit on a single sheet',
+    { count: z.number() },
+    function TestFold({ props }) {
+      const { p, proof } = useContext(Studio)
+      return <ProofCard p={p} count={props.count} open={proof} />
+    },
+  ),
   define('Gauge', 'Calibrate a physical print with one measured line', nums, Gauge),
   define(
     'TiledMaster',
@@ -529,8 +539,9 @@ function App() {
     }
   }
   const master = () => setM('master')
+  const proof = () => setM('proof')
   return (
-    <Studio.Provider value={{ v, p, push, master }}>
+    <Studio.Provider value={{ v, p, push, master, proof }}>
       <header>
         <div className="brand">
           <svg width="37" height="37" viewBox="0 0 40 40" fill="#f15220">
@@ -678,11 +689,17 @@ function App() {
             The OpenUI React renderer builds the size, fit and paper controls. A measured pile adds
             a Stack control that calculates how many items can fit. If a part cannot print at 100%,
             Refit offers only workable changes. TiledMaster appears when an oversized pattern can be
-            joined from 12 sheets or fewer. All dimensions remain editable.
+            joined from 12 sheets or fewer. FitProof counts the full-size sample strips that fit
+            beside a two-axis print check. All dimensions remain editable.
           </p>
           <a href="./source.zip" download>
             Download the source package
           </a>
+        </Modal>
+      )}
+      {modal === 'proof' && (
+        <Modal title="Test the fit" close={close}>
+          <ProofStudio v={v} p={p} push={push} save={saveFile} />
         </Modal>
       )}
       {modal === 'master' && (
@@ -723,6 +740,10 @@ function App() {
               </button>
             ))
           )}
+          <button className="example" onClick={proof}>
+            <Printer />
+            Test the fit first
+          </button>
           <a href="./source.zip" download>
             Source package
           </a>

@@ -1,4 +1,5 @@
 import { depth } from './stack.mjs'
+import { trial } from './proof.mjs'
 import { tiles } from './tiles.mjs'
 import { plan } from './paper.mjs'
 // A small inspectable on-device intent model. Positive examples were authored for this studio.
@@ -200,7 +201,7 @@ export function infer(text) {
 export function program(v) {
   const p = plan(v)
   const fit = { sleeve: 'SlideFit', lid: 'LidFit', tray: 'OpenFit' }[v.style]
-  const items = ['measure', 'clearance', 'stock', 'paper', 'output', 'gauge']
+  const items = ['measure', 'clearance', 'stock', 'paper', 'output', 'proof', 'gauge']
   if (v.stack) {
     if (depth(v.stack) !== v.z) throw Error('Please check the sample height.')
     items.splice(1, 0, 'stack')
@@ -218,6 +219,7 @@ export function program(v) {
     'stock = Cardstock(' + v.stock + ')',
     'paper = Paper("' + v.paper + '")',
     'output = Output(' + p.sheets.length + ')',
+    'proof = FitProof(' + trial(p).strips.length + ')',
     'gauge = Gauge(' + p.calibration + ')',
     ...(p.blocked ? ['repair = Refit("' + v.style + '")'] : []),
     ...(book ? ['master = TiledMaster(' + book.pages.length + ')'] : []),
