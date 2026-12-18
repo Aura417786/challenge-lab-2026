@@ -4,7 +4,7 @@
 
 | 现场问题 | 动手试一次 | 核查依据 |
 | --- | --- | --- |
-| [Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) 能否把物件装进一张纸折出的盒子 | 输入三边尺寸，调松紧，比较带盖盒和抽屉盒的展开图 | [几何测试](Foldwell) 用固定随机种子测了 4,800 组参数。纸张厚度和打印缩放仍需实测 |
+| [Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) 多加 20 张卡，原来的纸还够吗 | 量 10 张卡，试装 100 张。选 A5 拼接描图，或用 A4 直接剪裁 | [几何测试](Foldwell) 枚举核对 180 组装卡上限，独立读回 25 页 PDF。实物松紧要试折 |
 | [Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/) 字幕越播越慢怎么办 | 选择漂移样例，听一个片段，对照修复前后再确认 | [评估记录](Slipcut) 使用未参与训练的 33 位朗读者。误差来自人为加入的受控偏移 |
 | [Jetloom 9](https://jetloom-nine.huafeihua560.chatgpt.site/lab.html#finish) 胜负是哪一刻改变的 | 只改一次按键时长，再看终点和倒数三道门 | [独立项目](https://github.com/Aura417786/jetloom) 包含逐帧复算、测试、展台手册和工具使用说明 |
 | [PlotDuet](https://plotduet-listen.huafeihua560.chatgpt.site/) 只靠声音能找到曲线交叉点吗 | 先听两条发电量曲线，再用键盘核对相邻年份 | [能源数据与声音映射](PlotDuet) 可复算，尚未进行真人听辨实验 |

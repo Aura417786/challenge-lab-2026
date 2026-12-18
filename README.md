@@ -11,14 +11,14 @@ A collection of small, testable answers to real problems. Open a demo, change on
 
 | Fold a box around the thing in your pocket | Repair a caption that lands too late |
 |:--|:--|
-| [![Turn three measurements into a printable box](previews/Foldwell.png)](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) | [![Repair caption drift without uploading a recording](previews/Slipcut.png)](https://slipcut-captions.huafeihua560.chatgpt.site/) |
+| [![Fold a sleeve for a growing deck of cards](previews/Foldwell.png)](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) | [![Repair caption drift without uploading a recording](previews/Slipcut.png)](https://slipcut-captions.huafeihua560.chatgpt.site/) |
 | [Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) · [Source](Foldwell) | [Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/) · [Source](Slipcut) |
 
 ## Field guide
 
 | Live demo | What to try | Evidence and limits |
 |:--|:--|:--|
-| **[Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)**<br>[Source](Foldwell) | Enter the size of a small object. Try folding a lid, then check the clearance and paper fit on the print sheet. | 4,082 feasible layouts from 4,800 seeded combinations. A real paper fit still needs a print test. |
+| **[Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)**<br>[Source](Foldwell) | Measure 10 cards, enter 80, then try 100 on A5. Print a tiled master or move to A4 for a direct cut. | 180 paper limits checked by counting and 25 PDF pages read back. Verify a physical proof before a batch. |
 | **[Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/)**<br>[Source](Slipcut) | Move the caption track out of sync, then listen before accepting each suggested edit. | Median error fell from 806 to 67 ms across controlled edits for 33 held-out speakers. One case was held for review. |
 | **[Jetloom 9](https://jetloom-nine.huafeihua560.chatgpt.site/)**<br>[Source](https://github.com/Aura417786/jetloom) | Fly a 36-second heat. In the flight recorder, hold one input for another 200 ms. The lead changes hands. | Two independent implementations agreed across 2,399,760 sampled simulation ticks. Real controllers still need field testing. |
 | **[PlotDuet](https://plotduet-listen.huafeihua560.chatgpt.site/)**<br>[Source](PlotDuet) | Play the lines in stereo or mono, listen for a crossing and check the numbers on either side. | The exercise uses measured annual data. No listening study with human participants has been run. |
