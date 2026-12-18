@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; style-src 'unsafe-inline'; media-src data:; script-src 'sha256-__DIGEST__'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; style-src 'unsafe-inline'; media-src blob: data:; script-src 'sha256-__DIGEST__'">
 <title>Independent reading · Showback</title>
 <style>
 *{box-sizing:border-box}
@@ -35,6 +35,47 @@ aside{margin:22px 0;background:#edf3e8;padding:16px;border-radius:9px;font-size:
 [hidden]{display:none}
 @media(max-width:850px){main{grid-template-columns:1fr}#reading{position:static}body{padding:18px}}
 @media(max-width:480px){form>div{grid-template-columns:1fr}form>div label:last-child{grid-column:auto}}
+#sample{font:22px/1.25 Georgia,serif;margin-top:15px}
+#sample button{display:flex;align-items:center;text-align:left;gap:12px;font:inherit;margin:6px 0;width:100%;background:white;border-color:#877c9c;overflow-wrap:anywhere}
+#sample span{font:650 14px system-ui,sans-serif;color:#58526c;flex-shrink:0}
+#sample button[aria-pressed=true]{background:#413065;color:#fff;border-color:#413065}
+#sample button[aria-pressed=true] span{color:#eee8ff}
+#demo{padding:17px;margin-top:15px}
+#marker{padding:16px 0;min-width:0;border-top:1px solid #898b7f;border-bottom:1px solid #898b7f;margin-top:20px}
+#marker strong{font:500 23px/1.2 Georgia,serif}
+#marker label,#marker p,#marker li,#replyFoot,#hint,#warning,#filmHelp,#markStatus{font-size:15px}
+#markers {padding:0;margin:10px 0 0}
+#markers li{display:flex;flex-wrap:wrap;align-items:center;margin:6px 0;gap:8px}
+#markers li button:first-child{flex:1 1 auto;text-align:left}
+#markers li button{font-size:15px;border-color:#9e988d}
+#pin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#pin>button{background:#513578;color:white;flex-grow:1}
+#pin select{display:block;margin-top:4px;width:100%}
+#pin label{flex:1 1 40%;margin:0}
+#pin select,#pin button{font-size:16px}
+#pin{align-items:flex-end}
+#clock{font:600 13px/1.35 monospace;color:#513578;margin-top:6px}
+#markStatus{display:block;margin:8px 0 0;color:#513578;font-weight:600}
+#wrap{min-width:0}
+#reading{position:static}
+#hint,#filmHelp,#replyFoot,#warning{color:#414e44;margin:7px 0 12px}
+#signed{background:#f2f0e8;padding:14px;border-radius:10px;margin:16px 0}
+#signed summary{font-weight:680;cursor:pointer;font-size:16px;padding:8px 0}
+#signed input[type=file]{font-size:14px;min-height:40px}
+#signed .agree{display:flex;align-items:flex-start;gap:10px;font-weight:500}
+#signed input[type=checkbox]{width:20px;min-height:auto;height:20px;flex-shrink:0;padding:0;margin-top:0}
+#strip{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#strip button{font-size:14px}
+#pairStatus{overflow-wrap:anywhere;font-size:15px;margin:10px 0}
+#preview{max-height:230px;margin-top:12px}
+#sample button,#markers li button,#reason{border-radius:8px}
+#demo strong{font-size:15px}
+#media button,#media select{font-size:16px}
+#replyFoot{margin-top:12px}
+#erase{width:100%;background:transparent;border-color:transparent;color:#354f43;text-decoration:underline;font-size:15px}
+@media (min-width:851px) and (max-height:760px){video{max-height:310px}main{margin-top:15px}}
+@media (max-width:480px){#pin label{flex-basis:100%} #sample{font-size:19px} #marker{padding:12px 0} #pin button{width:100%} #media section{gap:7px} #demo{padding:10px} #reading{min-width:0}}
+
 </style></head>
 <body>
 <header><strong>Showback</strong><span id="version"></span></header>
@@ -46,12 +87,32 @@ aside{margin:22px 0;background:#edf3e8;padding:16px;border-radius:9px;font-size:
 <video id="v" controls muted playsinline loop aria-label="Signed notice for independent review"></video>
 <section><button id="again">Play from start</button><label>Speed <select id="speed"><option value="1">1×</option><option value="0.75">0.75×</option><option value="0.5">0.5×</option></select></label></section>
 </div>
-<div id="demo" hidden><strong>Practice only · No ASL footage</strong><p id="sample"></p></div>
-<aside>This file works offline. Leave any uncertain field blank. A reply contains your answers, comment and a random copy reference. No name, recording or account is required. Only return the file to the person who invited you. You can stop at any time.</aside>
+<div id="demo" hidden><strong>Practice only · No ASL footage</strong><div id="sample" role="group" aria-label="Practice passages"></div></div>
+<div id="marker">
+<strong>Point to a moment</strong>
+<p id="hint">Pause near the part you want to discuss. Choose a reason, then mark it. No typing needed.</p>
+<div id="pin">
+<label>What to check<select id="reason"></select></label>
+<button id="mark" type="button">Mark here</button>
+</div>
+<div id="clock"></div>
+<ol id="markers" aria-label="Parts to check"></ol>
+<span id="markStatus" role="status"></span>
+</div>
+<aside>This card works offline. Return a file only if you want to. Agree on access, payment and deletion first. You can stop or clear your work. Returning a file requires a separate, private channel.</aside>
 </div>
 <form id="reply" autocomplete="off">
 <h2>What came through?</h2>
-<p>Missing details matter too. This is feedback on the notice, never a test of you.</p>
+<details id="signed"><summary>Reply in a signed video</summary>
+<p id="filmHelp">Choose a permitted MP4 up to 16 MiB and three minutes. Preview it here. The reply saves a file fingerprint and size only. Send the original separately through your agreed private channel.</p>
+<label>Local video<input type="file" id="chooseFilm" accept="video/mp4,.mp4" aria-describedby="filmHelp"></label>
+<video hidden id="preview" controls muted playsinline aria-label="Review your optional signed response"></video>
+<p id="pairStatus" role="status"></p>
+<div id="pairControls" hidden><label class="agree"><input type="checkbox" id="okFilm">I have permission from everyone shown. I agree to return a file reference. The video may identify me.</label></div>
+<div id="strip"><button id="unlink" type="button" hidden>Leave out video</button></div>
+<p id="warning">Check for private details, audio and location data. The card never accesses a camera or sends the file.</p>
+</details>
+<p>All five fields are optional. You can use just a mark or a signed video. Leave uncertain answers blank.</p>
 <div>
 <label>Day<select id="day" name="day"><option value="">Unclear</option></select></label>
 <label>Start time<input type="time" name="time"></label>
@@ -65,6 +126,8 @@ aside{margin:22px 0;background:#edf3e8;padding:16px;border-radius:9px;font-size:
 <label><input type="radio" name="decision" value="read"> Return my reading for comparison</label></fieldset>
 <button type="submit">Save reply file</button>
 <p id="warn" role="status"></p>
+<p id="replyFoot">The JSON includes your answers, note, recommendation, marks, copy reference and any video fingerprint you chose. No name or account is needed. A download stays on your device.</p>
+<button type="button" id="erase">Clear this card</button>
 </form></main>
 <script type="application/json" id="envelope">__ENVELOPE__</script>
 <script>__CODE__</script></body></html>

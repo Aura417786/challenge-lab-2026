@@ -1,0 +1,229 @@
+#trackNote {
+  margin: 22px 0 0;
+  padding: 16px 20px;
+  background: #ffefdd;
+  color: #63330e;
+  border: 1px solid #d9a870;
+  border-radius: 14px;
+  font-size: 14px;
+}
+#trackNote h2 {
+  font:
+    600 20px/1.2 Newsreader,
+    Georgia,
+    serif;
+}
+#trackReport {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+#trackConsent {
+  display: flex;
+  align-items: flex-start;
+  max-width: 920px;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+#trackConsent input {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  margin: 0;
+}
+#examplePair,
+.batchTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#examplePair {
+  font-size: 14px;
+  margin: 10px 4px 0;
+  color: #405148;
+  gap: 3px;
+}
+#examplePair button {
+  min-height: 36px;
+  font-weight: 700;
+}
+#scope {
+  color: #495749;
+  letter-spacing: 0.08em;
+}
+#overview {
+  margin-top: 12px;
+}
+#overview p,
+#replyBrief,
+#spotExplanation {
+  margin: 9px 0;
+  font-weight: 560;
+  font-size: 15px;
+  line-height: 1.5;
+}
+#overview p.attention {
+  background: var(--tint);
+  padding: 11px 14px;
+  border-left: 4px solid #9e4a14;
+  color: #713008;
+}
+#openReplies,
+#flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+#openReplies {
+  margin: 18px 0 10px;
+}
+#openReplies button,
+#flags button {
+  border: 1px solid #71668e;
+  color: #453067;
+  min-height: 44px;
+  line-height: 1.3;
+  background: #f2effb;
+  padding: 10px 16px;
+  gap: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 12px;
+  text-align: left;
+  white-space: normal;
+}
+#openReplies button {
+  flex: 1 1 200px;
+  background: #f9f9f2;
+  color: #293f31;
+  border-color: #a4aea4;
+}
+#openReplies button strong {
+  font-size: 16px;
+}
+#openReplies button span {
+  font-weight: 400;
+  font-size: 14px;
+}
+#openReplies button[aria-pressed="true"] {
+  background: #224634;
+  color: #fff;
+  border-color: #224634;
+}
+#openReplies button:hover,
+#flags button:hover {
+  box-shadow: 0 0 0 1.5px #6949ad;
+}
+#comments,
+#separate {
+  border-top: 1px solid var(--line);
+  margin: 17px 0 0;
+  padding-top: 13px;
+}
+#comments h3,
+#separate h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+#separate p,
+#privateReminder,
+#pinHelp,
+#visualOnly {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3b4a40;
+  margin-bottom: 12px;
+}
+#checked {
+  margin-top: 10px;
+  font-weight: 660;
+}
+#returned,
+#pinnedClip {
+  width: 100%;
+  max-height: 44vh;
+  border-radius: 12px;
+  background: #18261c;
+  object-fit: contain;
+}
+#returned {
+  max-width: 610px;
+}
+#spot {
+  width: min(94vw, 780px);
+}
+#spot blockquote {
+  color: #362354;
+  background: #f2effb;
+  padding: 20px;
+  margin: 18px 0;
+  font:
+    500 clamp(25px, 4vw, 38px)/1.25 Newsreader,
+    Georgia,
+    serif;
+  border-left: 5px solid #7761b5;
+}
+#spot h2 {
+  margin-bottom: 10px;
+}
+#spotType {
+  padding-right: 36px;
+}
+#spot .actions {
+  margin: 12px 0 24px;
+}
+#pinHelp {
+  margin-top: 16px;
+}
+#privateReminder {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#table tr.split th {
+  border-left: 4px solid #a14c12;
+}
+#table tr.split td {
+  font-weight: 700;
+}
+#table table {
+  table-layout: fixed;
+}
+#table caption {
+  text-align: left;
+  font-size: 14px;
+  padding-bottom: 6px;
+}
+@media (max-width: 520px) {
+  #answer table {
+    font-size: 13px;
+  }
+  #table th,
+  #table td {
+    padding: 9px 4px;
+  }
+  #flags button {
+    width: 100%;
+  }
+  #examplePair {
+    margin-top: 16px;
+  }
+  #openReplies button {
+    gap: 2px;
+    padding: 10px 11px;
+  }
+  #openReplies button strong {
+    font-size: 14px;
+  }
+  #openReplies button span {
+    font-size: 13px;
+  }
+  #spot .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

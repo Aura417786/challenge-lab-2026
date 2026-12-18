@@ -150,6 +150,15 @@
           </button>
         </section>
       </div>
+      <section id="trackNote" hidden aria-label="MP4 check">
+        <h2>Before making a card</h2>
+        <p id="trackReport"></p>
+        <label id="trackConsent" hidden
+          ><input type="checkbox" id="shareCheck" />I checked the extra or
+          unidentified tracks. I have permission to share the entire file, and
+          it gives away no answers outside the signs.</label
+        >
+      </section>
       <section id="independent">
         <div class="stamp" aria-hidden="true"><i data-lucide="mails"></i></div>
         <div class="copy">
@@ -165,15 +174,68 @@
           ><input type="file" id="reply" accept=".json" hidden />
         </div>
       </section>
+      <div id="examplePair" hidden>
+        <p>
+          See two different room numbers and a third response with just a mark.
+          Written practice only.
+        </p>
+        <button id="tryPair" class="underline">
+          Try a split reading <span aria-hidden="true">↗</span>
+        </button>
+      </div>
       <p role="status" id="status"></p>
       <section id="answer" hidden>
-        <h2>Independent reading</h2>
+        <div class="batchTitle">
+          <h2>Independent reading</h2>
+          <span class="tiny" id="scope"></span>
+        </div>
+        <div id="overview"></div>
+        <div id="openReplies" role="group" aria-label="Open responses"></div>
+        <div id="replyBrief"></div>
         <div id="table"></div>
+        <p id="visualOnly" hidden>
+          The reader used visual feedback alone. No field comparison was made.
+        </p>
+        <div id="comments" hidden>
+          <h3>Revisit a mark</h3>
+          <div id="flags"></div>
+        </div>
+        <div id="separate" hidden>
+          <h3>Private video response</h3>
+          <p>
+            With the reader’s permission, select their original, separately
+            returned MP4 to check the file and review it here. It stays on this
+            device. File matching cannot confirm the sender.
+          </p>
+          <div class="actions">
+            <button id="chooseResponse" class="outline">
+              Check response MP4
+            </button>
+            <button id="forget" class="outline" hidden>
+              Remove from player
+            </button>
+          </div>
+          <input type="file" id="feedback" accept=".mp4,video/mp4" hidden />
+          <p id="checked" role="status"></p>
+          <video
+            id="returned"
+            controls
+            playsinline
+            muted
+            hidden
+            aria-label="Private response for review with a fluent person"
+          ></video>
+        </div>
         <p id="note"></p>
+        <p id="privateReminder">
+          The comparison includes all open replies and private notes. Keep it
+          private. The summary omits notes, values and file references.
+        </p>
         <div class="actions">
           <button id="report" class="primary">
             <i data-lucide="download"></i>Save comparison</button
-          ><button id="remove" class="outline">Remove reply</button>
+          ><button id="summary" class="outline">Save summary</button
+          ><button id="remove" class="underline">Remove reply</button>
         </div>
       </section>
       <footer>
@@ -190,6 +252,31 @@
         </div>
       </footer>
     </main>
+    <dialog id="spot" aria-labelledby="spotTitle">
+      <div class="inside">
+        <button class="x" aria-label="Close" data-close>×</button>
+        <p id="spotType" class="tiny"></p>
+        <h2 id="spotTitle">Revisit this moment</h2>
+        <blockquote id="pinnedLine" hidden></blockquote>
+        <video
+          id="pinnedClip"
+          controls
+          playsinline
+          muted
+          hidden
+          aria-label="Marked excerpt from notice"
+        ></video>
+        <p id="spotExplanation"></p>
+        <div class="actions" id="pinnedTools">
+          <button class="primary" id="replayOne">Replay once</button>
+          <button class="outline" id="slowOne">Replay at 0.5×</button>
+        </div>
+        <p id="pinHelp">
+          Review the surrounding message with a fluent reader. A marker asks a
+          question. It does not establish an error.
+        </p>
+      </div>
+    </dialog>
     <dialog id="sheet" aria-labelledby="sTitle">
       <div class="inside">
         <button class="x" aria-label="Close" data-close>×</button>
@@ -239,6 +326,19 @@
           JSON file on this desk. An unclear answer or a request for changes
           keeps the notice open. A matching reading still needs an editorial
           decision. There is no publish function.
+        </p>
+        <p>
+          Mark a line or a 3.2-second section without filling out a form. For an
+          ASL reply, a reader can choose a separate MP4 and share it privately.
+          The JSON contains a fingerprint of that file. Only open it with
+          permission. Agree on when to delete both files. Removing a reply
+          clears it from this tab, including its video player, but cannot recall
+          downloads.
+        </p>
+        <p>
+          Load up to three distinct responses per draft. Disagreements stay
+          visible, even when two responses match. Responses are files. Neither
+          identity nor independence is verified.
         </p>
         <h3>4 &nbsp; Bring your own clip</h3>
         <p>

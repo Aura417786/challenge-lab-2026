@@ -1,5 +1,7 @@
 import { $, text, el, icon, icons, showLog } from "./common.mjs";
-import { display, speak, reconcile } from "./desk.mjs";
+import { display, speak } from "./desk.mjs";
+import { paint } from "./reading.mjs";
+import { decision, aggregate } from "./meeting.mjs";
 import { poster } from "./art.mjs";
 import probes from "../lab/probes.json";
 
@@ -156,16 +158,17 @@ media.addEventListener("ended", () => {
     media.play().catch(() => {});
   }
 });
-function table(parent, rows) {
+function table(parent, rows, disputed) {
   const table = el("table");
   const tr = el("tr");
   for (const title of ["Detail", "Intended", "Read back", "Reply"])
     tr.append(el("th", title));
   table.createTHead().append(tr);
   const body = table.createTBody();
-  for (const [a, b, c, d] of rows) {
+  for (const [a, b, c, d, key] of rows) {
     const r = el("tr");
     if (b !== d) r.className = "flag";
+    if (disputed.includes(key)) r.classList.add("split");
     const th = el("th", a);
     th.scope = "row";
     r.append(th, el("td", b), el("td", c), el("td", d + (b === d ? "" : " *")));
@@ -175,11 +178,20 @@ function table(parent, rows) {
 }
 export function renderReply() {
   const { reply, rows, mode } = item;
-  const result = reconcile(rows, reply);
+  const result = decision(rows, reply);
+  const summary = aggregate(rows, item.replies);
+  paint(item, summary, (r) => {
+    item.reply = r;
+    renderReply();
+  });
   const messages = {
+    followup: [
+      "Review visual feedback",
+      "Check the marks or signed response with a fluent reader, including feedback without any written answers.",
+    ],
     revision: [
       "Revision requested",
-      "The reader asked for a change or left a different or unclear detail. Please follow up before sharing.",
+      "A reader requested changes or left a different or unclear detail. Check every open response before sharing.",
     ],
     investigate: [
       "Resolve the difference",
@@ -193,31 +205,31 @@ export function renderReply() {
       "Ask for a second reading",
       mode === "practice"
         ? "Try an offline practice card. The reader sees the sample wording and a blank form, without the answer key."
-        : "Share the card privately. It contains the whole clip and a blank form, without the original wording or the machine reading.",
+        : "The card carries the whole clip. Readers can mark a moment, reply in ASL separately or fill the form. Keep the card private.",
     ],
   };
-  text("#secondTitle", messages[result.status][0]);
-  text("#prompt", messages[result.status][1]);
+  text("#secondTitle", messages[summary.status][0]);
+  text("#prompt", messages[summary.status][1]);
   $("#answer").hidden = !reply;
   $("#table").replaceChildren();
   text("#note", "");
   if (reply) {
-    table(
-      $("#table"),
-      rows.map((r) => [
-        r.label,
-        display(r.key, r.intended),
-        labels(r),
-        display(r.key, reply.answers[r.key]),
-      ]),
-    );
+    if (result.wording !== "visual")
+      table(
+        $("#table"),
+        rows.map((r) => [
+          r.label,
+          display(r.key, r.intended),
+          labels(r),
+          display(r.key, reply.answers[r.key]),
+          r.key,
+        ]),
+        summary.disputed,
+      );
     text(
       "#note",
       (result.differences.length ? "* Different or unclear. " : "") +
         (mode === "practice" ? "Practice only. " : "") +
-        (reply.decision === "revise"
-          ? "Reader requested a revision. "
-          : "Reading returned. ") +
         (reply.note || "No note provided."),
     );
   }

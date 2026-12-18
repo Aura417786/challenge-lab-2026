@@ -1,17 +1,13 @@
 import "./desk.css";
+import { inspectTracks, trackSummary } from "./tracks.mjs";
 import { review } from "./context.mjs";
 import { createCase, restoreCase, pack64 } from "./casefile.mjs";
-import { $, text, el, save, download } from "./common.mjs";
-import {
-  practice,
-  days,
-  check,
-  speak,
-  digest,
-  fingerprint,
-  validateReply,
-  reconcile,
-} from "./desk.mjs";
+import { $, text, save, download } from "./common.mjs";
+import { validateClip } from "./video.mjs";
+import { examples, contextFor } from "./reading.mjs";
+import { appendReply, aggregate, decision } from "./meeting.mjs";
+import { parseCard } from "./annotations.mjs";
+import { practice, days, check, speak, digest, fingerprint } from "./desk.mjs";
 import { render, renderReply } from "./view.mjs";
 import { hasBridge, runRemote } from "./remote.mjs";
 
@@ -32,36 +28,11 @@ for (const [id, draft] of practice.entries())
 function status(message) {
   text("#status", message);
 }
-function validateClip(file) {
-  return new Promise((resolve, reject) => {
-    if (!file || file.size > 16 * 1024 * 1024 || file.size < 16)
-      return reject(Error("Choose an MP4 file up to 16 MiB."));
-    const v = el("video");
-    const src = URL.createObjectURL(file);
-    const finish = (error) => {
-      clearTimeout(t);
-      v.removeAttribute("src");
-      v.load();
-      URL.revokeObjectURL(src);
-      if (error) reject(Error(error));
-      else resolve();
-    };
-    const t = setTimeout(() => finish("No video metadata found."), 12000);
-    v.preload = "metadata";
-    v.onloadedmetadata = () => {
-      const valid =
-        v.duration > 0 && v.duration <= 180.04 && v.videoWidth && v.videoHeight;
-      finish(valid ? "" : "Choose a playable MP4 up to three minutes.");
-    };
-    v.onerror = () => finish("Could not open this MP4. Try an H.264 encode.");
-    v.src = src;
-  });
-}
 async function open(draft) {
   const id = ++serial;
   const nonce = draft.nonce || crypto.randomUUID();
   const { file, facts, segments } = draft;
-  if (file) await validateClip(file);
+  const length = file ? await validateClip(file) : 0;
   const data = file ? await file.arrayBuffer() : JSON.stringify(segments);
   if (file && String.fromCharCode(...new Uint8Array(data, 4, 4)) !== "ftyp")
     throw Error("MP4 header required.");
@@ -75,7 +46,15 @@ async function open(draft) {
     nonce,
     rows: review(facts, segments),
     reply: null,
+    replies: [],
+    example: false,
+    length,
   };
+  desk.tracks = file ? inspectTracks(data) : null;
+  $("#trackNote").hidden = !file;
+  text("#trackReport", file ? trackSummary(desk.tracks) : "");
+  $("#trackConsent").hidden = !desk.tracks?.review;
+  $("#shareCheck").checked = false;
   status("");
   render(desk);
   document.title = facts.title + " · Showback";
@@ -87,7 +66,7 @@ function evidence() {
   const { facts, segments, rows, reply, mode, log, ref, mediaHash, nonce } =
     desk;
   return {
-    version: 1,
+    version: 2,
     mode,
     ref,
     mediaHash,
@@ -97,8 +76,13 @@ function evidence() {
     segments,
     rows,
     reply,
-    result: reconcile(rows, reply),
+    result: decision(rows, reply),
+    example: desk.example,
+    summaries: aggregate(rows, desk.replies),
+    responses: desk.replies,
+    selected: desk.replies.indexOf(reply),
     log,
+    trackInventory: desk.tracks,
     note:
       mode === "practice"
         ? "Practice only. Text illustration. No ASL or provider call."
@@ -126,10 +110,17 @@ $("#pack").onclick = async () => {
   const current = desk;
   try {
     const { ref, file, segments } = current;
+    if (current.tracks?.review && !$("#shareCheck").checked) {
+      $("#shareCheck").focus();
+      status(
+        "Review every track before making a card. A separate muted player still shares the original file.",
+      );
+      return;
+    }
     $("#pack").disabled = true;
     const before = file
       ? { mp4: pack64(await file.arrayBuffer()) }
-      : { reading: segments.map((s) => s.text).join(" ") };
+      : { reading: segments.map((s) => s.text).join("\n") };
     const payload = JSON.stringify({ ref, ...before }).replaceAll(
       "<",
       "\\u003c",
@@ -189,14 +180,20 @@ $("#reply").onchange = async (e) => {
     const file = e.target.files?.[0];
     if (!file || file.size > 8192)
       throw Error("Choose the small JSON file saved by the reader.");
-    const loaded = validateReply(JSON.parse(await file.text()), current.ref);
+    const loaded = parseCard(
+      JSON.parse(await file.text()),
+      contextFor(current),
+    );
     if (current !== desk) return;
+    if (current.example)
+      throw Error("Leave the written examples before opening a returned file.");
+    desk.replies = appendReply(desk.replies, loaded);
     desk.reply = loaded;
     renderReply();
     status(
       "Reply loaded. Review differences below. The file cannot verify a person’s identity.",
     );
-    $("#answer").scrollIntoView({ block: "nearest" });
+    $("#answer").scrollIntoView({ block: "start" });
   } catch (error) {
     status(
       error instanceof SyntaxError
@@ -208,10 +205,39 @@ $("#reply").onchange = async (e) => {
   }
 };
 $("#remove").onclick = () => {
-  desk.reply = null;
+  if (desk.example) {
+    desk.replies = [];
+    desk.example = false;
+  } else desk.replies = desk.replies.filter((r) => r !== desk.reply);
+  desk.reply = desk.replies.at(-1) || null;
   renderReply();
-  status("Reply removed from this desk.");
+  status("Removed from this tab. Downloaded files are unaffected.");
+  if (!desk.reply) $("#bring").focus();
 };
+function exercise() {
+  if (desk.mode !== "practice" || desk.number !== 0 || desk.replies.length)
+    return;
+  desk.replies = examples(desk);
+  desk.example = true;
+  desk.reply = desk.replies[1];
+  renderReply();
+  status("");
+  $("#answer").scrollIntoView({ block: "start" });
+  $("#openReplies").children[1].focus({ preventScroll: true });
+}
+$("#tryPair").onclick = exercise;
+$("#summary").onclick = () =>
+  save("showback-summary", {
+    schema: "showback-summary/1",
+    source: desk.example
+      ? "authored demonstration"
+      : desk.mode === "practice"
+        ? "text practice"
+        : "clip review",
+    ...aggregate(desk.rows, desk.replies),
+    scope:
+      "File counts only. People, understanding and the independence of responses are unverified. No approval.",
+  });
 const form = $("#compose");
 function details() {
   const d = Object.fromEntries(new FormData(form));
@@ -298,4 +324,8 @@ form.onsubmit = async (e) => {
   }
 };
 await demo(0);
+if (location.hash === "#compare") {
+  await document.fonts.ready;
+  exercise();
+}
 connected = await hasBridge();

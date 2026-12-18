@@ -2,19 +2,25 @@
 
 [Open the demo](https://showback-review.huafeihua560.chatgpt.site/) · [Download original source](https://showback-review.huafeihua560.chatgpt.site/source.zip)
 
-[![Catch the wrong room number in an announcement](../previews/Showback.png)](https://showback-review.huafeihua560.chatgpt.site/)
+[![Compare three replies without erasing a concern](../previews/Showback.png)](https://showback-review.huafeihua560.chatgpt.site/)
 
 A review desk for short signed community notices. A single transposed digit can put someone at the wrong door. Give the reviewer the clip without suggesting a room number, then compare their reply against the organizer's version.
 
 The static app and local MP4 review work without an account. Four authored exercises are clearly marked as text practice. The Sign-Speak v1 integration uses a local Node bridge and has passed simulated transport tests. No live API call, signed footage, Deaf community testing or endorsement is claimed. English checks cannot verify ASL.
 
-## A two-minute walkthrough
+## Start with the disagreement
 
-1. Open Print fair. Compare B12 to B21. Select a row to jump to the passage that contains it. Inspect the full text. Compare the $5 and $15 fees in the second exercise.
-2. Save the reading card. Open that downloaded HTML offline, enter the room it mentions and save a reply. It does not send the file anywhere.
-3. Load the JSON reply into the original tab. An unclear or inconsistent detail should lead to a revision. An identical answer still leaves the editorial decision to people.
-4. Save my copy keeps a private, **unencrypted** .showback file for the organizer. Reopen it to continue later. Each new draft gets a different reference. To test the check, try returning the previous reply on a different copy.
-5. Use New notice to review a permitted local MP4. Enter a title, weekday, local time, room, whole-dollar entry fee and sign-up rule. This version is for one short activity in an already identified location and week. It cannot resolve dates, time zones, different ticket classes or accessibility arrangements.
+[Open the three-file exercise](https://showback-review.huafeihua560.chatgpt.site/#compare). Select B. The passage says B21, while the intended room is B12. Select A. All five fields on that file match the organizer, yet the request to revise is still visible. Select C and choose the mark. That file contains no typed answers. These are three authored examples for one English text exercise. They represent no human feedback. Leave examples returns to the empty desk.
+
+## A private exchange
+
+1. Open Print fair and save a reading card. Save my copy creates a separate private file for the organizer. Keep it apart from the reading card. Reopen it to continue on the same revision.
+2. Open the reading card offline. Select line two and mark **Meaning**. No text entry is required. On a real clip, pause near a concern. Mark here captures up to 3.2 seconds with a lead-in. Select a mark to revisit the surrounding moment. Save at most six per file.
+3. A reviewer can answer in ASL by choosing an existing, permitted MP4 under **Reply in a signed video**. The browser previews it locally. Confirm the file reference only with permission. A name and camera are never required. The card includes no signing instruction. The reader controls and field labels are in English. Agree on an accessible alternative when that is a barrier.
+4. Save the JSON reply. Return it and any original response MP4 separately using a mutually agreed private channel. Do not send an MP4 a messaging app has re-encoded. If the original cannot be used privately, arrange a live conversation instead.
+5. Load the JSON into the original or restored desk. Select a mark for a focused replay. With a separate MP4, use **Check response MP4** to compare the exact bytes before playback with a fluent person. The response is never given to the provider. Removing a reply or switching responses clears the attached player. Earlier downloads and copies made elsewhere require separate deletion.
+6. Compare up to three distinct files per draft. A matching form cannot erase a request for changes. An unanswered field in a partially filled form needs follow-up. A reply with only marks or a signed video is treated as visual feedback and produces no field score. No majority vote or identity count is inferred. Reopening a new draft refuses replies tied to a different copy.
+7. **New notice** accepts a permitted local MP4. The brief names a title, weekday, local time, room, whole-dollar fee and sign-up rule for one activity in an already understood week and place. Dates, time zones, ticket classes and accessibility arrangements belong in the full notice.
 
 The practice artwork and cue times are original illustrations. They do not imitate signing. There is no camera or tracking code. The desk asks neither reader nor organizer for personal details.
 
@@ -33,7 +39,7 @@ npm start
 
 Open [the loopback desk](http://127.0.0.1:4318/). Use current Chrome, Edge or another browser with Web Crypto, MP4 playback and file downloads. Serve the app over HTTPS or loopback. A private review card also opens directly as a file. No npm packages or Node are needed by its recipient.
 
-A local MP4 must be playable in the browser. The desk caps files at 16 MiB and three minutes. Choose silent ASL video without identifying details, embedded answers, subtitles, audio or location metadata. The program keeps the original bytes to preserve signing. Muting playback does **not** strip an audio stream. A reviewer should not have to rely on English literacy to give feedback. Offer a separate accessible way to reply in ASL. In this version the structured form is in English.
+A local MP4 must be playable in the browser. The desk caps files at 16 MiB and three minutes. Choose silent ASL video without identifying details, embedded answers, subtitles, audio or location metadata. The program keeps the original bytes to preserve signing. Muting playback does **not** strip an audio stream. The desk inventories common MP4 tracks and requests an extra check for unidentified or additional tracks. Check every clip for identifiable details, private audio, embedded answers, captions and location data before making a card. This inventory does not inspect visual content. A reviewer may return a separate signed video or discuss the marked moment by an agreed accessible route.
 
 ## Optional Sign-Speak path
 
@@ -52,10 +58,14 @@ The public app has no bridge and no server secrets. The local service binds to I
 
 | File | Recipient | Contains |
 | --- | --- | --- |
-| Reading card HTML | Consenting reviewer | Self-contained player, full MP4 and blank form, or practice exercise. A random copy reference binds the response. |
-| Reading JSON | Organizer | Reference, answers, decision and optional free-text note. No video. |
+| Reading card HTML | Consenting reviewer | Self-contained player, full MP4 and blank form, or the practice reading. A random copy reference binds the response. |
+| Reading JSON | Organizer | Reference, answers, recommendation, marks, optional note and optional video fingerprint and byte count. No video, local path or file name. |
 | Private .showback | Organizer only | Full video if present, intended answers, reading and revision data. Does not include the reply or provider credentials. |
-| Evidence JSON | Organizer only | Text, timing, possible reviewer note, comparisons, hashes and applicable provider trace. |
+| Evidence JSON | Organizer only | Text, timing, all open responses, comparisons, hashes and applicable provider trace. |
+| Signed response MP4 | Agreed fluent reviewer or organizer | Original separate file. Potentially identifying. Never read by a remote service through Showback. |
+| Summary JSON | Organizer | Counts and categories of disagreement. Omits answers, media references, identifiers and free text. Review before sharing. |
+
+A SHA-256 fingerprint can link the same video across files. Treat it as sensitive. The private copy and responses are unencrypted. Clearing the page or removing a file does not recall earlier exports. Agree in advance on how participants can withdraw and ask recipients to delete copies.
 
 A random nonce binds the canonical event and video digest into a SHA-256 reference. The reader never receives this nonce. This prevents common mix-ups. The mechanism does not authenticate a person or prevent malicious edits. Only open HTML from an organizer you trust. The app uses a hash-locked script in the exported card and disallows network requests. Keep the original source and any signed alternatives available separately for the audience.
 

@@ -1,0 +1,58 @@
+{
+  "description": "Written examples plus a synthetic nine-second moving pattern only. No API request or human feedback.",
+  "checked": "2026-12-18T15:57:21.940Z",
+  "widths": [
+    320,
+    375,
+    420,
+    660,
+    820,
+    980,
+    1120,
+    1440
+  ],
+  "distinctFiles": 3,
+  "duplicateRefused": true,
+  "writtenConflictPreserved": true,
+  "emptyFieldsOnVisualScored": false,
+  "wrongFilmRefused": true,
+  "returnedMark": {
+    "from": 2375,
+    "to": 5575,
+    "reason": "pacing"
+  },
+  "stopSeconds": 5.5604,
+  "offlineRequests": 0,
+  "scans": [
+    {
+      "name": "split",
+      "passed": 25,
+      "issues": []
+    },
+    {
+      "name": "marked line",
+      "passed": 13,
+      "issues": []
+    },
+    {
+      "name": "offline text",
+      "passed": 25,
+      "issues": []
+    },
+    {
+      "name": "offline film",
+      "passed": 25,
+      "issues": []
+    },
+    {
+      "name": "marked film",
+      "passed": 13,
+      "issues": []
+    },
+    {
+      "name": "paired film",
+      "passed": 23,
+      "issues": []
+    }
+  ]
+}
