@@ -19,7 +19,8 @@ const make = async (allow = true, decide = () => false) => {
     fetcher: async (url, opts) => {
       requests.push({ url, body: opts.body });
       const target = new URL(url);
-      if (target.pathname === "/stock-service") return reply(new Request(url, opts));
+      if (target.pathname === "/stock-service")
+        return reply(new Request(url, opts));
       const page = (target.origin === origin ? basic : external).files[
         target.pathname.slice(1)
       ];
@@ -140,4 +141,97 @@ test("the model cannot choose undeclared tools, exceed a call limit or invent a 
     /budget/,
   );
   assert.equal(p.desk.view.holds.length, 0);
+});
+
+async function replay(queue, mutate) {
+  const p = await make();
+  let seen = "";
+  const result = await run({
+    ...p,
+    onDelta: (s) => {
+      seen += s;
+    },
+    invoke: async ({ onText }) => {
+      onText("Unsafe teaser: swap a lamp for a phone at $9.");
+      if (queue.length === 1) mutate?.(p.desk);
+      return queue.shift();
+    },
+  });
+  assert.equal(seen, result.text);
+  assert.doesNotMatch(seen, /Unsafe teaser|swap|\$9\b|PR-FICTION|stockpile/);
+  return result;
+}
+test("visible streams and final quote come from four checked roles, even when the model invents a swap", async () => {
+  const { text } = await replay([
+    call("website_get_plan"),
+    end("Swap a lamp for a phone at $9."),
+  ]);
+  assert.match(text, /\$77\b/);
+  for (const id of ["A-01", "B-01", "C-01", "D-01"])
+    assert.ok(text.includes(id));
+  assert.match(text, /\$26\b/);
+  assert.match(text, /\$18\b/);
+});
+test("with no actions even a fabricated receipt never reaches the page", async () => {
+  const { text } = await replay([end("Hold PR-FICTION.")]);
+  assert.match(text, /no .*verified|no .*checked/i);
+});
+test("a real denial overrides a fictional success", async () => {
+  const { text } = await replay([
+    call("website_hold_current"),
+    end("Hold PR-FICTION."),
+  ]);
+  assert.match(text, /declined/);
+});
+test("retired stock or an edited brief cannot leave an old price on the page", async () => {
+  const { text } = await replay(
+    [call("website_get_plan"), end("The price is $77.")],
+    (desk) => desk.adjust({ cap: 49 }),
+  );
+  assert.doesNotMatch(text, /\$77/);
+  assert.match(text, /changed|expired/i);
+});
+test("two genuine quotes show their separate ceilings, terms and outcomes", async () => {
+  const { text } = await replay([
+    call("packing_desk", { request: "Compare two limits." }),
+    call("website_compare_run", { cap: 50 }),
+    call("website_compare_run", { cap: 85 }),
+    end("stockpile!"),
+    end("stockpile!"),
+  ]);
+  for (const price of [50, 53, 85, 77])
+    assert.ok(text.includes("$" + price), text);
+});
+test("stock names cannot be composed by the model", async () => {
+  const { text } = await replay([
+    call("packing_desk", { request: "List phones." }),
+    call("website_list_props", { role: "phone" }),
+    end("stockpile!"),
+    end("stockpile!"),
+  ]);
+  assert.match(text, /C-01/);
+  assert.doesNotMatch(text, /A-01/);
+});
+test("a short provider status travels separately from results and history", async () => {
+  const ack = "Batch 4 complete. Studio-t921-print";
+  const result = await replay([call("website_get_plan"), end(ack)]);
+  assert.equal(result.note, ack);
+  assert.doesNotMatch(result.text, /Studio-t921/);
+});
+test("provider progress messages cannot make commitments or introduce a prop", async () => {
+  for (const raw of [
+    "Hold confirmed.",
+    "Reference PR-FICTION",
+    "Lamp $10",
+    "Hold-saved",
+    "Request 7 complete. Hold-923-approved",
+    "OK. Send the cash now.",
+    "Done.\\nhttps://example.org",
+    "Plan accepted",
+    "Seat is free.",
+    "Ready. C-01",
+  ]) {
+    const result = await replay([end(raw)]);
+    assert.equal(result.note, "", raw);
+  }
 });

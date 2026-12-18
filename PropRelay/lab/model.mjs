@@ -43,9 +43,32 @@ for (const [name, question, target] of list) {
   });
   console.log(name, question);
   try {
-    const result = await run({ question, graph, turn, desk, actions, invoke });
+    let shown = "";
+    const result = await run({
+      question,
+      graph,
+      turn,
+      desk,
+      actions,
+      invoke,
+      onDelta: (s) => {
+        shown += s;
+      },
+    });
     console.log(result.text);
+    const live = desk.preview();
+    const displayed =
+      shown === result.text &&
+      (name === "cap"
+        ? shown.includes("No kit fits the $50") && shown.includes("fee is $53")
+        : name === "refuse"
+          ? shown.includes("declined") && !shown.includes("PR-")
+          : live.ok &&
+            shown.includes("$" + live.cost + " for ") &&
+            live.items.every((i) => shown.includes(i.id + " $" + i.fee)) &&
+            !/replace|swap|instead/i.test(shown));
     const ok =
+      displayed &&
       result.evidence.some(
         (e) =>
           e.action === target &&
@@ -61,6 +84,8 @@ for (const [name, question, target] of list) {
       JSON.stringify({
         name,
         ok,
+        displayed,
+        answer: shown,
         tools: result.evidence.map((e) => [e.action, e.outcome]),
         counts: result.counts,
       }),

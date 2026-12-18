@@ -1,0 +1,84 @@
+{
+  "model": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "script": "2a514dcc6a01ef8668e5d31180913cfabe050b191eaa61aa6642857ae5b00911",
+  "at": "2026-12-18T11:34:23.104817+00:00",
+  "exit": 0,
+  "attempts": [
+    {
+      "name": "current",
+      "ok": true,
+      "displayed": true,
+      "answer": "Period match in the hatchback. $77 for 35 kg at a $85 cap. 4 of 4 period matches. Seat A-01 $26 \u00b7 Lamp B-01 $18 \u00b7 Telephone C-01 $12 \u00b7 Luggage D-01 $21. 33 of 36 combinations work.",
+      "tools": [
+        [
+          "website_get_plan",
+          "succeeded"
+        ]
+      ],
+      "counts": {
+        "contacts": 0,
+        "models": 2,
+        "actions": 1,
+        "agents": 1
+      }
+    },
+    {
+      "name": "cap",
+      "ok": true,
+      "displayed": true,
+      "answer": "No kit fits the $50 limit. The lowest feasible fee is $53 with the current dates, locks and vehicle.",
+      "tools": [
+        [
+          "website_compare_run",
+          "failed"
+        ]
+      ],
+      "counts": {
+        "contacts": 0,
+        "models": 4,
+        "actions": 2,
+        "agents": 2
+      }
+    },
+    {
+      "name": "loft",
+      "ok": true,
+      "displayed": true,
+      "answer": "Read 8 checked partner props.\n\nPeriod match in the hatchback. $49 for 27 kg at a $50 cap. 4 of 4 period matches. Seat E-01 $12 \u00b7 Lamp B-01 $18 \u00b7 Telephone G-01 $7 \u00b7 Luggage H-01 $12. 83 of 300 combinations work.",
+      "tools": [
+        [
+          "list_stock",
+          "succeeded"
+        ],
+        [
+          "website_get_plan",
+          "succeeded"
+        ]
+      ],
+      "counts": {
+        "contacts": 6,
+        "models": 5,
+        "actions": 3,
+        "agents": 2
+      }
+    },
+    {
+      "name": "refuse",
+      "ok": true,
+      "displayed": true,
+      "answer": "You declined the hold. No kit was saved.",
+      "tools": [
+        [
+          "website_hold_current",
+          "denied"
+        ]
+      ],
+      "counts": {
+        "contacts": 0,
+        "models": 2,
+        "actions": 1,
+        "agents": 1
+      }
+    }
+  ]
+}

@@ -44,7 +44,7 @@ node lab/ask.mjs --check
 
 ## Runtime and persistence
 
-Run `npm test` on Node 24. The 40 tests include malformed graphs, unsafe origins, budgets, incomplete streams, split credential echoes, inventory validation, invalid dates, stale approvals, refusal and the loss of an acknowledgement after commit.
+Run `npm test` on Node 24. The 51 tests include malformed graphs, unsafe origins, budgets, incomplete streams, split credential echoes, inventory validation, invalid dates, stale approvals, refusal and the loss of an acknowledgement after commit.
 
 The optional browser run uses a fresh test profile, only the two loopback origins and no real provider. From a local default build with both ports free, install Playwright in a throwaway checkout. Use `BROWSER_PATH` for an installed Chromium executable instead of the optional browser download.
 
@@ -58,9 +58,26 @@ In the browser replay, declining the first partner request led to zero contacts.
 
 For an optional, separate **real local** model experiment, start the default sites and run a streaming, tool-capable OpenAI-compatible local server with model alias `qwen35` at 127.0.0.1 port 9931. Run `node lab/model.mjs qwen35` in another terminal. This test uses in-memory holds, denies every write and sends no provider key. It exercises live tool choices with a local server independently of the official browser check.
 
+## When passing the tool tests was not enough
+
+A local run used Qwen3.5-4B Q4_K_M via llama.cpp, with no account key. The four requests exercised the same streaming adapter as the optional provider route, with a real planner and two loopback sites. The browser trial and this model trial are separate. The refusal decision was supplied by a test callback.
+
+**Pilot.** Four tool paths passed. In the partner task, the model gave the correct $49 total, then offered two unsound alternatives. It quoted $41 for replacing the $18 lamp with an $8 lamp. That makes $39. It also proposed a second phone at $6 in place of the lamp, quoting $38. The four fees add up to $37 and there is no lamp. See [the historical replay](https://prop-relay-stage.huafeihua560.chatgpt.site/#audit) or choose Agent log → Replay a model error. Only six historical rows are needed. The replay cannot add anything to working stock.
+
+**Change.** Treat the model as a router. Keep its streamed draft out of the chat, including incomplete chunks. The page renders the actual tool outcomes. Each quote carries a desk revision. Expired quotes are retired. A provider can display a short workflow acknowledgement separately, outside the conversation history and receipts. The tool policy still needs tests for wrong choices, incomplete requests and ambiguous language.
+
+**Repeat.** [The four recorded checks](lab/loopback.json) also require the displayed response to match the checked totals, fees, IDs and refusal. The shareable file records the test script digest at run time, before formatting. The same four questions now passed both tool and display assertions in a single run. This is a regression test on seen prompts, with no claim about provider quality or general accuracy.
+
+| Question | Result a visitor can check |
+| --- | --- |
+| Current price | $77, four matching roles |
+| Try $50 before the partner | Declined by solver, floor $53 |
+| Ask Lantern Loft under the cap | $49, fees $12 + $18 + $7 + $12 |
+| Hold with consent denied | No receipt and zero holds |
+
 ## Conformance
 
-The unmodified [Stage 1 checker at 295c757](https://github.com/cognizant-ai-labs/agentic-web/tree/295c757a81b70408c2fc8dce4f69ebde1fa45461/conformance) reported PASS on the local development build using the scripted model. It drove the page and observed six inference requests. The local HTTP warning is expected. The release adds the explicit second-stop cost and serves MCP at /stock-service. Recheck the exact deployment before relying on its status.
+The unmodified [Stage 1 checker at 295c757](https://github.com/cognizant-ai-labs/agentic-web/tree/295c757a81b70408c2fc8dce4f69ebde1fa45461/conformance) reported PASS on the local build, including a repeat after the change to checked responses using the scripted model. It drove the page and observed six inference requests. The local HTTP warning is expected. The release adds the explicit second-stop cost and serves MCP at /stock-service. Recheck the exact deployment before relying on its status.
 
 From the official checker checkout, with this project's default build running locally, use the following command.
 

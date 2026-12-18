@@ -1,9 +1,9 @@
 import model from "./intent.json" with { type: "json" };
 import { classify } from "./features.mjs";
-import { goals, vehicles } from "./stock.mjs";
+import { goals, vehicles, roles } from "./stock.mjs";
 
 const reply = (content) => ({ role: "assistant", content });
-const help =
+export const help =
   "I can inspect this plan, compare fees or weight, list props, check Lantern Loft, or propose a local hold. Try “What fits for $50?”";
 function tool(tools, name, args = {}) {
   if (!tools.some((t) => t.function.name === name))
@@ -95,7 +95,13 @@ export function describe(v) {
       v.receipt +
       " for " +
       v.ids.join(", ") +
-      ". The ledger is on this browser only."
+      " at $" +
+      v.cost +
+      " (" +
+      v.from +
+      " to " +
+      v.to +
+      "). The ledger is on this browser only."
     );
   if (v.reason === "budget")
     return (
@@ -139,11 +145,15 @@ export function describe(v) {
       v.cost +
       " for " +
       v.mass +
-      " kg. " +
+      " kg at a $" +
+      v.run.cap +
+      " cap. " +
       (v.travel ? "Includes $" + v.travel + " for a second stop. " : "") +
       v.match +
       " of 4 period matches. " +
-      v.items.map((i) => i.id).join(" · ") +
+      v.items
+        .map((i) => roles[i.role] + " " + i.id + " $" + i.fee)
+        .join(" · ") +
       ". " +
       v.stats.feasible +
       " of " +

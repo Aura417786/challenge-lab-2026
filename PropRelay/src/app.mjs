@@ -1,4 +1,5 @@
 import "./style.css";
+import { replay } from "./lesson.mjs";
 import {
   $,
   el,
@@ -303,7 +304,7 @@ function configure() {
   box.append(
     el(
       "p",
-      "The on-device option uses a small intent classifier and a tool policy. It runs without an account. For open-ended questions you can use your own language model provider. Choose a model with tool calling and streaming.",
+      "The on-device option uses a small intent classifier and a tool policy. It runs without an account. For complex requests you can use your own language model provider with tool calling and streaming. The model selects tools. Verified quotes and ledger decisions come from the desk. Model status is shown separately.",
     ),
     field("Router base URL", choice),
     field("Model ID", name),
@@ -362,21 +363,32 @@ async function ask(value) {
       },
     });
     p.textContent = runResult.text;
+    if (router && runResult.note) {
+      line.append(
+        el("small", "Model status · " + runResult.note, "providerNote"),
+      );
+    }
     history.push(
       { role: "user", content: question },
       { role: "assistant", content: runResult.text },
     );
     history = history.slice(-6);
-    const preview = reported.find(
-      (r) => r.action === "website_compare_run" && r.result.run,
-    )?.result;
+    const previews = reported.filter(
+      (r) =>
+        r.action === "website_compare_run" &&
+        r.result.run &&
+        r.result.revision === desk.view.rev,
+    );
+    const preview = previews.at(-1)?.result;
     if (preview) {
       const { cap, goal, van } = preview.run;
       if (
         ["cap", "goal", "van"].some((k) => desk.view.q[k] !== preview.run[k])
       ) {
         const apply = button(
-          "Use this preview",
+          previews.length > 1
+            ? "Use last preview · $" + cap
+            : "Use this preview",
           () => {
             if (desk.view.rev !== preview.revision) {
               apply.disabled = true;
@@ -453,6 +465,7 @@ function report() {
       }),
     ),
     button("Run guard checks", guardChecks),
+    button("Replay a model error", replay),
   );
   box.append(bar);
   const list = el("ol", undefined, "timeline");
@@ -608,4 +621,5 @@ try {
 } catch (e) {
   bubble(errorMessage(e), "failure");
 }
+if (location.hash === "#audit") replay();
 import "./narrow.css";

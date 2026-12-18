@@ -1,0 +1,145 @@
+.caseReplay {
+  max-width: 910px;
+  margin: auto;
+  line-height: 1.48;
+  color: #283954;
+}
+.caseOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 14px;
+}
+.casePick {
+  color: #234061;
+  border-radius: 9px;
+  background: #f0f3fa;
+  padding: 11px 14px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 650;
+  border: 1px solid #cbd6e8;
+  line-height: 1.35;
+}
+.casePick:hover {
+  border-color: var(--blue);
+}
+.casePick[aria-pressed="true"] {
+  background: #153775;
+  border-color: #153775;
+  color: #fff;
+}
+.caseItems {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.caseProp {
+  background: #f6f8fc;
+  padding: 10px 6px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid #e2e8f3;
+}
+.caseProp.tested {
+  background: #e1ebff;
+  border-color: #93afe6;
+}
+.caseProp b,
+.caseProp span {
+  display: block;
+}
+.caseProp .object {
+  position: static;
+  width: 100%;
+  min-width: 0;
+  max-width: 140px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+.caseProp span,
+.caseAudit .mono {
+  font-size: 13px;
+}
+.caseAudit {
+  border-left: 4px solid #13766a;
+  padding: 14px 19px 18px;
+  background: #eefaf7;
+  color: #133f37;
+  margin: 14px 0;
+  border-radius: 0 12px 12px 0;
+}
+.caseAudit.diff {
+  background: #fff4e5;
+  color: #673215;
+  border-color: #ba4d11;
+}
+.caseAudit strong {
+  display: block;
+  line-height: 1.4;
+}
+.caseAudit .detail {
+  display: block;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.caseCheck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.caseCheck span {
+  font-weight: 550;
+  font-size: 14px;
+}
+.caseCheck b {
+  font-weight: 650;
+  font-family: var(--title);
+  font-size: clamp(19px, 2.2vw, 27px);
+  display: block;
+  letter-spacing: -0.03em;
+}
+.caseAudit .equate {
+  padding: 7px 0 11px;
+}
+.caseReplay .caseFoot {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #4a5c78;
+}
+@media (max-width: 580px) {
+  .caseItems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .caseProp .object {
+    max-width: 88px;
+  }
+  .casePick {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .caseAudit {
+    padding: 12px;
+  }
+  .caseCheck span {
+    font-size: 12px;
+  }
+  .caseCheck b {
+    font-size: 19px;
+  }
+  .caseOptions {
+    margin-top: 10px;
+  }
+  .caseProp span {
+    font-size: 12px;
+  }
+  .caseCheck {
+    gap: 4px;
+  }
+  .caseCheck > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
