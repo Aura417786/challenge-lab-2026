@@ -25,6 +25,8 @@ import { parseSeries, at, events, nearest } from "./curves.mjs";
 import { Player, render, wav } from "./sound.mjs";
 import { graph, fmt, xfmt } from "./graph.mjs";
 import "./style.css";
+import "./practice.css";
+import { install } from "./practice.mjs";
 
 const $ = (id) => document.getElementById(id);
 createIcons({
@@ -517,6 +519,7 @@ for (const [id, fn] of Object.entries(actions)) $(id).onclick = fn;
 document.addEventListener("keydown", (e) => {
   if (
     $("dialog").open ||
+    $("earSession").open ||
     e.metaKey ||
     e.ctrlKey ||
     e.altKey ||
@@ -526,6 +529,7 @@ document.addEventListener("keydown", (e) => {
   if (e.target.tagName === "INPUT" && e.target.id !== "scrub") return;
   const map = {
     k: toggle,
+    e: () => $("earOpen").click(),
     arrowleft: actions.prev,
     arrowright: actions.next,
     home: () => stepTo(a.start),
@@ -549,3 +553,5 @@ document.addEventListener("keydown", (e) => {
 });
 choose("grid");
 new ResizeObserver(refreshGraph).observe($("chart-holder"));
+
+install({ player, stop });

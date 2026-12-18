@@ -31,6 +31,14 @@
         </div>
         <nav aria-label="Workspace">
           <button
+            id="earOpen"
+            aria-label="Ear training"
+            aria-keyshortcuts="e"
+            title="Ear training"
+          >
+            <i data-lucide="headphones"></i><span>Ear training</span>
+          </button>
+          <button
             id="keys"
             aria-label="Keyboard shortcuts"
             title="Keyboard shortcuts"
@@ -190,6 +198,92 @@
         aria-atomic="true"
       ></p>
     </main>
+    <dialog id="earSession" aria-labelledby="earTitle">
+      <div class="earBar">
+        <div class="earName"><i data-lucide="headphones"></i>Ear training</div>
+        <button id="earClose" aria-label="Close ear training" title="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="earTrack" aria-hidden="true"></div>
+      <div class="earAside" id="earStep"></div>
+      <h2 id="earTitle" tabindex="-1"></h2>
+      <div id="earPanel">
+        <p id="earHint"></p>
+        <div id="earStudio">
+          <div class="earDisplay">
+            <div id="earSpectrum" aria-hidden="true"></div>
+            <div id="earGraph" hidden></div>
+            <div id="earLine" aria-hidden="true"><div></div></div>
+          </div>
+          <div class="earControls">
+            <button
+              id="earPlay"
+              aria-keyshortcuts="k"
+              aria-describedby="earHint"
+            >
+              <i data-lucide="play"></i><span>Play clip</span>
+            </button>
+            <span id="earLength">3.6 s</span>
+            <label><input id="earMono" type="checkbox" />Mono</label>
+          </div>
+        </div>
+        <div class="earVoices">
+          <span>Hear each voice</span>
+          <button id="earPure" class="first">
+            <i data-lucide="volume-2"></i>Pure tone
+          </button>
+          <button id="earReed" class="second">
+            <i data-lucide="volume-2"></i>Reed
+          </button>
+        </div>
+        <p id="earAnnounce" role="status" aria-atomic="true"></p>
+        <div id="earChoices" role="group" aria-labelledby="earTitle"></div>
+        <div id="earAfter" hidden>
+          <div
+            id="earFeedback"
+            tabindex="-1"
+            role="group"
+            aria-labelledby="earMessage"
+            aria-describedby="earWhy"
+          >
+            <strong id="earMessage"></strong>
+            <p id="earWhy"></p>
+          </div>
+          <details id="earData">
+            <summary>Check the seven measurements</summary>
+            <div></div>
+          </details>
+          <button class="earGo" id="earNext"></button>
+        </div>
+      </div>
+      <div id="earFinish" hidden>
+        <p id="earSummary"></p>
+        <ol id="earScores"></ol>
+        <div class="earFinal">
+          <button class="earGo" id="earAgain">New set</button>
+          <button id="earReplay">Repeat these clips</button>
+          <button id="earExport">
+            <i data-lucide="download"></i>Save results
+          </button>
+        </div>
+        <p id="earNote">
+          Saved locally as JSON. Contains only this set, your answers and
+          playback counts. Nothing is sent.
+        </p>
+      </div>
+      <div class="earFooter">
+        <button id="earShare" aria-expanded="false" aria-controls="earCopy">
+          Link to this set
+        </button>
+        <span id="earGuide">Keep the volume low. Use headphones or mono.</span>
+      </div>
+      <div hidden id="earCopy">
+        <label for="earID"
+          >Copy this address to share the six clips. Answers stay here.</label
+        ><input type="text" id="earID" readonly spellcheck="false" />
+      </div>
+    </dialog>
     <dialog id="dialog" aria-labelledby="dialogTitle">
       <div class="bar">
         <h2 id="dialogTitle"></h2>
@@ -233,6 +327,8 @@
           <dd>Hear the next event in context</dd>
           <dt>1 / 2</dt>
           <dd>Toggle the left or right voice</dd>
+          <dt>E</dt>
+          <dd>Open six ear training clips</dd>
           <dt>H</dt>
           <dd>Toggle the listening exercise</dd>
           <dt>T</dt>
