@@ -4,7 +4,7 @@
 
 | 现场问题 | 动手试一次 | 核查依据 |
 | --- | --- | --- |
-| [Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) 多加 20 张卡，原来的纸还够吗 | 量 10 张卡，试装 100 张。选 A5 拼接描图，或用 A4 直接剪裁 | [几何测试](Foldwell) 核对 180 组容量上限和 31 页 PDF。打印两条纸带，分别试折长宽 |
+| [Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/#x=63&y=88&z=32&stock=0.25&gap=1&style=sleeve&paper=A5&count=100&sample=10&height=3.2&set=4) 100 张卡怎么分给四个人 | 在三盒与四盒之间切换，看看为什么都只用六张 A5 纸。第 5 页放进了两片盒底 | [几何测试](Foldwell) 独立读回 19 份 PDF 共 61 页。实际纸张还需试折 |
 | [Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/#word) 时间正确，为什么字幕还会错 | 听第 2 句，用半速定位，手动改词并另存。也能[批量检查](https://slipcut-captions.huafeihua560.chatgpt.site/#queue) | [逐条记录](Slipcut/words) 40 位独立朗读者。改一个词的 480 条录音中，干净环境找准 387 条，加噪后 169 条。[看一次误判](https://slipcut-captions.huafeihua560.chatgpt.site/#exception) |
 | [Jetloom 9](https://jetloom-nine.huafeihua560.chatgpt.site/lab.html#finish) 胜负是哪一刻改变的 | 只改一次按键时长，再看终点和倒数三道门 | [独立项目](https://github.com/Aura417786/jetloom) 包含逐帧复算、测试、展台手册和工具使用说明 |
 | [PlotDuet](https://plotduet-listen.huafeihua560.chatgpt.site/) 只靠声音能找到曲线交叉点吗 | 先听两条发电量曲线，再用键盘核对相邻年份 | [能源数据与声音映射](PlotDuet) 可复算，尚未进行真人听辨实验 |

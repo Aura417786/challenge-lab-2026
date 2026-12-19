@@ -1,3 +1,4 @@
+import { rangeOfSets } from './sets.mjs'
 import { depth } from './stack.mjs'
 import { trial } from './proof.mjs'
 import { tiles } from './tiles.mjs'
@@ -206,6 +207,8 @@ export function program(v) {
     if (depth(v.stack) !== v.z) throw Error('Please check the sample height.')
     items.splice(1, 0, 'stack')
   }
+  const set = rangeOfSets(v)
+  if (set) items.splice(items.indexOf(p.blocked ? 'stack' : 'output') + 1, 0, 'series')
   if (p.blocked) items.push('repair')
   const book = tiles(p)
   if (book) items.push('master')
@@ -219,6 +222,7 @@ export function program(v) {
     'stock = Cardstock(' + v.stock + ')',
     'paper = Paper("' + v.paper + '")',
     'output = Output(' + p.sheets.length + ')',
+    ...(set ? ['series = CaseSet(' + [set.total, set.first, set.last].join(', ') + ')'] : []),
     'proof = FitProof(' + trial(p).strips.length + ')',
     'gauge = Gauge(' + p.calibration + ')',
     ...(p.blocked ? ['repair = Refit("' + v.style + '")'] : []),

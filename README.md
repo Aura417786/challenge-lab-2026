@@ -9,16 +9,16 @@ A collection of small, testable answers to real problems. Open a demo, change on
 
 ## Try a pair
 
-| Fold a box around the thing in your pocket | Catch a word that changed |
+| Fit four cases onto six sheets | Catch a word that changed |
 |:--|:--|
-| [![Fold a sleeve for a growing deck of cards](previews/Foldwell.png)](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) | [![Catch a word that sounds wrong even when the timing fits](previews/Slipcut.png)](https://slipcut-captions.huafeihua560.chatgpt.site/#word) |
+| [![Four cases from six sheets](previews/Foldwell.png)](https://foldwell-paper-lab.huafeihua560.chatgpt.site/#x=63&y=88&z=32&stock=0.25&gap=1&style=sleeve&paper=A5&count=100&sample=10&height=3.2&set=4) | [![Catch a word that sounds wrong even when the timing fits](previews/Slipcut.png)](https://slipcut-captions.huafeihua560.chatgpt.site/#word) |
 | [Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) · [Source](Foldwell) | [Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/) · [Source](Slipcut) |
 
 ## Field guide
 
 | Live demo | What to try | Evidence and limits |
 |:--|:--|:--|
-| **[Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)**<br>[Source](Foldwell) | Enter a stack of 100 cards. Switch between A4 and A5, then print two strips to check the fit. | 13 PDF exports and 31 pages checked independently. A physical fit still needs a test fold. |
+| **[Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)**<br>[Source](Foldwell) | Open the [100-card set](https://foldwell-paper-lab.huafeihua560.chatgpt.site/#x=63&y=88&z=32&stock=0.25&gap=1&style=sleeve&paper=A5&count=100&sample=10&height=3.2&set=4). Switch between three and four cases. Look for two bases on sheet five. | 19 PDF exports and 61 pages verified in a separate reader. Real cardstock still needs a test fold. |
 | **[Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/)**<br>[Source](Slipcut) | [Find the wrong word](https://slipcut-captions.huafeihua560.chatgpt.site/#word), check a [batch](https://slipcut-captions.huafeihua560.chatgpt.site/#queue) or inspect a [false swap](https://slipcut-captions.huafeihua560.chatgpt.site/#exception). | 387 / 480 single words localized on clean read speech, 169 with hiss. [Timing](Slipcut) and [word checks](Slipcut/words) have separate controls. |
 | **[Jetloom 9](https://jetloom-nine.huafeihua560.chatgpt.site/)**<br>[Source](https://github.com/Aura417786/jetloom) | Fly a 36-second heat. In the flight recorder, hold one input for another 200 ms. The lead changes hands. | Two independent implementations agreed across 2,399,760 sampled simulation ticks. Real controllers still need field testing. |
 | **[PlotDuet](https://plotduet-listen.huafeihua560.chatgpt.site/)**<br>[Source](PlotDuet) | Listen to the [same six clips](https://plotduet-listen.huafeihua560.chatgpt.site/#ear=41), check measured rows and tell a touch from a reversal. | All 48 WAV cue onsets were within one stereo frame of the calculated crossing. No human listening study. |

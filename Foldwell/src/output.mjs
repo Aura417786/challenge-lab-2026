@@ -6,7 +6,20 @@ export function artwork(p, index) {
   if (!p.sheets[index] || p.blocked) throw RangeError('Select a larger sheet.')
   return p.sheets[index].map(({ part, rot, x, y }) => {
     const tr = ([a, b]) => (rot ? [x + part.h - b, y + a] : [x + a, y + b])
+    let tag
+    if (part.tag) {
+      const [w, h] = part.size
+      const center =
+        part.name === 'Sleeve' ? [(w * p.scale) / 2, (h * p.scale) / 2] : [part.w / 2, part.h / 2]
+      tag = {
+        ...part.tag,
+        center: tr(center),
+        w: (rot ? h : w) * p.scale,
+        h: (rot ? w : h) * p.scale,
+      }
+    }
     return {
+      tag,
       outline: part.outline.map(tr),
       tabs: part.tabs.map((t) => t.map(tr)),
       folds: part.folds.map(([a, b, c, d]) => [tr([a, b]), tr([c, d])]),
@@ -36,12 +49,16 @@ export function vectorSheet(p, index) {
     '</g></svg>'
   )
 }
-export async function pdfBytes(p) {
+export async function pdfBytes(p, { ranges = true } = {}) {
   if (p.blocked) throw RangeError('Choose a sheet large enough for these measurements.')
   const doc = await PDFDocument.create(),
     font = await doc.embedFont(StandardFonts.Helvetica),
     bold = await doc.embedFont(StandardFonts.HelveticaBold)
-  doc.setTitle('Foldwell | Actual-size template')
+  doc.setTitle(
+    p.groups
+      ? 'Foldwell | ' + p.total + ' items in ' + p.groups.length + ' cases'
+      : 'Foldwell | Actual-size template',
+  )
   const ink = rgb(0.1, 0.13, 0.17),
     blue = rgb(0.08, 0.34, 0.72),
     rust = rgb(0.89, 0.28, 0.1),
@@ -74,6 +91,22 @@ export async function pdfBytes(p) {
       8,
       bold,
     )
+    if (p.groups) {
+      label(
+        'Set of ' +
+          p.groups.length +
+          '    /    ' +
+          p.total +
+          ' items    /    ' +
+          p.slots +
+          ' places per case',
+        9,
+        15,
+        7,
+        font,
+        muted,
+      )
+    }
     for (const part of artwork(p, i)) {
       for (const tab of part.tabs) {
         // A light dot fill identifies adhesive areas without adding tool paths.
@@ -86,6 +119,44 @@ export async function pdfBytes(p) {
       }
       part.outline.forEach((a, j, s) => line(a, s[(j + 1) % s.length]))
       part.folds.forEach(([a, b]) => line(a, b, blue, true))
+      if (part.tag) {
+        if (ranges) {
+          const {
+            key,
+            start,
+            end,
+            center: [x, y],
+            w,
+            h,
+          } = part.tag
+          const line1 = key + '  ' + part.name,
+            line2 = start + '-' + end
+          const size = Math.min(
+            10,
+            (h * unit) / 4,
+            ((w - 2.8) * unit) /
+              Math.max(bold.widthOfTextAtSize(line1, 1), font.widthOfTextAtSize(line2, 1)),
+          )
+          if (size < 5) throw RangeError('The label needs a larger panel.')
+          label(
+            line1,
+            x - bold.widthOfTextAtSize(line1, size) / 2 / unit,
+            y - (0.28 * size) / unit,
+            size,
+            bold,
+            muted,
+          )
+          label(
+            line2,
+            x - font.widthOfTextAtSize(line2, size) / 2 / unit,
+            y + (1.03 * size) / unit,
+            size,
+            font,
+            muted,
+          )
+        }
+        continue
+      }
       const w = font.widthOfTextAtSize(part.name, 6)
       if (
         !part.folds.some(

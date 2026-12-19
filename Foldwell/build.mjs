@@ -16,6 +16,8 @@ import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { zipSync } from 'fflate'
 const files = [
   'proof/fixtures.mjs',
+  'proof/sets.mjs',
+  'proof/sets.py',
   'proof/readback.py',
   'proof/trials.py',
   'README.md',

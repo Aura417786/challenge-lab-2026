@@ -2,7 +2,7 @@
 
 [Open the demo](https://prop-relay-stage.huafeihua560.chatgpt.site/) · [Download original source](https://prop-relay-stage.huafeihua560.chatgpt.site/source.zip)
 
-[![Borrow a stage lamp across two websites](../previews/PropRelay.png)](https://prop-relay-stage.huafeihua560.chatgpt.site/)
+[![Borrow a stage lamp across two websites](../previews/PropRelay.png)](https://prop-relay-stage.huafeihua560.chatgpt.site/#audit)
 
 A small production needs four props for a three-day run. A second theatre could lend a better lamp. Is a second pickup still worth it?
 

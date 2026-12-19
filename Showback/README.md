@@ -2,7 +2,7 @@
 
 [Open the demo](https://showback-review.huafeihua560.chatgpt.site/) · [Download original source](https://showback-review.huafeihua560.chatgpt.site/source.zip)
 
-[![Compare three replies without erasing a concern](../previews/Showback.png)](https://showback-review.huafeihua560.chatgpt.site/)
+[![Compare three replies without erasing a concern](../previews/Showback.png)](https://showback-review.huafeihua560.chatgpt.site/#compare)
 
 A review desk for short signed community notices. A single transposed digit can put someone at the wrong door. Give the reviewer the clip without suggesting a room number, then compare their reply against the organizer's version.
 

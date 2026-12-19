@@ -2,9 +2,17 @@
 
 [Open the demo](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) · [Download original source](https://foldwell-paper-lab.huafeihua560.chatgpt.site/source.zip)
 
-[![Fold a sleeve for a growing deck of cards](../previews/Foldwell.png)](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)
+[![Four cases from six sheets](../previews/Foldwell.png)](https://foldwell-paper-lab.huafeihua560.chatgpt.site/#x=63&y=88&z=32&stock=0.25&gap=1&style=sleeve&paper=A5&count=100&sample=10&height=3.2&set=4)
 
 **A paper box studio for the objects on your desk.** Give it three dimensions. Try a tray, lift-off lid or sliding case, then print the actual cutting pattern. Everything runs in the browser.
+
+## Four players. One hundred cards. One small printer.
+
+[Open the four-case layout](https://foldwell-paper-lab.huafeihua560.chatgpt.site/#x=63&y=88&z=32&stock=0.25&gap=1&style=sleeve&paper=A5&count=100&sample=10&height=3.2&set=4) · [Try the original problem](https://foldwell-paper-lab.huafeihua560.chatgpt.site/#x=63&y=88&z=32&stock=0.25&gap=1&style=sleeve&paper=A5&count=100&sample=10&height=3.2) · [Design a box](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)
+
+Suppose ten cards measure 3.2 mm and each card is 63 × 88 mm. A single case for 100 cards runs off A5. Pick **Keep all 100 items**. The first solution is three matching cases holding 34, 33 and 33 cards. Choose **Try 4 equal piles**. Now each player gets 25, and the paper count stays at six sheets. Click sheet 5. Two tray bases share the page. Compared with printing the four cases separately, the set saves two sheets. **Save set PDF** downloads the whole set, with optional letters and item ranges. Colors are for the preview.
+
+At actual size the trays measure 65 × 90 × 9 mm inside. Print one trial first. Check the 50 mm gauge and the physical fit. To share the arrangement use **Copy set link** at the standard print scale. No tracking query, filesystem path, free text or local printer compensation is included. A positive count and exact measured sample are needed for this route.
 
 ## See the interface change
 
@@ -14,7 +22,7 @@ Choose **Describe your object** and try this brief.
 
 1. **Stack size** appears. Two taps on **+** take the deck to 100 cards. The estimated height rises from 25.6 to 32 mm. You can enter an exact count and press Enter. **Enter height by hand** switches back to a measured object.
 2. Change **Paper** to A5. The sleeve no longer fits. **Inspect OpenUI** now lists `Stack`, `Refit` and `TiledMaster`. The current stack limit, 37, is an option. Only pressing the fit button changes the count.
-3. Keep all 100 cards and open **Cut sheet**. Choose a numbered sheet to see its neighbours. **Review & print** gives a four-page tracing pattern. Alternatively, **Use A4** restores two direct-print sheets. For each continuous piece, choose stock big enough to hold the complete part.
+3. To make one large case instead of a set, keep the count at 100 and open **Cut sheet**. Choose a numbered sheet to see its neighbours. **Review & print** gives a four-page tracing pattern. Alternatively, **Use A4** restores two direct-print sheets. For each continuous piece, choose stock big enough to hold the complete part.
 4. On A4 select **Folded**. Drag to rotate or play to see the panels turn about the creases. Choose **Save PDF** to print, or export separate cut and score layers in SVG via the adjacent menu.
 5. Choose **Test the fit**. Download one sheet and print at actual size. Enter the two edge lengths of the black square. Try 47.5 and 50 to see why one scale factor cannot repair uneven output. Try 47.5 twice. Review the new sheet count before applying ×1.0526. Reprint and measure the **green L**. Each arm should read 50 mm. Only the black square is used to set the factor. The cutter and shared links always start without printer compensation.
 6. Cut and fold the two narrow U-shaped strips before spending a full sheet of card. They reproduce the base in cross-section. A checks width and B checks length. If one is too long for the page, Foldwell leaves it off and gives dimensions for a hand test. Check corners, seams and closure on a single assembled box before making a batch.
@@ -46,6 +54,14 @@ The model selects the construction. The geometric planner contributes hard const
 - `src/view.jsx` uses orthographic projection of articulated paper panels. The illustration is a kinematic preview. The print pattern governs manufacture.
 - Run `npm test` for the seeded 4,800-case layout audit and targeted tests for printer scale, mixed units, invalid inputs, tabs, closures and vector output.
 
+## Why the set fits
+
+**CaseSet** is a conditional OpenUI component. It appears only for a measured pile with at least one valid split. Every group must meet the ordinary 5–1,000 mm stack limit, and the largest group must fit continuously on the selected stock. The studio considers 2–12 cases. Each case receives the same dimensions, calculated from the fullest group. Contiguous item ranges differ in length by at most one. Sharing and export preserve the original total.
+
+For each count the planner solves two small problems. First it builds all useful bounding rectangles for a specified number of bases and covers. Both right-angle orientations are available. Each step joins two layouts along a horizontal or vertical cut with 6 mm between them. A rectangle dominated in width and height cannot improve a larger join. Then a second dynamic program covers the inventories using the fewest printable sheets. Ties favor layouts with more matching pieces together. This minimum applies to rectangular parts with recursive straight cuts, rotations by 90 degrees, and the stated margins and gap. Interlocking irregular outlines, arbitrary rotations, mixing different case sizes or changing the blade spacing could yield other layouts.
+
+A separate exhaustive search over partitions of up to eight individually labelled parts checked 320 small instances, including impossible inputs. The suite also checks margins, clearance, original item coverage, label pairing and sheet references in 422 configurations containing 3,799 placements. See [the cases](test/sets.test.mjs) and [the planner](src/sets.mjs).
+
 ## Verify the paper files
 
 The tests also rejoin 9,359 page windows from 1,708 eligible designs in a separate 2,400-case sweep. A count comparison checks the search against direct enumeration for 180 layouts. To audit the rendered PDFs with a second implementation, use Python 3.10+ and an empty output path.
@@ -55,9 +71,11 @@ node proof/fixtures.mjs proof-pdfs
 python -m pip install pymupdf==1.28.2
 python proof/readback.py proof-pdfs
 python proof/trials.py proof-pdfs
+node proof/sets.mjs set-pdfs
+python proof/sets.py set-pdfs
 ```
 
-The first reader checks seven PDFs (25 pages). It measures actual vector segments in millimetres, finds the green trims and integrates cut and crease lengths inside each trimmed sheet. Checks include page size, margin, identifiers, ruler and agreement with independent dimensional formulas within 0.01 mm of total path length per file. The second reader measures the six one-page proofs separately. It recovers both ruler axes, the corner check, the outline and crease positions of every available strip. A seeded 4,000-layout simulation in the Node suite checks strip selection and placement. This verifies digital geometry only. Byte hashes can change with PDF creation time. Generated proof files stay outside the source ZIP.
+The first reader checks seven PDFs (25 pages). It measures actual vector segments in millimetres, finds the green trims and integrates cut and crease lengths inside each trimmed sheet. Checks include page size, margin, identifiers, ruler and agreement with independent dimensional formulas within 0.01 mm of total path length per file. The second reader measures the six one-page proofs separately. It recovers both ruler axes, the corner check, the outline and crease positions of every available strip. A seeded 4,000-layout simulation in the Node suite checks strip selection and placement. A third reader checks six set exports, another 30 pages and 52 pieces. It closes the cut paths, assigns each crease to a piece and recovers the writing panels. It checks sheet clearance, inside dimensions, numbers, piece matches and the unlabelled option. Together the readers verify 19 PDFs and 61 pages of digital geometry. Byte hashes can change with PDF creation time. Generated proof files stay outside the source ZIP.
 
 ## Limits and attribution
 

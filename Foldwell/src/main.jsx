@@ -16,6 +16,8 @@ import {
   CircleAlert,
   Printer,
 } from 'lucide-react'
+import { SetCard, SetStudio, initialSet } from './SetStudio.jsx'
+import { rangeOfSets } from './sets.mjs'
 import { plan, sheets } from './paper.mjs'
 import { infer, program } from './interpret.mjs'
 import { pdfBytes, vectorSheet, cutPlan } from './output.mjs'
@@ -350,6 +352,18 @@ const define = (name, description, fields, component) =>
 const nums = { mm: z.number() }
 const parts = [
   define(
+    'CaseSet',
+    'Split a measured stack into equal-size cases and pack the patterns without scaling',
+    { total: z.number(), first: z.number(), last: z.number() },
+    function SetOffer({ props }) {
+      const { v, sets, p } = useContext(Studio)
+      const r = rangeOfSets(v)
+      return r && r.first === props.first && r.last === props.last && r.total === props.total ? (
+        <SetCard range={props} blocked={p.blocked} open={sets} />
+      ) : null
+    },
+  ),
+  define(
     'Stack',
     'Turn one measured sample into a repeatable count and check paper capacity',
     { count: z.number(), sample: z.number(), height: z.number() },
@@ -482,7 +496,8 @@ function App() {
   const [history, setHistory] = useState(() => [loadOptions()]),
     v = history.at(-1),
     p = plan(v)
-  const [modal, setM] = useState(''),
+  const [start, setStart] = useState(() => initialSet(v))
+  const [modal, setM] = useState(start ? 'set' : ''),
     [request, requestText] = useState(initialText),
     [err, setErr] = useState(''),
     [net, N] = useState(false),
@@ -528,7 +543,12 @@ function App() {
       return () => clearTimeout(h)
     }
   }, [message])
-  const shareURL = location.href.split('#')[0] + '#' + encodeDesign(v)
+  // A shared design contains dimensions only. Never copy a filesystem path or tracking query.
+  const originPath =
+    location.protocol === 'file:'
+      ? 'https://foldwell-paper-lab.huafeihua560.chatgpt.site/'
+      : location.origin + location.pathname
+  const shareURL = originPath + '#' + encodeDesign(v)
   const share = async () => {
     const url = shareURL
     try {
@@ -540,8 +560,12 @@ function App() {
   }
   const master = () => setM('master')
   const proof = () => setM('proof')
+  const sets = () => {
+    setStart(0)
+    setM('set')
+  }
   return (
-    <Studio.Provider value={{ v, p, push, master, proof }}>
+    <Studio.Provider value={{ v, p, push, master, proof, sets }}>
       <header>
         <div className="brand">
           <svg width="37" height="37" viewBox="0 0 40 40" fill="#f15220">
@@ -690,11 +714,17 @@ function App() {
             a Stack control that calculates how many items can fit. If a part cannot print at 100%,
             Refit offers only workable changes. TiledMaster appears when an oversized pattern can be
             joined from 12 sheets or fewer. FitProof counts the full-size sample strips that fit
-            beside a two-axis print check. All dimensions remain editable.
+            beside a two-axis print check. CaseSet adds exact-size patterns for groups of like
+            items, when the sample permits a split. All dimensions remain editable.
           </p>
           <a href="./source.zip" download>
             Download the source package
           </a>
+        </Modal>
+      )}
+      {modal === 'set' && (
+        <Modal title="Make a set" close={close}>
+          <SetStudio v={v} initial={start} designURL={shareURL} save={saveFile} />
         </Modal>
       )}
       {modal === 'proof' && (
@@ -740,6 +770,7 @@ function App() {
               </button>
             ))
           )}
+          {rangeOfSets(v) && <SetCard range={rangeOfSets(v)} open={sets} blocked={p.blocked} />}
           <button className="example" onClick={proof}>
             <Printer />
             Test the fit first
