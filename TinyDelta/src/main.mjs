@@ -2,6 +2,8 @@ import "./base.css";
 import "./desk.css";
 import "./pages.css";
 import "./small.css";
+import "./proof.css";
+import { comparePDF } from "./proof-view.mjs";
 import { Desk } from "./desk.mjs";
 import { samples } from "./samples.mjs";
 import { $, all, bind, close, modal } from "./ui.mjs";
@@ -10,7 +12,7 @@ bind();
 const desk = new Desk();
 $("#x").onclick = close;
 $("#modal").addEventListener("close", () => {
-  $("#dialog-body").replaceChildren();
+  if (!$("#modal").open) $("#dialog-body").replaceChildren();
 });
 const work = panels(desk);
 function navigate() {
@@ -35,6 +37,8 @@ function navigate() {
 window.addEventListener("hashchange", navigate);
 navigate();
 async function init() {
+  const practice = location.hash === "#proofread";
+  $("#desk").inert = true;
   await Promise.all(
     [
       "500 20px DM",
@@ -45,7 +49,11 @@ async function init() {
     ].map((font) => document.fonts.load(font)),
   );
   await document.fonts.ready;
-  await desk.install(samples(), true);
+  if (practice) await desk.installProof();
+  else await desk.install(samples(), true);
+  $("#desk").inert = false;
+  if (practice && location.hash === "#proofread" && !$("#modal").open)
+    comparePDF(desk);
   document.documentElement.setAttribute("data-ready", "yes");
 }
 init().catch((e) => {

@@ -12,4 +12,4 @@ Each linked download is a standalone build input. The SHA-256 column refers to t
 | [OncePress](OncePress) | [Download](https://oncepress-trace-lab.huafeihua560.chatgpt.site/source.zip) | d8b5ff2f8642ec0015a9c676f4a847d4d1727f616161ce2a8cd56dc23b53cfc1 |
 | [Showback](Showback) | [Download](https://showback-review.huafeihua560.chatgpt.site/source.zip) | 6446e73b5616889462007513b0b4d922609b839f798213665a9660c6c92b12ea |
 | [Prop Relay](PropRelay) | [Download](https://prop-relay-stage.huafeihua560.chatgpt.site/source.zip) | ecb37272e5a5e32a8316f3140957652124b8fd90ce92cb5870c8d8974d27f997 |
-| [TinyDelta](TinyDelta) | [Download](https://tiny-delta-desk.huafeihua560.chatgpt.site/source.zip) | c83223d26518d8efae38a1bb62c7cbc3675ae3602b9c752163040c700bb3a1fd |
+| [TinyDelta](TinyDelta) | [Download](https://tiny-delta-desk.huafeihua560.chatgpt.site/source.zip) | 1f2d752516f4fb7c50f7111e1d100b985c2e745f00f53efd768fed6b0fdddf4e |

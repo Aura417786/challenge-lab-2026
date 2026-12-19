@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-19 04:55:20 UTC",
+  "role": "AI development record only.",
+  "title": "Let the reader see why the text veto fired",
+  "work": "Created a paper-glider exercise and a local comparison view for readable PDF text. Paired a bounded Unicode edit path with source image crops and the existing lens. Stored no excerpts in the page list. Added an explicit confirmation for imported material that could contain hidden text.",
+  "ai_decision": "An empty-set glyph beside a decimal looked like a zero. The revised view uses a triangle below the insertion point and confines the quote to the current line where possible. The fourth pair has matching text but a changed plot. It sends the reader back to visual evidence.",
+  "change": "The original image classifier, frozen evidence and page-selection policy were retained. A separate Playwright check ran offline with intercepted local static assets, testing line localization through rotations and crop offsets. The original local HTTP check also saw traffic from a browser security component. Neither run establishes behavior on other computers.",
+  "help": "OpenAI Codex wrote and evaluated this extension. No student contribution observed in this step.",
+  "evidence": [
+    "src/proofread.mjs",
+    "src/proof-view.mjs",
+    "src/proof-sheet.mjs",
+    "test/proofread.test.mjs",
+    "lab/paper.mjs",
+    "evidence/paper.json"
+  ]
+}

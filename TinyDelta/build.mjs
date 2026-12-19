@@ -58,5 +58,8 @@ if (!process.argv.includes("--preview")) {
         files.push(dir + "/" + name);
   const source = {};
   for (const name of files.sort()) source[name] = await readFile(name);
-  await writeFile("dist/source.zip", zipSync(source, { level: 8 }));
+  await writeFile(
+    "dist/source.zip",
+    zipSync(source, { level: 8, mtime: new Date(2000, 0, 1) }),
+  );
 }

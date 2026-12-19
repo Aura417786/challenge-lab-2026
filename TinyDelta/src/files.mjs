@@ -1,3 +1,4 @@
+import { readLayer } from "./proofread.mjs";
 import { GlobalWorkerOptions, getDocument } from "pdfjs-dist/build/pdf.mjs";
 import { PDFDocument } from "pdf-lib";
 import { surface } from "./samples.mjs";
@@ -20,6 +21,7 @@ export function release(pages) {
     p.canvas.width = 1;
     p.canvas.height = 1;
     p.text = "";
+    p.runs = [];
   }
 }
 function bounds(w, h) {
@@ -127,23 +129,14 @@ async function pdfPages(file, range, on, pageList) {
             " cannot be rendered here. Try a PNG export instead.",
         );
       }
-      let text = "",
-        textFailure = false;
+      let layer = { text: "", runs: [], textFailure: true };
       try {
         const result = await page.getTextContent({
           disableNormalization: true,
         });
-        for (const item of result.items) {
-          if (typeof item.str === "string")
-            text += item.str + (item.hasEOL ? "\n" : "");
-          if (text.length > 190000) {
-            textFailure = true;
-            text = "";
-            break;
-          }
-        }
+        layer = readLayer(result.items, viewport);
       } catch {
-        textFailure = true;
+        // Keep the rendered page, and ask for a visual check if extraction failed.
       }
       page.cleanup();
       pageList.push({
@@ -152,8 +145,7 @@ async function pdfPages(file, range, on, pageList) {
         height: canvas.height,
         pdf: true,
         slot: n,
-        text,
-        textFailure,
+        ...layer,
         physical: [original.width, original.height],
         title: "Page " + n,
       });

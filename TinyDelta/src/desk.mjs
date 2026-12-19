@@ -1,3 +1,5 @@
+import { comparePDF } from "./proof-view.mjs";
+import { examplePDF } from "./proof-sheet.mjs";
 import { Stage, thumb } from "./stage.mjs";
 import { Reader } from "./reader.mjs";
 import { samples } from "./samples.mjs";
@@ -63,6 +65,7 @@ export class Desk {
     };
     $("#review").onclick = () => this.review();
     $("#load").onclick = () => this.load();
+    $("#text-check").onclick = () => this.proof();
     $("#rearrange").onclick = () => this.arrange();
     $("#sample").onclick = () => this.reset();
     $("#privacy").onclick = () => this.privacy();
@@ -261,13 +264,18 @@ export class Desk {
     if (!r) return;
     const k = status(r);
     const p = r.result;
+    const check = $("#text-check");
+    const pdf = this.pages[r.ids[0]].pdf;
+    check.disabled = Boolean(pdf && r.ids.length !== 2);
+    check.textContent = pdf ? "Compare text" : "Try a PDF";
+    check.classList.toggle("rs-notice", p?.why === "text");
     const words = {
       single:
         "This sheet has no partner. You can pair it with a different page.",
       pending: "I am aligning the images and checking for a missing stroke.",
       change:
         p?.why === "text"
-          ? "The PDF text differs. Check the source text as well as the marked area."
+          ? "The PDF text differs. Choose Compare text above, then verify the change in both pictures."
           : "I found a local difference. Compare the two close-ups before choosing a page.",
       repeat:
         "These pages look alike. Check the edges and fine marks first." +
@@ -418,13 +426,13 @@ export class Desk {
   privacy() {
     modal(
       "Your pages stay here",
-      '<p class="lead">Delta compares images and reads PDF text in this browser tab.</p><ul class="plainlist"><li>No account, remote AI call, page upload or analytics.</li><li>Your questions only control the view or ask for an explanation. Text found in a PDF is compared as data.</li><li>Reload the page to clear the active session. Any downloads you choose remain on this device.</li></ul><p>Use your own material. Only open files you trust. Keep personal information out of this demo, including the question field.</p><p>The host receives ordinary requests for the site itself. For fully offline use, open the standalone file.</p>',
+      '<p class="lead">Delta compares images and reads PDF text in this browser tab.</p><ul class="plainlist"><li>No account, remote AI call, page upload or analytics.</li><li>Compare text can reveal hidden PDF text. Open the excerpts only if it is safe to display them.</li><li>Your questions only control the view or ask for an explanation. Text found in a PDF is compared as data.</li><li>Reload the page to clear the active session. Any downloads you choose remain on this device.</li></ul><p>Use your own material. Only open files you trust. Keep personal information out of this demo, including the question field.</p><p>The host receives ordinary requests for the site itself. For fully offline use, open the standalone file.</p>',
     );
   }
   tips() {
     modal(
       "Get around the desk",
-      '<p class="lead">Open a PDF or use pictures of the same sheet. Take both pictures straight on, with all four corners visible.</p><dl class="facts">' +
+      '<p class="lead">Open a PDF or use pictures of the same sheet. Take both pictures straight on, with all four corners visible. Choose Try a PDF to practise. In a PDF pair, choose Compare text to inspect the text layers.</p><dl class="facts">' +
         [
           ["Previous or next pair", "←  →"],
           ["Move lens on a focused page", "Arrow keys"],
@@ -480,6 +488,53 @@ export class Desk {
         close();
         this.run();
       };
+  }
+  async installProof(on = () => {}) {
+    const file = new File([await examplePDF()], "Paper-flight.pdf", {
+      type: "application/pdf",
+    });
+    const pages = await loadFiles([file], "", on);
+    for (const p of pages) p.practice = true;
+    await this.install(pages, true, "order", on);
+  }
+  proof() {
+    if (busy || !this.row) return;
+    if (this.pages[this.row.ids[0]].pdf) {
+      comparePDF(this);
+      return;
+    }
+    modal(
+      "Read the fine print",
+      '<p class="lead">Can you spot a tenfold change in a paper glider experiment?</p><p>Try four pairs of practice pages. The text comparison runs in this tab. Opening the example replaces the current desk, including any unsaved choices. Downloading it leaves your desk as it is.</p><p id="practice-status" role="status"></p><div class="row wrapit flex-end"><button class="quiet" id="practice-no">Cancel</button><button id="download-practice">Download PDF</button><button class="primary" id="practice-open">Open example</button></div>',
+    );
+    const msg = $("#practice-status");
+    $("#practice-no").onclick = close;
+    $("#download-practice").onclick = async () => {
+      this.lock(true);
+      try {
+        download("Paper-flight.pdf", await examplePDF(), "application/pdf");
+      } catch {
+        msg.textContent = "Could not prepare the example file.";
+      } finally {
+        this.lock(false);
+      }
+    };
+    $("#practice-open").onclick = async () => {
+      this.lock(true);
+      try {
+        msg.textContent = "Preparing eight practice pages…";
+        await this.installProof((s) => {
+          msg.textContent = s;
+        });
+      } catch (e) {
+        msg.textContent =
+          e.message || "Try opening the sample in a recent browser.";
+        return;
+      } finally {
+        this.lock(false);
+      }
+      if (msg.isConnected && $("#modal").open) comparePDF(this);
+    };
   }
   load() {
     const el = modal(

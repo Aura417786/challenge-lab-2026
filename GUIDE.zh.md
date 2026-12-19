@@ -11,6 +11,6 @@
 | [OncePress](https://oncepress-trace-lab.huafeihua560.chatgpt.site/#lock) 失败的重试有没有花掉额度 | 切换丢请求和丢回执，在[单笔账本](https://oncepress-trace-lab.huafeihua560.chatgpt.site/watch.html)点开每个操作 | [72 次初测和 250 次对照](OncePress)。写入受阻时，先查能找回已提交的 10 笔，无法找回从未提交的 10 笔。追踪来自本地 Sentry SDK |
 | [Showback](https://showback-review.huafeihua560.chatgpt.site/) 让手语公告先接受盲读 | [三份练习回信](https://showback-review.huafeihua560.chatgpt.site/#compare) 切到 A 检查分歧，切到 C 仅凭标记回看 | [33 项测试与复核路径](Showback) 上游响应为模拟，未评价真实手语 |
 | [Prop Relay](https://prop-relay-stage.huafeihua560.chatgpt.site/) 两家剧院如何凑齐一台戏的道具 | 预算设为 50 美元，授权查询第二家库存，摆放并查收据 | [双站实验](PropRelay) 可查看交换的数据和失败记录，未通过完整的主办方公网测试 |
-| [TinyDelta](https://tiny-delta-desk.huafeihua560.chatgpt.site/) 两页讲义只差一个符号怎么办 | 保留正负号有区别的两页，删除真正的重复页，再撤销 | [技术材料](TinyDelta) 区分模拟修改、真实课件和漏检，尚无学生实地使用证据 |
+| [TinyDelta](https://tiny-delta-desk.huafeihua560.chatgpt.site/#proofread) 纸飞机的折边差了几倍 | 找出多出的 0，在第四组试试文字完全相同的两张图，再用[图片放大镜](https://tiny-delta-desk.huafeihua560.chatgpt.site/)找正负号 | [源码与复测](TinyDelta) 含 26 项测试和 12 对不同角度、裁切及尺寸的 PDF 行定位记录。尚无学生实地验证 |
 
 [返回英文首页](README.md) · [各独立源包的校验值](SOURCES.md)
