@@ -15,3 +15,8 @@ Thumbs.db
 .ruff_cache/
 my-run.json
 cloud*.json
+
+my-*.json
+pair.json
+tour.json
+captures/

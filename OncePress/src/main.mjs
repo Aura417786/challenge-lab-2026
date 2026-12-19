@@ -1,3 +1,4 @@
+import { mountLab } from "./trial-view.mjs";
 import "./press.css";
 import study from "../replay.json";
 import {
@@ -416,3 +417,5 @@ text(
     " UTC.",
 );
 render();
+
+mountLab(stop);

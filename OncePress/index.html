@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Replay 72 instrumented reservations to see why a successful agent can still charge twice."
+      content="Explore a lost receipt across 72 paired runs and a separate 250-run experiment with real database contention."
     />
     <meta name="theme-color" content="#f7f5ed" />
     <title>OncePress | The double debit</title>
@@ -32,7 +32,9 @@
       >
       <span class="tag">Tracing lab <span aria-hidden="true">/</span> 01</span>
       <nav>
-        <a href="#results">Results</a><a href="#method">Method</a
+        <a class="follow" href="#lock">Retry lab</a
+        ><a href="#results">Results</a
+        ><a class="scope-link" href="#method">Method</a
         ><a class="source" href="./source.zip" download
           ><i data-lucide="file-code-2"></i>Source <span>ZIP</span></a
         >
@@ -232,9 +234,120 @@
           </div>
         </div>
       </section>
+      <section id="recovery" aria-labelledby="why">
+        <div class="rq-top">
+          <div>
+            <p class="eyebrow">Follow-up &nbsp; / &nbsp; Five retry policies</p>
+            <h2 id="why" tabindex="-1">Which change mattered?</h2>
+          </div>
+          <p class="rq-stamp" id="trail-count"></p>
+        </div>
+        <div class="rq-line">
+          <p class="rq-deck">
+            Change one decision at a time. Ten orders per side, a fresh ledger
+            for each run.
+          </p>
+          <a href="./watch.html">Open the receipt desk →</a>
+        </div>
+        <div class="rq-controls">
+          <div
+            class="rq-actions"
+            role="group"
+            aria-label="Change one recovery decision"
+          >
+            <button data-choice="plan">Save the plan</button>
+            <button data-choice="key">Keep the key</button>
+            <button data-choice="read">Look up first</button>
+          </div>
+          <div class="rq-state">
+            <label
+              ><span class="sr">Failure timing in this study</span
+              ><select id="rq-fault">
+                <option value="after">Lost receipt</option>
+                <option value="before">Lost request</option>
+                <option value="none">No timeout</option>
+              </select></label
+            >
+            <button id="writer" role="switch" aria-checked="false">
+              <span aria-hidden="true"></span>Busy writer
+            </button>
+          </div>
+        </div>
+        <p class="rq-situation" id="situation"></p>
+        <div
+          aria-live="polite"
+          role="status"
+          aria-atomic="true"
+          id="conclusion"
+        ></div>
+        <div id="study-pair"></div>
+        <div class="rq-one">
+          <label for="ticket">Inspect order</label
+          ><select id="ticket"></select>
+          <p id="rq-quote"></p>
+          <span>Select a call for its SDK record.</span>
+        </div>
+        <div id="two-traces"></div>
+        <details id="policies">
+          <summary>All five policies and their receipts</summary>
+          <p class="rq-small">
+            Each row covers all ten orders in the selected condition. “Paid”
+            counts orders with one correct debit and a matching receipt.
+            “Linked” adds a stricter test. Could you find that one receipt under
+            the original approval?
+          </p>
+          <div id="all-policies"></div>
+          <div class="rq-swap">
+            <button data-arm="ask">
+              A → C &nbsp; Change only the key when asking twice</button
+            ><button data-arm="stable">
+              C → D &nbsp; Save the plan with a stable key
+            </button>
+          </div>
+          <p class="rq-small">
+            A key ending in R uses a new approval ID on retry. Writes count
+            every attempted reservation, including a lost request and a blocked
+            retry. A debit counts a committed print credit. A receipt can be
+            returned even when two debits are on the books.
+          </p>
+        </details>
+        <details id="lab-method">
+          <summary>Reproduce the intervention</summary>
+          <p class="rq-small">
+            We collected a second experiment with ten different fictional
+            orders. All five policies met the same five conditions. A balanced
+            order schedule puts each policy twice in each position for every
+            condition. Each ordered pair of policies appears as neighbors twice.
+            Each run gets its own file and a new trace. This is a controlled
+            demonstration. It does not estimate how often failures happen.
+          </p>
+          <p class="rq-small">
+            During the two busy conditions a second connection enters BEGIN
+            IMMEDIATE at the start of recovery and holds its write reservation
+            until recovery exits. Reads can still proceed. Retries do not wait
+            for a lock. Busy means the reply is unresolved. It says nothing on
+            its own about the first debit. The ledger is checked on a separate
+            connection after the lock is gone.
+          </p>
+          <p class="rq-small">
+            Run <code>python isolation.py --out my-study.json</code> after
+            starting the local model. The browser checks trace parents, plans,
+            ledger entries and outcomes independently. Trace data came from the
+            local SDK transport. No hosted screenshot or customer record is
+            included.
+          </p>
+          <div class="files">
+            <a href="./isolation.json" download
+              ><i data-lucide="download"></i>250 trial records</a
+            ><a href="./source.zip" download
+              ><i data-lucide="file-code-2"></i>Source &amp; tests</a
+            >
+          </div>
+        </details>
+      </section>
       <section id="method">
         <p class="eyebrow">Method &amp; scope</p>
-        <h2>What we measured</h2>
+        <h2>The first 72 trials</h2>
         <div class="columns">
           <div>
             <h3>1 &nbsp; Ask once.</h3>

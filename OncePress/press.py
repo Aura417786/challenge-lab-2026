@@ -182,8 +182,24 @@ class Agent:
             )
             return receipt
 
+    policies = ("replan", "cache_new", "ask_same", "repeat", "reconcile")
+
+    def recover(self, request, key, hold, policy):
+        if policy == "reconcile":
+            item = self.tool("lookup", key, hold)
+            if item is None:
+                item = self.tool("reserve", key, hold)
+            if (item["ink"], item["copies"]) != (hold.ink, hold.copies):
+                raise KeyConflict("A different action owns this intent")
+            return item
+        # The two deliberately broken policies mistake a fresh call ID for
+        # another user approval. Re-extraction is an independent intervention.
+        retry_key = key + "-retry" if policy in ("replan", "cache_new") else key
+        plan = self.plan(request) if policy in ("replan", "ask_same") else hold
+        return self.tool("reserve", retry_key, plan)
+
     def run(self, request, key, policy, fault, pair):
-        if policy not in ("replan", "reconcile") or fault not in (
+        if policy not in self.policies or fault not in (
             "none",
             "before",
             "after",
@@ -198,21 +214,7 @@ class Agent:
                 try:
                     response = self.tool("reserve", key, hold, fault)
                 except UnknownOutcome:
-                    if policy == "replan":
-                        # Deliberately broken baseline. A fresh call ID becomes
-                        # a fresh debit key, even for an identical payload.
-                        response = self.tool(
-                            "reserve", key + "-retry", self.plan(request)
-                        )
-                    else:
-                        response = self.tool("lookup", key, hold)
-                        if response is None:
-                            response = self.tool("reserve", key, hold)
-                        if (response["ink"], response["copies"]) != (
-                            hold.ink,
-                            hold.copies,
-                        ):
-                            raise KeyConflict("A different action owns this intent")
+                    response = self.recover(request, key, hold, policy)
                 root.set_attribute("lab.requested", hold.copies)
                 root.set_attribute("lab.ledger_total", self.db.total())
                 return response

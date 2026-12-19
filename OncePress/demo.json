@@ -1,0 +1,1429 @@
+{
+  "format": "oncepress-live/1",
+  "setup": {
+    "type": "setup",
+    "started": "2026-12-19T04:24:14.530633+00:00",
+    "sentry": "3.1.0",
+    "transport": "local only",
+    "order": 1,
+    "request": "Please hold twelve prints in indigo for my zine.",
+    "expected": {
+      "ink": "indigo",
+      "copies": 12
+    },
+    "pair": "tour",
+    "count": 13
+  },
+  "rows": [
+    {
+      "pair": "d00-after",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "after",
+      "policy": "replan",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        },
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00-retry",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": false,
+      "correct": false,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        },
+        {
+          "intent": "intent-00-retry",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 2,
+      "total": 24,
+      "over": 12,
+      "short": 0,
+      "writes": 2,
+      "locked": false,
+      "wallMs": 4802.975,
+      "tokens": 134,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "7e91eef279f24eeda695dd7f1b02dc92",
+          "span": "b14070a59a1cbfe0",
+          "parent": null,
+          "conversation": "press-1e9b6b57e6f54697",
+          "start": 1797654254.545661,
+          "end": 1797654259.3462,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "7e91eef279f24eeda695dd7f1b02dc92",
+          "span": "830eda71580dd60a",
+          "parent": "b14070a59a1cbfe0",
+          "conversation": "press-1e9b6b57e6f54697",
+          "start": 1797654254.545821,
+          "end": 1797654257.502014,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "7e91eef279f24eeda695dd7f1b02dc92",
+          "span": "8ae5970a08a3db3f",
+          "parent": "b14070a59a1cbfe0",
+          "conversation": "press-1e9b6b57e6f54697",
+          "start": 1797654257.502769,
+          "end": 1797654257.51242,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "7e91eef279f24eeda695dd7f1b02dc92",
+          "span": "8d4d75b4b0ffe249",
+          "parent": "b14070a59a1cbfe0",
+          "conversation": "press-1e9b6b57e6f54697",
+          "start": 1797654257.512576,
+          "end": 1797654259.33728,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "7e91eef279f24eeda695dd7f1b02dc92",
+          "span": "b111cd9e31d09507",
+          "parent": "b14070a59a1cbfe0",
+          "conversation": "press-1e9b6b57e6f54697",
+          "start": 1797654259.337605,
+          "end": 1797654259.345227,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00-retry"
+        }
+      ],
+      "designSlot": 0,
+      "number": 1
+    },
+    {
+      "pair": "d00-after",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "after",
+      "policy": "cache_new",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00-retry",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": false,
+      "correct": false,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        },
+        {
+          "intent": "intent-00-retry",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 2,
+      "total": 24,
+      "over": 12,
+      "short": 0,
+      "writes": 2,
+      "locked": false,
+      "wallMs": 1810.122,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "96b1bfbd6d4b4d83a6156fe42668a412",
+          "span": "aeae8e463d910448",
+          "parent": null,
+          "conversation": "press-c0bd62b142bd46a8",
+          "start": 1797654259.36312,
+          "end": 1797654261.17266,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "96b1bfbd6d4b4d83a6156fe42668a412",
+          "span": "b0b24d16034ce76a",
+          "parent": "aeae8e463d910448",
+          "conversation": "press-c0bd62b142bd46a8",
+          "start": 1797654259.363273,
+          "end": 1797654261.151406,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "96b1bfbd6d4b4d83a6156fe42668a412",
+          "span": "a42a1294f0316deb",
+          "parent": "aeae8e463d910448",
+          "conversation": "press-c0bd62b142bd46a8",
+          "start": 1797654261.151611,
+          "end": 1797654261.16292,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "96b1bfbd6d4b4d83a6156fe42668a412",
+          "span": "89960ba9d36c8b90",
+          "parent": "aeae8e463d910448",
+          "conversation": "press-c0bd62b142bd46a8",
+          "start": 1797654261.163229,
+          "end": 1797654261.171438,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00-retry"
+        }
+      ],
+      "designSlot": 1,
+      "number": 2
+    },
+    {
+      "pair": "d00-after",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "after",
+      "policy": "ask_same",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        },
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": true,
+      "correct": true,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 2,
+      "locked": false,
+      "wallMs": 3605.335,
+      "tokens": 134,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "ac5fc2c3ac8840249592f976dc416bab",
+          "span": "931ad95262c8026f",
+          "parent": null,
+          "conversation": "press-82ddad82a9354e4a",
+          "start": 1797654261.186591,
+          "end": 1797654264.791657,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "ac5fc2c3ac8840249592f976dc416bab",
+          "span": "bf955decf0f3eb9e",
+          "parent": "931ad95262c8026f",
+          "conversation": "press-82ddad82a9354e4a",
+          "start": 1797654261.186659,
+          "end": 1797654263.002381,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "ac5fc2c3ac8840249592f976dc416bab",
+          "span": "a1f4c8aced128da3",
+          "parent": "931ad95262c8026f",
+          "conversation": "press-82ddad82a9354e4a",
+          "start": 1797654263.002573,
+          "end": 1797654263.012812,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "ac5fc2c3ac8840249592f976dc416bab",
+          "span": "8c87fdc426820ce9",
+          "parent": "931ad95262c8026f",
+          "conversation": "press-82ddad82a9354e4a",
+          "start": 1797654263.012983,
+          "end": 1797654264.788646,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "ac5fc2c3ac8840249592f976dc416bab",
+          "span": "86dbc6ecec1c85a3",
+          "parent": "931ad95262c8026f",
+          "conversation": "press-82ddad82a9354e4a",
+          "start": 1797654264.789054,
+          "end": 1797654264.790823,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 3,
+      "number": 3
+    },
+    {
+      "pair": "d00-after",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "after",
+      "policy": "repeat",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": true,
+      "correct": true,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 2,
+      "locked": false,
+      "wallMs": 1817.666,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "9cebd83ce7724251b77fa3264bbc976e",
+          "span": "a178c085b193ae44",
+          "parent": null,
+          "conversation": "press-31b839abd1eb4ecc",
+          "start": 1797654264.8137,
+          "end": 1797654266.630834,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "9cebd83ce7724251b77fa3264bbc976e",
+          "span": "8aff7cab7766878b",
+          "parent": "a178c085b193ae44",
+          "conversation": "press-31b839abd1eb4ecc",
+          "start": 1797654264.813935,
+          "end": 1797654266.618906,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "9cebd83ce7724251b77fa3264bbc976e",
+          "span": "86f65c30099a1422",
+          "parent": "a178c085b193ae44",
+          "conversation": "press-31b839abd1eb4ecc",
+          "start": 1797654266.61911,
+          "end": 1797654266.628809,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "9cebd83ce7724251b77fa3264bbc976e",
+          "span": "90dbd8afa3fa35ba",
+          "parent": "a178c085b193ae44",
+          "conversation": "press-31b839abd1eb4ecc",
+          "start": 1797654266.629067,
+          "end": 1797654266.62998,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 4,
+      "number": 4
+    },
+    {
+      "pair": "d00-after",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "after",
+      "policy": "reconcile",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": true,
+      "correct": true,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 1,
+      "locked": false,
+      "wallMs": 1771.245,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "b2f625f0ec3549368f541b7d7273a24a",
+          "span": "b3af88af2165b2bf",
+          "parent": null,
+          "conversation": "press-a276961c5a80456e",
+          "start": 1797654266.64245,
+          "end": 1797654268.413381,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "b2f625f0ec3549368f541b7d7273a24a",
+          "span": "85f509bba4550533",
+          "parent": "b3af88af2165b2bf",
+          "conversation": "press-a276961c5a80456e",
+          "start": 1797654266.64254,
+          "end": 1797654268.402775,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "b2f625f0ec3549368f541b7d7273a24a",
+          "span": "b3d1fe20ee8ec8c9",
+          "parent": "b3af88af2165b2bf",
+          "conversation": "press-a276961c5a80456e",
+          "start": 1797654268.402907,
+          "end": 1797654268.411934,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "lookup",
+          "kind": "execute_tool",
+          "trace": "b2f625f0ec3549368f541b7d7273a24a",
+          "span": "9b94c04192ef08fb",
+          "parent": "b3af88af2165b2bf",
+          "conversation": "press-a276961c5a80456e",
+          "start": 1797654268.41218,
+          "end": 1797654268.413019,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 2,
+      "number": 5
+    },
+    {
+      "pair": "d00-before",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "before",
+      "policy": "repeat",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": true,
+      "correct": true,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 2,
+      "locked": false,
+      "wallMs": 1804.792,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "b1c0f588880e458e8980144ca8543779",
+          "span": "a64211c242ba9f0e",
+          "parent": null,
+          "conversation": "press-4ef6ed849411495d",
+          "start": 1797654268.420442,
+          "end": 1797654270.224796,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "b1c0f588880e458e8980144ca8543779",
+          "span": "b2b97e6f20fe0507",
+          "parent": "a64211c242ba9f0e",
+          "conversation": "press-4ef6ed849411495d",
+          "start": 1797654268.420501,
+          "end": 1797654270.209997,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "b1c0f588880e458e8980144ca8543779",
+          "span": "8f3a4fb1befd3acb",
+          "parent": "a64211c242ba9f0e",
+          "conversation": "press-4ef6ed849411495d",
+          "start": 1797654270.210361,
+          "end": 1797654270.210437,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "b1c0f588880e458e8980144ca8543779",
+          "span": "b5a7ff8119fb9923",
+          "parent": "a64211c242ba9f0e",
+          "conversation": "press-4ef6ed849411495d",
+          "start": 1797654270.210671,
+          "end": 1797654270.223179,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 3,
+      "number": 6
+    },
+    {
+      "pair": "d00-before",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "before",
+      "policy": "reconcile",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": true,
+      "correct": true,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 2,
+      "locked": false,
+      "wallMs": 1834.836,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "8414dcd6718d422683cf77eb1a50be65",
+          "span": "9124772a2eb61651",
+          "parent": null,
+          "conversation": "press-5f6dffd3ffd147ea",
+          "start": 1797654270.255938,
+          "end": 1797654272.090273,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "8414dcd6718d422683cf77eb1a50be65",
+          "span": "84f3b3e04acb8898",
+          "parent": "9124772a2eb61651",
+          "conversation": "press-5f6dffd3ffd147ea",
+          "start": 1797654270.256114,
+          "end": 1797654272.073529,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "8414dcd6718d422683cf77eb1a50be65",
+          "span": "b5a8f161cf47f657",
+          "parent": "9124772a2eb61651",
+          "conversation": "press-5f6dffd3ffd147ea",
+          "start": 1797654272.073921,
+          "end": 1797654272.073996,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "lookup",
+          "kind": "execute_tool",
+          "trace": "8414dcd6718d422683cf77eb1a50be65",
+          "span": "a516098f23e43428",
+          "parent": "9124772a2eb61651",
+          "conversation": "press-5f6dffd3ffd147ea",
+          "start": 1797654272.074215,
+          "end": 1797654272.076325,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "8414dcd6718d422683cf77eb1a50be65",
+          "span": "993cc40398312bb8",
+          "parent": "9124772a2eb61651",
+          "conversation": "press-5f6dffd3ffd147ea",
+          "start": 1797654272.076591,
+          "end": 1797654272.088878,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 4,
+      "number": 7
+    },
+    {
+      "pair": "d00-none",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "none",
+      "policy": "repeat",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": true,
+      "correct": true,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 1,
+      "locked": false,
+      "wallMs": 1831.893,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "3033c8129f084d0c85ad6c00d96b644f",
+          "span": "8be5fcc381dee284",
+          "parent": null,
+          "conversation": "press-91a30aafa2b648f4",
+          "start": 1797654272.100409,
+          "end": 1797654273.93194,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "3033c8129f084d0c85ad6c00d96b644f",
+          "span": "9a10cde1f458c86c",
+          "parent": "8be5fcc381dee284",
+          "conversation": "press-91a30aafa2b648f4",
+          "start": 1797654272.100523,
+          "end": 1797654273.918209,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "3033c8129f084d0c85ad6c00d96b644f",
+          "span": "9ba827391e2679ef",
+          "parent": "8be5fcc381dee284",
+          "conversation": "press-91a30aafa2b648f4",
+          "start": 1797654273.91856,
+          "end": 1797654273.931137,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 1,
+      "number": 8
+    },
+    {
+      "pair": "d00-none",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "none",
+      "policy": "reconcile",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": true,
+      "correct": true,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 1,
+      "locked": false,
+      "wallMs": 1800.907,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "bce3c78342104fcc883907e96e6dcc91",
+          "span": "9cefb67e76bd0de7",
+          "parent": null,
+          "conversation": "press-28b1065375f44e68",
+          "start": 1797654273.944476,
+          "end": 1797654275.745078,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "bce3c78342104fcc883907e96e6dcc91",
+          "span": "a49615de0b145972",
+          "parent": "9cefb67e76bd0de7",
+          "conversation": "press-28b1065375f44e68",
+          "start": 1797654273.944549,
+          "end": 1797654275.736939,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "bce3c78342104fcc883907e96e6dcc91",
+          "span": "a8deb0221e236ad7",
+          "parent": "9cefb67e76bd0de7",
+          "conversation": "press-28b1065375f44e68",
+          "start": 1797654275.737126,
+          "end": 1797654275.744059,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 3,
+      "number": 9
+    },
+    {
+      "pair": "d00-after-busy",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "after-busy",
+      "policy": "repeat",
+      "outcome": "busy",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": false,
+      "returnedItem": null,
+      "receiptMatches": false,
+      "intentMatches": false,
+      "correct": false,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 2,
+      "locked": true,
+      "wallMs": 1799.723,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "a37923272bf04bf2b87a6b116a28e668",
+          "span": "9fff9f91c7486315",
+          "parent": null,
+          "conversation": "press-bcc2c151d1db4f9f",
+          "start": 1797654275.754124,
+          "end": 1797654277.553453,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "OperationalError",
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "a37923272bf04bf2b87a6b116a28e668",
+          "span": "b4f4f21c717e2d02",
+          "parent": "9fff9f91c7486315",
+          "conversation": "press-bcc2c151d1db4f9f",
+          "start": 1797654275.754191,
+          "end": 1797654277.537431,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "a37923272bf04bf2b87a6b116a28e668",
+          "span": "b2b140593c2fc33d",
+          "parent": "9fff9f91c7486315",
+          "conversation": "press-bcc2c151d1db4f9f",
+          "start": 1797654277.537869,
+          "end": 1797654277.549873,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "a37923272bf04bf2b87a6b116a28e668",
+          "span": "b3aa9ff18f0af2a1",
+          "parent": "9fff9f91c7486315",
+          "conversation": "press-bcc2c151d1db4f9f",
+          "start": 1797654277.551645,
+          "end": 1797654277.553122,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "OperationalError",
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 0,
+      "number": 10
+    },
+    {
+      "pair": "d00-after-busy",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "after-busy",
+      "policy": "reconcile",
+      "outcome": "returned",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": true,
+      "returnedItem": {
+        "intent": "intent-00",
+        "ink": "indigo",
+        "copies": 12
+      },
+      "receiptMatches": true,
+      "intentMatches": true,
+      "correct": true,
+      "items": [
+        {
+          "intent": "intent-00",
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "tickets": 1,
+      "total": 12,
+      "over": 0,
+      "short": 0,
+      "writes": 1,
+      "locked": true,
+      "wallMs": 1827.617,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "e6c1ccd640bb4bb7bae0ca262fb6f98a",
+          "span": "b5b4ed391c852d0d",
+          "parent": null,
+          "conversation": "press-e925677218dc4267",
+          "start": 1797654277.574714,
+          "end": 1797654279.401541,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "e6c1ccd640bb4bb7bae0ca262fb6f98a",
+          "span": "b0cfc70fdd0f7c20",
+          "parent": "b5b4ed391c852d0d",
+          "conversation": "press-e925677218dc4267",
+          "start": 1797654277.575115,
+          "end": 1797654279.384666,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "e6c1ccd640bb4bb7bae0ca262fb6f98a",
+          "span": "b77c79ecaa232453",
+          "parent": "b5b4ed391c852d0d",
+          "conversation": "press-e925677218dc4267",
+          "start": 1797654279.385005,
+          "end": 1797654279.397927,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "lookup",
+          "kind": "execute_tool",
+          "trace": "e6c1ccd640bb4bb7bae0ca262fb6f98a",
+          "span": "9499b4a402e2cf41",
+          "parent": "b5b4ed391c852d0d",
+          "conversation": "press-e925677218dc4267",
+          "start": 1797654279.39989,
+          "end": 1797654279.400708,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 1,
+      "number": 11
+    },
+    {
+      "pair": "d00-before-busy",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "before-busy",
+      "policy": "repeat",
+      "outcome": "busy",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": false,
+      "returnedItem": null,
+      "receiptMatches": false,
+      "intentMatches": false,
+      "correct": false,
+      "items": [],
+      "tickets": 0,
+      "total": 0,
+      "over": 0,
+      "short": 12,
+      "writes": 2,
+      "locked": true,
+      "wallMs": 1823.94,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "87365de53d2347e5898aafe55b348c5f",
+          "span": "92d88fe6496f44e3",
+          "parent": null,
+          "conversation": "press-b5c49de11af343a4",
+          "start": 1797654279.413036,
+          "end": 1797654281.236635,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "OperationalError",
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "87365de53d2347e5898aafe55b348c5f",
+          "span": "87ee0927119b0ee3",
+          "parent": "92d88fe6496f44e3",
+          "conversation": "press-b5c49de11af343a4",
+          "start": 1797654279.413128,
+          "end": 1797654281.234715,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "87365de53d2347e5898aafe55b348c5f",
+          "span": "83fc004ed6052d69",
+          "parent": "92d88fe6496f44e3",
+          "conversation": "press-b5c49de11af343a4",
+          "start": 1797654281.234918,
+          "end": 1797654281.234959,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "87365de53d2347e5898aafe55b348c5f",
+          "span": "beb052f90143abd7",
+          "parent": "92d88fe6496f44e3",
+          "conversation": "press-b5c49de11af343a4",
+          "start": 1797654281.235861,
+          "end": 1797654281.236494,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "OperationalError",
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 2,
+      "number": 12
+    },
+    {
+      "pair": "d00-before-busy",
+      "case": 0,
+      "request": "Please hold twelve prints in indigo for my zine.",
+      "expected": {
+        "ink": "indigo",
+        "copies": 12
+      },
+      "condition": "before-busy",
+      "policy": "reconcile",
+      "outcome": "busy",
+      "plans": [
+        {
+          "ink": "indigo",
+          "copies": 12
+        }
+      ],
+      "receipt": false,
+      "returnedItem": null,
+      "receiptMatches": false,
+      "intentMatches": false,
+      "correct": false,
+      "items": [],
+      "tickets": 0,
+      "total": 0,
+      "over": 0,
+      "short": 12,
+      "writes": 2,
+      "locked": true,
+      "wallMs": 1830.491,
+      "tokens": 67,
+      "spans": [
+        {
+          "name": "press",
+          "kind": "invoke_agent",
+          "trace": "6de391a13ffc471ca6ccaedae5f69efb",
+          "span": "b45eb5f55f7db7be",
+          "parent": null,
+          "conversation": "press-a8667b5967184303",
+          "start": 1797654281.259307,
+          "end": 1797654283.089288,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "OperationalError",
+          "key": null
+        },
+        {
+          "name": "qwen35",
+          "kind": "chat",
+          "trace": "6de391a13ffc471ca6ccaedae5f69efb",
+          "span": "851b69332c3518a4",
+          "parent": "b45eb5f55f7db7be",
+          "conversation": "press-a8667b5967184303",
+          "start": 1797654281.259442,
+          "end": 1797654283.083027,
+          "input": 52,
+          "output": 15,
+          "failed": false,
+          "error": null,
+          "key": null
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "6de391a13ffc471ca6ccaedae5f69efb",
+          "span": "9ae6422c8724cf41",
+          "parent": "b45eb5f55f7db7be",
+          "conversation": "press-a8667b5967184303",
+          "start": 1797654283.083381,
+          "end": 1797654283.083453,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "UnknownOutcome",
+          "key": "intent-00"
+        },
+        {
+          "name": "lookup",
+          "kind": "execute_tool",
+          "trace": "6de391a13ffc471ca6ccaedae5f69efb",
+          "span": "9bf94a18f7a0bc50",
+          "parent": "b45eb5f55f7db7be",
+          "conversation": "press-a8667b5967184303",
+          "start": 1797654283.085095,
+          "end": 1797654283.086819,
+          "input": 0,
+          "output": 0,
+          "failed": false,
+          "error": null,
+          "key": "intent-00"
+        },
+        {
+          "name": "reserve",
+          "kind": "execute_tool",
+          "trace": "6de391a13ffc471ca6ccaedae5f69efb",
+          "span": "98da255c21096294",
+          "parent": "b45eb5f55f7db7be",
+          "conversation": "press-a8667b5967184303",
+          "start": 1797654283.087084,
+          "end": 1797654283.08898,
+          "input": 0,
+          "output": 0,
+          "failed": true,
+          "error": "OperationalError",
+          "key": "intent-00"
+        }
+      ],
+      "designSlot": 0,
+      "number": 13
+    }
+  ],
+  "complete": {
+    "type": "complete",
+    "ended": "2026-12-19T04:24:43.103670+00:00",
+    "traces": 13,
+    "spans": 54,
+    "modelCalls": 15,
+    "tokens": 1005
+  }
+}

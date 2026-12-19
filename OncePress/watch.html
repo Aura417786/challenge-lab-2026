@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Audit a local print agent run, step by step, against the receipts in two separate ledgers."
+    />
+    <meta name="theme-color" content="#f7f5ed" />
+    <title>OncePress | The receipt desk</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23162249' rx='6'/%3E%3Cpath d='M9 7h19v18H9z' fill='%23fc6449'/%3E%3Cpath d='M14 14h17v18H14z' fill='%23fff1dd'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./watch.css" />
+    <script type="module" src="./watch.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#display">Skip to trace comparison</a>
+    <header>
+      <a class="brand" href="./index.html" aria-label="OncePress home"
+        ><svg width="42" height="40" aria-hidden="true" viewBox="0 0 42 40">
+          <path fill="#f2634f" d="M1 1h25v25H1z" />
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M10 10h28v29H10zM17 17v15h14V17z"
+          />
+          <path fill="currentColor" d="M20 20h8v9h-8z" /></svg
+        >OncePress</a
+      >
+      <nav aria-label="Capture">
+        <a href="./index.html#lock" class="local-hide">Retry lab</a>
+        <button id="restore" hidden>Load example</button>
+        <button id="open-file" class="source" aria-controls="display">
+          Open local JSON
+        </button>
+        <input
+          id="capture"
+          type="file"
+          accept=".json,application/json"
+          hidden
+          aria-label="Load a saved capture"
+        />
+      </nav>
+      <span class="stream-only">Terminal link &nbsp; / &nbsp; Read only</span>
+    </header>
+    <main id="display">
+      <div id="status-strip">
+        <strong id="source">Loading ledger</strong>
+        <span id="record" role="status" aria-live="polite"></span>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <h1 id="heading">The receipt desk</h1>
+      <div id="story">
+        <p id="intro">Compare a print reservation with the durable record.</p>
+        <label id="choose" hidden
+          ><span class="sr">Choose the pair to inspect</span
+          ><select id="pair"></select
+        ></label>
+      </div>
+      <div class="slip">
+        <b id="order"></b>
+        <p id="request"></p>
+        <span id="approval"></span>
+      </div>
+      <div id="two" aria-live="polite"></div>
+      <section id="story-end" hidden>
+        <h2>What changed?</h2>
+        <p id="explain"></p>
+      </section>
+      <div class="below">
+        <p><strong id="transport"></strong><span id="utc"></span></p>
+        <p>A debit is a print credit. No money changes hands.</p>
+      </div>
+      <details id="manual" class="local-hide">
+        <summary>Run it locally or review your own capture</summary>
+        <p>
+          Download the source. Install the dependencies and start the local
+          model as described in the README. After the web build, run
+          <code>python live.py --out pair.json</code>. Open the private link
+          printed in the terminal. That read-only page follows two fresh trials
+          under the same approval in separate ledgers.
+        </p>
+        <p>
+          For the five-condition tour, run
+          <code>python show.py --pair tour --out tour.json</code>. The Open
+          local JSON button checks the exported file on this device. Files stay
+          here. A saved capture can be edited. Passing the checks does not prove
+          where a file came from, or that Sentry received it.
+        </p>
+        <p>
+          The trace links between steps, plan, debit and receipt are checked
+          before display. The sample is a separate thirteen-run demonstration.
+          Use the <a href="./index.html#lock">balanced experiment</a> for totals
+          across ten orders.
+        </p>
+        <div class="files">
+          <a href="./source.zip" download>Download source</a
+          ><a href="./demo.json" download>Download example</a>
+        </div>
+      </details>
+    </main>
+    <dialog id="detail" aria-labelledby="what">
+      <form method="dialog"><button aria-label="Close details">×</button></form>
+      <p id="label"></p>
+      <h2 id="what"></h2>
+      <dl id="detail-data"></dl>
+      <p class="tip">
+        The ledger is checked after the run, on an independent connection.
+      </p>
+    </dialog>
+  </body>
+</html>

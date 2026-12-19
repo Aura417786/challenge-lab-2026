@@ -8,7 +8,7 @@
 | [Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/#word) 时间正确，为什么字幕还会错 | 听第 2 句，用半速定位，手动改词并另存。也能[批量检查](https://slipcut-captions.huafeihua560.chatgpt.site/#queue) | [逐条记录](Slipcut/words) 40 位独立朗读者。改一个词的 480 条录音中，干净环境找准 387 条，加噪后 169 条。[看一次误判](https://slipcut-captions.huafeihua560.chatgpt.site/#exception) |
 | [Jetloom 9](https://jetloom-nine.huafeihua560.chatgpt.site/lab.html#finish) 胜负是哪一刻改变的 | 只改一次按键时长，再看终点和倒数三道门 | [独立项目](https://github.com/Aura417786/jetloom) 包含逐帧复算、测试、展台手册和工具使用说明 |
 | [PlotDuet](https://plotduet-listen.huafeihua560.chatgpt.site/) 只靠声音能找到曲线交叉点吗 | 先听两条发电量曲线，再用键盘核对相邻年份 | [能源数据与声音映射](PlotDuet) 可复算，尚未进行真人听辨实验 |
-| [OncePress](https://oncepress-trace-lab.huafeihua560.chatgpt.site/) 打印机为什么多打了一份 | 看一次丢失回执如何触发额外动作，按时间顺序查看两条执行记录 | [本地实验](OncePress) 记录了 72 次智能体试验。Sentry 事件保留在本机 |
+| [OncePress](https://oncepress-trace-lab.huafeihua560.chatgpt.site/#lock) 失败的重试有没有花掉额度 | 切换丢请求和丢回执，在[单笔账本](https://oncepress-trace-lab.huafeihua560.chatgpt.site/watch.html)点开每个操作 | [72 次初测和 250 次对照](OncePress)。写入受阻时，先查能找回已提交的 10 笔，无法找回从未提交的 10 笔。追踪来自本地 Sentry SDK |
 | [Showback](https://showback-review.huafeihua560.chatgpt.site/) 让手语公告先接受盲读 | [三份练习回信](https://showback-review.huafeihua560.chatgpt.site/#compare) 切到 A 检查分歧，切到 C 仅凭标记回看 | [33 项测试与复核路径](Showback) 上游响应为模拟，未评价真实手语 |
 | [Prop Relay](https://prop-relay-stage.huafeihua560.chatgpt.site/) 两家剧院如何凑齐一台戏的道具 | 预算设为 50 美元，授权查询第二家库存，摆放并查收据 | [双站实验](PropRelay) 可查看交换的数据和失败记录，未通过完整的主办方公网测试 |
 | [TinyDelta](https://tiny-delta-desk.huafeihua560.chatgpt.site/) 两页讲义只差一个符号怎么办 | 保留正负号有区别的两页，删除真正的重复页，再撤销 | [技术材料](TinyDelta) 区分模拟修改、真实课件和漏检，尚无学生实地使用证据 |
