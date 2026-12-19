@@ -1,0 +1,58 @@
+{
+  "teacher": {
+    "repo": "facebook/wav2vec2-base-960h",
+    "version": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "license": "apache-2.0",
+    "files": {
+      "config.json": {
+        "size": 1596,
+        "sha256": null,
+        "blob": "8ca9cc7496e145e37d09cec17d0c3bf9b8523c8e"
+      },
+      "vocab.json": {
+        "size": 291,
+        "sha256": null,
+        "blob": "88181b954aa14df68be9b444b3c36585f3078c0a"
+      },
+      "preprocessor_config.json": {
+        "size": 159,
+        "sha256": null,
+        "blob": "3f24dc078fcba55ee1d417a413847ead40c093a3"
+      },
+      "model.safetensors": {
+        "size": 377607901,
+        "sha256": "8aa76ab2243c81747a1f832954586bc566090c83a0ac167df6f31f0fa917d74a",
+        "blob": "942562678fb28df86c055027c18216fa2a7cb5dd"
+      }
+    }
+  },
+  "readers": {
+    "repo": "openslr/librispeech_asr",
+    "version": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+    "license": [
+      "cc-by-4.0"
+    ],
+    "files": {
+      "clean/train.100/0000.parquet": {
+        "size": 469629285,
+        "sha256": "3098c6e44d1d49f8c62bd123775f1c492bda2cabd80f3ee70fe7800572371401",
+        "blob": "36baa484705803557ba0f65e14c6b5c96d35567f"
+      },
+      "clean/train.100/0005.parquet": {
+        "size": 453059318,
+        "sha256": "fbc85ec6ddd6a0caced0e9978586f6b174392e68d09adc64a10a89679ecb713a",
+        "blob": "1cbd61a66ef0536ac7f508500790402b2e05c910"
+      },
+      "clean/train.100/0009.parquet": {
+        "size": 445148714,
+        "sha256": "ed130ea9bdaaf8d188eab0521cdd4b8aa5d507b0c3f8e8df5d90db2d10b4f5f1",
+        "blob": "e7cd39597b7afd872404cd5c82a7ffd487d3110d"
+      },
+      "clean/train.100/0013.parquet": {
+        "size": 449987968,
+        "sha256": "5d25b68b6600db0dcf975c1cae12e3892a2ade5358731a275a2358637c2c0bd0",
+        "blob": "2a5e0ee8aeae324927732dcff206f2568500c975"
+      }
+    }
+  }
+}

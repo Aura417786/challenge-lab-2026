@@ -1,0 +1,417 @@
+/* Optional, local line review */
+#checkWords {
+  margin-left: auto;
+  background: #23292a;
+  color: #d9e4e2;
+  border: 1px solid #404b4b;
+  gap: 8px;
+  min-height: 37px;
+  font-size: 13px;
+  padding: 0 10px;
+  flex: none;
+}
+#checkWords small {
+  font: 11px var(--mono);
+  color: var(--dim);
+  border-left: 1px solid #525b5b;
+  padding-left: 8px;
+}
+#checkWords:hover {
+  background: #34413f;
+}
+#checkWords[data-phase="alert"] {
+  color: #ffd6c7;
+  background: #452d28;
+  border-color: #956254;
+}
+#checkWords[data-phase="running"] {
+  color: var(--mint);
+}
+.wordFlag .n {
+  color: var(--coral);
+  font-weight: 700;
+  text-decoration: underline wavy #ed907e;
+  text-underline-offset: 5px;
+}
+.cue.wordFlag .cue-text {
+  color: #ffcfbf;
+}
+#words {
+  width: min(690px, 94%);
+  padding: 26px;
+}
+#wordBrief {
+  font-size: 13px;
+  color: var(--dim);
+  margin: 8px 0 20px;
+}
+.wordHeading,
+#wordFoot,
+.wordChoose,
+#wordApply,
+.wordTime {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wordHeading {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-bottom: 10px;
+  gap: 3px;
+}
+#wordBadge {
+  font-size: 18px;
+  letter-spacing: -0.35px;
+  font-weight: 750;
+  color: var(--text);
+}
+#wordBadge[data-tone="flag"] {
+  color: var(--coral);
+}
+#wordBadge[data-tone="preview"] {
+  color: var(--mint);
+}
+#wordIndex {
+  margin-left: auto;
+  font: 12px var(--mono);
+  color: var(--dim);
+  margin-right: 9px;
+}
+#wordMeter {
+  display: block;
+  width: 100%;
+  height: 8px;
+  accent-color: var(--mint);
+}
+#wordCards {
+  display: grid;
+  gap: 10px;
+}
+.wordCard {
+  display: grid;
+  grid-template-columns: 33% minmax(0, 1fr);
+  align-items: center;
+  gap: 17px;
+  padding: 17px 18px 18px;
+  background: #131618;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.wordPrint {
+  min-width: 0;
+}
+.wordPrint span,
+.wordTime {
+  font: 11.5px var(--mono);
+  color: var(--dim);
+}
+.wordTime {
+  color: var(--mint);
+  gap: 14px;
+}
+.wordTime span {
+  color: var(--dim);
+}
+.wordPrint p {
+  color: var(--text);
+  font:
+    640 17px/1.4 Manrope,
+    Arial,
+    sans-serif;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.wordAudio button {
+  width: 100%;
+  gap: 10px;
+  min-height: 40px;
+  justify-content: start;
+  margin-top: 7px;
+  padding: 4px 9px;
+  background: linear-gradient(
+    to right,
+    #3f542e var(--wp, 0%),
+    #202720 var(--wp, 0%)
+  );
+  color: var(--mint);
+  border: 1px solid #374334;
+}
+.wordAudio button:hover {
+  background-color: #2f3e2b;
+  border-color: #a9d77c;
+}
+.wordAudio button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--mint);
+}
+.wordAudio button[aria-pressed="false"] .lucide-pause,
+.wordAudio button[aria-pressed="true"] .lucide-play {
+  display: none;
+}
+.wordAudio button .lucide {
+  width: 15px;
+  fill: var(--mint);
+}
+.wordAudio button svg:last-child {
+  width: calc(100% - 25px);
+  height: 31px;
+}
+.wordAudio button svg:last-child path {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 1.7px;
+}
+.wordChoose {
+  margin: 16px 0 20px;
+  gap: 20px;
+}
+#wordHint,
+#wordLoad p,
+.wordDetails p,
+#wordNote,
+#wordFault {
+  color: var(--dim);
+  font-size: 13.5px;
+  line-height: 1.57;
+}
+#wordSwap {
+  flex: none;
+  color: #d1f7ad;
+  background: #293624;
+  border: 1px solid #526d41;
+  min-width: 135px;
+}
+#wordSwap[aria-pressed="true"] {
+  color: #fff0e9;
+  background: #45312c;
+  border-color: #845546;
+}
+#wordFoot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#wordLocate {
+  padding-left: 0;
+  color: var(--sky);
+}
+#wordNote:not(:empty) {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #e0dbc9;
+}
+#wordFault:not(:empty) {
+  color: var(--coral);
+  margin-bottom: 12px;
+}
+.wordDetails {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  color: var(--dim);
+}
+.wordDetails summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  list-style-position: inside;
+}
+.wordDetails p:last-child {
+  margin-bottom: 0;
+}
+#wordTech {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+@media (max-width: 1090px) and (min-width: 931px) {
+  #checkWords small,
+  #monitor-title .lucide {
+    display: none;
+  }
+  #checkWords {
+    font-size: 12px;
+    padding: 0 7px;
+  }
+}
+@media (max-width: 670px) {
+  .monitor-top {
+    flex-wrap: wrap;
+  }
+  #checkWords {
+    order: 3;
+    min-height: 32px;
+    width: 100%;
+    margin-top: 2px;
+  }
+  #words {
+    padding: 17px;
+  }
+  .wordCard {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 11px 13px;
+  }
+  .wordAudio {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  .wordAudio button {
+    flex: 1;
+    margin-top: 0;
+    min-width: 72px;
+    padding: 1px 8px;
+  }
+  .wordTime {
+    gap: 8px;
+  }
+  .wordPrint p {
+    font-size: 16px;
+  }
+  #wordBadge {
+    font-size: 16px;
+  }
+  #wordIndex {
+    margin-right: 2px;
+    font-size: 11px;
+  }
+  .wordChoose {
+    flex-wrap: wrap;
+    gap: 11px;
+    margin: 13px 0;
+  }
+  #wordSwap {
+    width: 100%;
+  }
+  #wordHint,
+  #wordLoad p,
+  .wordDetails p {
+    font-size: 13px;
+  }
+  #wordFoot {
+    gap: 6px;
+  }
+  #wordFoot button {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 366px) {
+  .wordHeading {
+    flex-wrap: wrap;
+  }
+  #wordBadge {
+    flex: 1 0 100%;
+  }
+  .wordTime {
+    flex-direction: column;
+  }
+  .wordPrint span {
+    font-size: 10.5px;
+  }
+}
+
+#wordBadge[data-tone="pin"] {
+  color: #ffcf9a;
+}
+.wordPrint mark {
+  background-color: #f7c180;
+  color: #27190c;
+  border-radius: 4px;
+  padding: 1px 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.wordCard:has(mark) {
+  grid-template-columns: 38% minmax(0, 1fr);
+}
+.pinControl,
+.typePin {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.pinControl {
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.pinControl .loopPin {
+  font-size: 13px;
+  min-height: 38px;
+  background: linear-gradient(
+    to right,
+    #644226 var(--wp, 0%),
+    #392e20 var(--wp, 0%)
+  );
+  border: 1px solid #765334;
+  color: #ffdaa7;
+}
+.pinControl .loopPin[aria-pressed="true"] {
+  box-shadow: inset 0 -2px #ffcb89;
+}
+.pinControl .loopPin[aria-pressed="false"] .lucide-pause,
+.pinControl .loopPin[aria-pressed="true"] .lucide-play {
+  display: none;
+}
+.pinControl span {
+  text-align: center;
+  font: 11px var(--mono);
+  color: var(--dim);
+}
+.typePin {
+  align-items: flex-end;
+  margin: 0;
+}
+.typePin label,
+.typePin span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--dim);
+  font-size: 12px;
+  flex: 1 1 116px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  align-self: center;
+  margin: 0;
+}
+.typePin button,
+.typePin input[type="text"] {
+  padding: 6px 9px;
+  font-size: 13px;
+  min-height: 38px;
+  margin: 0;
+  min-width: 0;
+}
+.typePin input[type="text"] {
+  width: 100%;
+  border: 1px solid #67716c;
+  background: #191d1e;
+  color: var(--text);
+  border-radius: 7px;
+}
+.typePin input::placeholder {
+  color: #a3afa6;
+  font-size: 12px;
+}
+@media (max-width: 670px) {
+  .wordCard:has(mark) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pinControl {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pinControl .loopPin {
+    padding: 4px 10px;
+  }
+  .typePin input[type="text"] {
+    font-size: 16px;
+  }
+}

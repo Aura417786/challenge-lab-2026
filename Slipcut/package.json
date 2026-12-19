@@ -1,13 +1,13 @@
 {
   "name": "slipcut",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Recover subtitle timing locally from sound, with reversible edits and an auditable review trail.",
+  "description": "Repair subtitle timing, hear English line mismatches and save reviewed copies in the browser.",
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test test/*.test.mjs words/*.test.mjs",
     "start": "node serve.mjs"
   },
   "dependencies": {

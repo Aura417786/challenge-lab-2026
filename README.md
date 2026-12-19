@@ -9,9 +9,9 @@ A collection of small, testable answers to real problems. Open a demo, change on
 
 ## Try a pair
 
-| Fold a box around the thing in your pocket | Repair a caption that lands too late |
+| Fold a box around the thing in your pocket | Catch a word that changed |
 |:--|:--|
-| [![Fold a sleeve for a growing deck of cards](previews/Foldwell.png)](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) | [![Repair caption drift without uploading a recording](previews/Slipcut.png)](https://slipcut-captions.huafeihua560.chatgpt.site/) |
+| [![Fold a sleeve for a growing deck of cards](previews/Foldwell.png)](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) | [![Catch a word that sounds wrong even when the timing fits](previews/Slipcut.png)](https://slipcut-captions.huafeihua560.chatgpt.site/#word) |
 | [Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/) · [Source](Foldwell) | [Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/) · [Source](Slipcut) |
 
 ## Field guide
@@ -19,7 +19,7 @@ A collection of small, testable answers to real problems. Open a demo, change on
 | Live demo | What to try | Evidence and limits |
 |:--|:--|:--|
 | **[Foldwell](https://foldwell-paper-lab.huafeihua560.chatgpt.site/)**<br>[Source](Foldwell) | Enter a stack of 100 cards. Switch between A4 and A5, then print two strips to check the fit. | 13 PDF exports and 31 pages checked independently. A physical fit still needs a test fold. |
-| **[Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/)**<br>[Source](Slipcut) | Move the caption track out of sync, then listen before accepting each suggested edit. | Mean absolute boundary error fell from 806.4 to 66.8 ms in 165 controlled cases across 33 held-out speakers. One case was held for review. |
+| **[Slipcut](https://slipcut-captions.huafeihua560.chatgpt.site/)**<br>[Source](Slipcut) | [Find the wrong word](https://slipcut-captions.huafeihua560.chatgpt.site/#word), check a [batch](https://slipcut-captions.huafeihua560.chatgpt.site/#queue) or inspect a [false swap](https://slipcut-captions.huafeihua560.chatgpt.site/#exception). | 387 / 480 single words localized on clean read speech, 169 with hiss. [Timing](Slipcut) and [word checks](Slipcut/words) have separate controls. |
 | **[Jetloom 9](https://jetloom-nine.huafeihua560.chatgpt.site/)**<br>[Source](https://github.com/Aura417786/jetloom) | Fly a 36-second heat. In the flight recorder, hold one input for another 200 ms. The lead changes hands. | Two independent implementations agreed across 2,399,760 sampled simulation ticks. Real controllers still need field testing. |
 | **[PlotDuet](https://plotduet-listen.huafeihua560.chatgpt.site/)**<br>[Source](PlotDuet) | Listen to the [same six clips](https://plotduet-listen.huafeihua560.chatgpt.site/#ear=41), check measured rows and tell a touch from a reversal. | All 48 WAV cue onsets were within one stereo frame of the calculated crossing. No human listening study. |
 | **[OncePress](https://oncepress-trace-lab.huafeihua560.chatgpt.site/)**<br>[Source](OncePress) | Follow a lost receipt through two traces. See how a single atomic write changes the retry. | 72 local agent trials. The Sentry SDK captured the traces locally. Cloud replication remains open. |

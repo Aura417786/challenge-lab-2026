@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Fix late, drifting and spliced captions with an on-device speech model. Listen, compare and export without uploading a recording."
+      content="Fix subtitle timing, flag swapped lines and check individual English words. Listen, compare and export without uploading a recording."
     />
     <meta name="theme-color" content="#131517" />
     <title>Slipcut · Caption timing studio</title>
@@ -33,6 +33,9 @@
         <span class="local"
           ><i data-lucide="shield-check"></i>Local processing</span
         >
+        <button class="plain" id="openBatch">
+          <i data-lucide="layers"></i>Batch
+        </button>
         <button class="plain" id="showProof">
           <i data-lucide="chart-no-axes-combined"></i>Benchmarks
         </button>
@@ -74,9 +77,11 @@
           </div>
         </div>
         <div class="choice">
-          <label for="scenario">Try a timing issue</label
+          <label for="scenario">Try an example</label
           ><select id="scenario">
             <option value="cut">Midway edit</option>
+            <option value="swapped">Swapped lines</option>
+            <option value="hint">One wrong word</option>
             <option value="drift">Clock drift</option>
             <option value="late">Late captions</option>
             <option value="aligned">Already aligned</option>
@@ -99,6 +104,16 @@
               <h3 id="monitor-title">
                 <i data-lucide="audio-lines"></i>Listen &amp; compare
               </h3>
+              <button
+                class="soft"
+                id="checkWords"
+                aria-haspopup="dialog"
+                title="Compare English captions with the sound of the proposed track"
+              >
+                <i data-lucide="spell-check"></i
+                ><span id="wordAction">Check words</span><small>EN</small
+                ><span class="sr"> · English word check</span>
+              </button>
               <div class="switch" role="group" aria-label="Audition track">
                 <button id="trackA" aria-pressed="false">
                   A <span>Original</span></button
@@ -200,7 +215,8 @@
             </div>
             <h3 id="finding">Listening…</h3>
             <p id="reason">
-              Finding speech, fitting the clock and checking the proposed edit.
+              Finding speech, fitting the clock and checking the proposed
+              edit.
             </p>
             <div id="solution"></div>
             <div class="gauge">
@@ -259,7 +275,7 @@
       </div>
       <div class="sr" id="status" role="status"></div>
       <footer>
-        <span>Slipcut 1.0 &nbsp;·&nbsp; 16 kHz on-device analysis</span
+        <span>Slipcut 2.0 &nbsp;·&nbsp; 16 kHz on-device analysis</span
         ><button class="plain" id="editList">Save edit list</button
         ><button class="plain" id="loadList">Restore edits</button>
         <input type="file" id="checkpoint" accept=".json" hidden /><a
@@ -270,6 +286,79 @@
       </footer>
     </main>
 
+    <dialog id="batch" aria-labelledby="batchTitle">
+      <div class="modalhead">
+        <h2 id="batchTitle">Batch review</h2>
+        <button data-close aria-label="Close batch">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p class="batchIntro">
+        Find the reels that need another listen. Select audio and captions
+        together, using matching names like <strong>act1.wav</strong> and
+        <strong>act1.srt</strong>.
+      </p>
+      <div class="batchBar">
+        <input
+          type="file"
+          multiple
+          id="many"
+          accept=".srt,.vtt,.mp3,.wav,.mp4,.webm,.ogg,.opus,.m4a,.flac"
+          hidden
+        />
+        <button id="pickBatch" class="primary">
+          <i data-lucide="folder-open"></i>Choose files
+        </button>
+        <button id="tryBatch">
+          <i data-lucide="audio-lines"></i>Try five pairs
+        </button>
+        <button id="clearBatch" class="plain" hidden>Clear</button>
+        <button id="pauseBatch" hidden>Pause</button>
+        <button id="resumeBatch" hidden>Resume</button>
+      </div>
+      <p id="batchMessage" role="alert"></p>
+      <section id="batchView" aria-label="Queue" hidden>
+        <div class="batchStatus">
+          <strong id="batchState" role="status"></strong
+          ><span id="batchDetail"></span>
+        </div>
+        <progress
+          id="batchProgress"
+          aria-label="Finished pairs"
+          max="1"
+          value="0"
+        ></progress>
+        <ol id="batchList" aria-label="Pairs in file order"></ol>
+        <div id="batchHandoff">
+          <button class="soft" id="batchSave">
+            <i data-lucide="arrow-down-to-line"></i>Save list
+          </button>
+          <p>
+            JSON lists cue numbers by slot. No file names, clips, text or
+            fingerprints. Keep the same order.
+          </p>
+        </div>
+        <p class="queueCaution">
+          Opening a pair reruns the checks and replaces the current edit. Save
+          any changes first. Choosing new files replaces this list.
+        </p>
+      </section>
+      <details id="batchInfo">
+        <summary>Limits and privacy</summary>
+        <p>
+          Up to 12 pairs, 24 files or 200 MiB in total. Per pair, use up to 10
+          minutes and 45 MiB of audio, plus 600 plain cues in a UTF-8 SRT or
+          VTT up to 1 MiB. Supported files include WAV, MP3, M4A, MP4, OGG,
+          OPUS, WebM and FLAC if this browser can decode them.
+        </p>
+        <p>
+          We process one pair at a time in this tab and stop on close. Resume
+          skips finished pairs. All files leave the queue when you clear it or
+          reload the page. Nothing is uploaded. Check the spoken English and
+          timing yourself before publishing.
+        </p>
+      </details>
+    </dialog>
     <dialog id="files" aria-labelledby="openTitle">
       <div class="modalhead">
         <h2 id="openTitle">Open a pair</h2>
@@ -277,7 +366,8 @@
       </div>
       <p>
         Choose a dialogue clip with clear pauses and its matching captions.
-        Files stay in this tab. Opening a new pair replaces the current session.
+        Files stay in this tab. Opening a new pair replaces the current
+        session.
       </p>
       <form id="upload">
         <label
@@ -296,12 +386,15 @@
         /></label>
         <p>
           Use up to 10 minutes, 45 MB and 600 non-overlapping captions. Your
-          browser must support the audio codec. Styling directives and named cue
-          identifiers are unsupported.
+          browser must support the audio codec. Styling directives and named
+          cue identifiers are unsupported.
         </p>
         <p class="error" role="alert"></p>
         <button class="primary">Find timing issues</button>
       </form>
+      <button class="soft" id="fromFiles">
+        <i data-lucide="layers"></i>Review a batch
+      </button>
       <div class="below">
         <a href="./sample.zip" download
           >Download the example audio and caption files</a
@@ -338,8 +431,8 @@
         ><button class="soft" id="saveVtt">Download .vtt</button>
       </div>
       <p>
-        These are new files. The source remains untouched. A text-free edit list
-        lets you restore these exact times when you reopen the same pair.
+        These are new files. The source remains untouched. A text-free edit
+        list lets you restore these exact times when you reopen the same pair.
       </p>
       <button class="soft" id="saveDecision">Save edit list</button>
     </dialog>
@@ -352,6 +445,83 @@
       <ol id="trace"></ol>
       <button class="soft" id="traceSave">Download log</button>
     </dialog>
+    <dialog id="words" aria-labelledby="wordsTitle">
+      <div class="modalhead">
+        <h2 id="wordsTitle">Check words</h2>
+        <button data-close aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="wordBrief" role="status" aria-live="polite"></div>
+      <section id="wordLoad" hidden>
+        <progress
+          id="wordMeter"
+          max="100"
+          value="0"
+          aria-label="Audio checked"
+        ></progress>
+        <p>
+          The English letter model runs inside this tab. You can close this
+          window and keep editing.
+        </p>
+        <button type="button" id="wordCancel" class="soft">
+          Cancel check
+        </button>
+      </section>
+      <div id="wordPanel" hidden>
+        <div class="wordHeading">
+          <span id="wordBadge"></span><span id="wordIndex"></span>
+          <button class="icon" id="wordPrev" aria-label="Previous review">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <button class="icon" id="wordNext" aria-label="Next review">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+        <div id="wordCards"></div>
+        <div class="wordChoose" id="wordChoose">
+          <span id="wordHint"></span>
+          <button id="wordSwap" aria-pressed="false">
+            <i data-lucide="arrow-down-up"></i><span>Try swap</span>
+          </button>
+        </div>
+        <div id="wordFoot">
+          <button id="wordLocate" class="plain">
+            <i data-lucide="scan-line"></i>Go to cue
+          </button>
+          <div id="wordApply">
+            <button id="wordTiming" class="soft">Review timing</button>
+            <button id="wordCopy" class="primary">
+              <i data-lucide="arrow-down-to-line"></i>Save new SRT
+            </button>
+          </div>
+        </div>
+        <div id="wordNote" role="status"></div>
+        <details class="wordDetails">
+          <summary>What can this hear?</summary>
+          <p>
+            Each cue is compared with a sequence of English letter sounds. A
+            direct hit means the strongest letter at that point also appears
+            in the aligned caption. Spelling, background music and accents
+            affect this count.
+          </p>
+          <p>
+            The model looks for large discrepancies. A swap requires a better
+            fit in both parts of each recording. If the line passes this
+            check, a separate model can point to one doubtful word. Both can
+            miss errors. Slow playback overlaps short sections to keep pitch
+            close. It can blur consonants. Listen at full speed before
+            editing.
+          </p>
+          <p>
+            Use spoken English, 0.62–18 seconds per cue. Very short lines,
+            numbers, stage directions and unsupported characters can be
+            skipped. The language is not detected automatically.
+          </p>
+          <p id="wordTech"></p>
+        </details>
+      </div>
+      <div id="wordFault" role="alert"></div>
+      <button hidden class="soft" id="wordRetry">Try again</button>
+    </dialog>
     <dialog id="about" aria-labelledby="aboutTitle">
       <div class="modalhead">
         <h2 id="aboutTitle">Listen before you export</h2>
@@ -363,28 +533,44 @@
         window, including both timings. Use the pencil to adjust individual
         times. After listening, accept the edit to unlock export.
       </p>
+      <h3>When the timing fits but the words sound wrong</h3>
+      <p>
+        Choose Swapped lines. Open the word review next to the A and B
+        buttons. Play the short recordings and try a swap. You can also use
+        Check words on your own English captions. It listens at B timings, or
+        A if the timing is on hold. Use the original dialogue language.
+      </p>
+      <p>
+        Choose One wrong word and play the second cue. Hear the highlighted
+        phrase at half speed, then type what you heard. The time range is
+        approximate. Once timing is accepted you can save chosen words and
+        swaps in a separate SRT. Changing any timing clears word review
+        choices. The normal SRT and VTT downloads always preserve the original
+        text.
+      </p>
       <h3>What counts as evidence?</h3>
       <p>
-        Reed-48 estimates speech activity every 20 ms. When it cannot support an
-        edit, the coordinator may run Reed-72 on a copy with persistent noise
-        reduced. The player always uses the original recording. Speech overlap
-        measures how well a caption covers the estimated speech. It is twice the
-        estimated speech inside captions divided by all estimated speech plus
-        all caption time. A high value cannot confirm that the words match.
+        Reed-48 estimates speech activity every 20 ms. When it cannot support
+        an edit, the coordinator may run Reed-72 on a copy with persistent
+        noise reduced. The player always uses the original recording. Speech
+        overlap measures how well a caption covers the estimated speech. It is
+        twice the estimated speech inside captions divided by all estimated
+        speech plus all caption time. A high value cannot confirm that the
+        words match.
       </p>
       <p>
-        The aligner compares a shift of up to eight seconds, a clock rate within
-        six percent of real time, and one abrupt cut. The reviewer requires two
-        internal gaps of 210 ms or more and a 52-point contrast in speech
-        activity. For strong speech inside cues (91% or higher), it allows a
-        40-point contrast. It also checks timing, text, weak cues and competing
-        alignments. A hold blocks automatic acceptance. For indistinct pauses,
-        songs, mismatched dialogue or several edits, use a manual subtitle
-        editor.
+        The aligner compares a shift of up to eight seconds, a clock rate
+        within six percent of real time, and one abrupt cut. The reviewer
+        requires two internal gaps of 210 ms or more and a 52-point contrast
+        in speech activity. For strong speech inside cues (91% or higher), it
+        allows a 40-point contrast. It also checks timing, text, weak cues and
+        competing alignments. A hold blocks automatic acceptance. For
+        indistinct pauses, songs, mismatched dialogue or several edits, use a
+        manual subtitle editor.
       </p>
       <p>
-        Use Space to play or pause, A and B to change tracks, and the arrow keys
-        on the timeline to seek. Only your explicit downloads persist.
+        Use Space to play or pause, A and B to change tracks, and the arrow
+        keys on the timeline to seek. Only your explicit downloads persist.
       </p>
     </dialog>
     <dialog id="proof" aria-labelledby="proofTitle">
@@ -392,7 +578,14 @@
         <h2 id="proofTitle">How well does it work?</h2>
         <button data-close aria-label="Close"><i data-lucide="x"></i></button>
       </div>
+      <div class="studyPick" role="group" aria-label="Choose evidence">
+        <button id="timingProof" aria-pressed="true">Timing repair</button
+        ><button id="wordProof" aria-pressed="false">
+          Words &amp; swaps
+        </button>
+      </div>
       <div id="evidence"></div>
+      <div id="wordEvidence" hidden></div>
       <a href="./source.zip" download
         >Inspect the benchmark code and measurements</a
       >

@@ -1,0 +1,230 @@
+{
+  "split": "LibriSpeech dev-clean, 24 measurement readers. Used for development. Counts are lines, including both ends of a proposed exchange.",
+  "model": "3cbba097d939ed463393d0df5a1f92464833559833c5000b2c32e66750dbd05f",
+  "iterations": [
+    {
+      "version": "A",
+      "decision": "Conservative clean threshold",
+      "rule": "2387d4a0cfd3a7fd943dbba4de6b2e6059f04b16201fa87667cfb8c92c4dfa0e",
+      "measurements": {
+        "original": {
+          "n": 384,
+          "flag": 0,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "swap": {
+          "n": 384,
+          "flag": 384,
+          "correct": 270,
+          "proposed": 270,
+          "skip": 0
+        },
+        "noiseSwap": {
+          "n": 384,
+          "flag": 384,
+          "correct": 4,
+          "proposed": 4,
+          "skip": 0
+        },
+        "noise": {
+          "n": 384,
+          "flag": 16,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "splice": {
+          "n": 384,
+          "flag": 323,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        }
+      }
+    },
+    {
+      "version": "B",
+      "decision": "Noisy threshold plus guard band",
+      "rule": "9c392692f92bcbfea57bbb3883404fc42242660c7b8be9bf02ad06bcf9d58055",
+      "measurements": {
+        "original": {
+          "n": 384,
+          "flag": 0,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "swap": {
+          "n": 384,
+          "flag": 384,
+          "correct": 384,
+          "proposed": 384,
+          "skip": 0
+        },
+        "noiseSwap": {
+          "n": 384,
+          "flag": 384,
+          "correct": 302,
+          "proposed": 302,
+          "skip": 0
+        },
+        "noise": {
+          "n": 384,
+          "flag": 16,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "splice": {
+          "n": 384,
+          "flag": 323,
+          "correct": 0,
+          "proposed": 6,
+          "skip": 0
+        },
+        "orphan": {
+          "n": 384,
+          "flag": 384,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "noiseOrphan": {
+          "n": 384,
+          "flag": 384,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        }
+      }
+    },
+    {
+      "version": "C",
+      "decision": "Also require acoustic improvement in both parts of each clip",
+      "rule": "27aeeade333ed18bf7e256b0530834468689c700c6dfd9f7af3acfa39d96bb23",
+      "measurements": {
+        "original": {
+          "n": 384,
+          "flag": 0,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "swap": {
+          "n": 384,
+          "flag": 384,
+          "correct": 384,
+          "proposed": 384,
+          "skip": 0
+        },
+        "noiseSwap": {
+          "n": 384,
+          "flag": 384,
+          "correct": 302,
+          "proposed": 302,
+          "skip": 0
+        },
+        "noise": {
+          "n": 384,
+          "flag": 16,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "splice": {
+          "n": 384,
+          "flag": 323,
+          "correct": 0,
+          "proposed": 2,
+          "skip": 0
+        },
+        "orphan": {
+          "n": 384,
+          "flag": 384,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "noiseOrphan": {
+          "n": 384,
+          "flag": 384,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        }
+      }
+    },
+    {
+      "version": "D",
+      "decision": "Also veto a stronger partial-exchange explanation",
+      "rule": "27aeeade333ed18bf7e256b0530834468689c700c6dfd9f7af3acfa39d96bb23",
+      "measurements": {
+        "original": {
+          "n": 384,
+          "flag": 0,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "swap": {
+          "n": 384,
+          "flag": 384,
+          "correct": 384,
+          "proposed": 384,
+          "skip": 0
+        },
+        "noiseSwap": {
+          "n": 384,
+          "flag": 384,
+          "correct": 302,
+          "proposed": 302,
+          "skip": 0
+        },
+        "noise": {
+          "n": 384,
+          "flag": 16,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "splice": {
+          "n": 384,
+          "flag": 323,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "fragment": {
+          "n": 384,
+          "flag": 246,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 3
+        },
+        "noiseFragment": {
+          "n": 384,
+          "flag": 303,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 3
+        },
+        "orphan": {
+          "n": 384,
+          "flag": 384,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        },
+        "noiseOrphan": {
+          "n": 384,
+          "flag": 384,
+          "correct": 0,
+          "proposed": 0,
+          "skip": 0
+        }
+      }
+    }
+  ]
+}

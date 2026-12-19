@@ -1,0 +1,189 @@
+{
+ "benchmark": {
+  "fragment": {
+   "flag": 77,
+   "n": 128,
+   "score": [
+    -8.728484745260719,
+    -5.496056443217311,
+    -0.7762218388396933,
+    3.483569018203356,
+    4.562749187867478
+   ],
+   "usable": 128
+  },
+  "noise": {
+   "flag": 5,
+   "n": 128,
+   "score": [
+    -13.243264434259912,
+    -11.72626493316192,
+    -7.251147238555082,
+    -2.174157532816665,
+    -1.1891250272471254
+   ],
+   "usable": 128
+  },
+  "noiseFragment": {
+   "flag": 92,
+   "n": 128,
+   "score": [
+    -6.803650643977306,
+    -4.22498574990023,
+    -0.13998831547734336,
+    2.8357889841234294,
+    4.543734377826587
+   ],
+   "usable": 128
+  },
+  "noiseOrphan": {
+   "flag": 128,
+   "n": 128,
+   "score": [
+    1.421644105532327,
+    2.2409571904371908,
+    4.536458898647629,
+    6.352610787164638,
+    7.441519530406422
+   ],
+   "usable": 128
+  },
+  "noiseSwap": {
+   "flag": 128,
+   "n": 128,
+   "score": [
+    1.421644105532327,
+    2.2409571904371908,
+    4.536458898647629,
+    6.352610787164638,
+    7.441519530406422
+   ],
+   "usable": 128
+  },
+  "original": {
+   "flag": 0,
+   "n": 128,
+   "score": [
+    -14.529627475767775,
+    -14.173195526676547,
+    -12.139424655874564,
+    -9.493190617388654,
+    -7.858433303864594
+   ],
+   "usable": 128
+  },
+  "orphan": {
+   "flag": 128,
+   "n": 128,
+   "score": [
+    2.9641564484947556,
+    4.171772966004954,
+    6.233700507415325,
+    7.921507457818898,
+    8.556027400741877
+   ],
+   "usable": 128
+  },
+  "splice": {
+   "flag": 103,
+   "n": 128,
+   "score": [
+    -4.026360562211258,
+    -3.002690497052845,
+    -0.7228846227107565,
+    1.633256521871064,
+    2.3485188037688145
+   ],
+   "usable": 128
+  },
+  "swap": {
+   "flag": 128,
+   "n": 128,
+   "score": [
+    2.9641564484947556,
+    4.171772966004954,
+    6.233700507415325,
+    7.921507457818898,
+    8.556027400741877
+   ],
+   "usable": 128
+  },
+  "word": {
+   "flag": 0,
+   "n": 128,
+   "score": [
+    -13.22989311276367,
+    -12.689782677162158,
+    -10.330718344273867,
+    -6.004179798738471,
+    -4.7511898888061195
+   ],
+   "usable": 128
+  }
+ },
+ "engine": {
+  "challenge.py": "bcf0fcfa5c69a1351d213dcf497daf9a58845a987ffbe71fdeca63c2cb84310c",
+  "compare.mjs": "16398cfc84ffbdbe0b6c7f8e1602c41255eee5a216ba0ad04c96be06fc1233b3",
+  "dot.mjs": "0dbb492aef69a2a336a8b3afe52d06186f45c96326bf542fa266edd9d7915234",
+  "evidence.mjs": "4d835ba6f635476e44ed0c3c5f6ae4d9f473d60360f64014a9833573470ec33e",
+  "phonetics.mjs": "f9b9ec8e8ed46ba20016bdfcb05e586c2549895579c14b998e35d2a680ac5d04",
+  "reader.mjs": "494b0f4a971998110bb1a36f16659c8db902cfb8207c97f908b6bc3b8d085747",
+  "reels.mjs": "4cf81f273ada5b8be4d651a7f9c3dc523b2cc0ce03ad377420d3a135a0550772",
+  "review.mjs": "4e533f383d633ae3aaaf9ef0147c766797b89a05f246fa3f4afc0436534a1e1e",
+  "spot.mjs": "2511c067bd478d6bdf012f6638121d603bbbf6858ae085565df592d82c9f1a7b",
+  "spot_variants.py": "e51763bca888301e01afaaa96ee5b2d80d4617f15664b2248a3301055f97d6ac"
+ },
+ "model": "3cbba097d939ed463393d0df5a1f92464833559833c5000b2c32e66750dbd05f",
+ "partition": "16 fit / 8 threshold, readers in hash order",
+ "pointer": {
+  "calibration": {
+   "center": {
+    "best_unthresholded": 124,
+    "located": 106,
+    "n": 128,
+    "pin": 106
+   },
+   "random": {
+    "best_unthresholded": 127,
+    "located": 106,
+    "n": 128,
+    "pin": 106
+   },
+   "same": {
+    "best_unthresholded": 0,
+    "located": 0,
+    "n": 128,
+    "pin": 2
+   },
+   "wet-center": {
+    "best_unthresholded": 96,
+    "located": 51,
+    "n": 128,
+    "pin": 53
+   },
+   "wet-random": {
+    "best_unthresholded": 96,
+    "located": 58,
+    "n": 128,
+    "pin": 59
+   },
+   "wet-same": {
+    "best_unthresholded": 0,
+    "located": 0,
+    "n": 128,
+    "pin": 8
+   }
+  },
+  "model": "3cbba097d939ed463393d0df5a1f92464833559833c5000b2c32e66750dbd05f",
+  "parity": {
+   "max_difference": 0.0,
+   "tokens": 14064
+  },
+  "partition": "16 readers fit, 8 calibration",
+  "series": "f0fd724e27f607b7ad0659500ff2a68798b94928e9a58d2e050ce403f151d5d9",
+  "training": "unchanged and 7 substitutions per line, both clean and noisy"
+ },
+ "rate": 12.1931323224348,
+ "rule": "27aeeade333ed18bf7e256b0530834468689c700c6dfd9f7af3acfa39d96bb23",
+ "threshold": 0.3810357380754098
+}

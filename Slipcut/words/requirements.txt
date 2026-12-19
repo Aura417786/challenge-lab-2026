@@ -1,0 +1,15 @@
+# Offline browser demo and Node tests do not require Python.
+# Reproduction environment: 64-bit CPython 3.13.15.
+# Install a suitable PyTorch build first. CUDA run used 2.14.1+cu130.
+torch==2.14.1
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+pyarrow==26.0.1
+scikit-learn==1.10.0
+safetensors==0.8.0
+requests==2.34.2
+threadpoolctl==3.8.0
+transformers==4.53.2
+huggingface-hub==0.34.4
+tokenizers==0.21.4

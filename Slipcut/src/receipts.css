@@ -1,0 +1,278 @@
+.studyPick,
+.wControls,
+.wNoise,
+.wResult,
+.wIntro,
+#wLegend,
+#wTrack,
+#wDetail li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studyPick {
+  padding: 5px;
+  background: #121517;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  margin: 18px 0 14px;
+  gap: 4px;
+}
+.studyPick button {
+  flex: 1;
+  background: transparent;
+  color: var(--dim);
+  border: none;
+  min-height: 34px;
+  padding: 4px 7px;
+}
+.studyPick button[aria-pressed="true"] {
+  color: #f3f8f0;
+  background: #353a3c;
+}
+.wControls {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 13px 0;
+}
+.wControls label {
+  margin: 0;
+}
+.wControls select {
+  min-width: 178px;
+  min-height: 34px;
+}
+.wNoise {
+  gap: 0;
+}
+.wNoise button {
+  min-height: 34px;
+  font-size: 13px;
+  color: var(--dim);
+  border-radius: 0 8px 8px 0;
+  background: #151819;
+}
+.wNoise button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.wNoise button[aria-pressed="true"] {
+  color: var(--mint);
+  background: #2e3e29;
+  border-color: #51664a;
+}
+.wResult {
+  gap: 23px;
+  margin: 15px 0 13px;
+}
+#wAmount {
+  display: block;
+  font-size: 37px;
+  letter-spacing: -1.8px;
+  line-height: 1.1;
+  font-weight: 780;
+}
+#wCount {
+  font: 12px var(--mono);
+  margin-top: 5px;
+  color: var(--dim);
+  display: block;
+  white-space: nowrap;
+}
+#wTake {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e2e6e9;
+}
+#wTrial p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+.wSheet {
+  background: #15181a;
+  border-radius: 10px;
+  padding: 14px 17px;
+  border: 1px solid var(--line);
+}
+.wIntro {
+  justify-content: space-between;
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--dim);
+}
+.wIntro b {
+  color: var(--text);
+  font-weight: 620;
+}
+#wGrid {
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  margin: 13px 0 10px;
+  gap: 2px;
+}
+#wGrid button {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  padding: 2px 0;
+  gap: 2px;
+  display: grid;
+  min-width: 0;
+  border: none;
+  background: none;
+  border-radius: 1px;
+}
+#wGrid span {
+  width: 100%;
+  border-radius: 1.5px;
+  display: block;
+  height: 6px;
+}
+#wGrid button[aria-pressed="true"] {
+  outline: 2px solid white;
+  outline-offset: 1px;
+  z-index: 1;
+}
+#wGrid button:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+  z-index: 2;
+}
+#wGrid button:hover {
+  transform: scaleY(1.08);
+  filter: brightness(1.12);
+}
+#wLegend {
+  gap: 7px 15px;
+  flex-wrap: wrap;
+  color: #dce1e6;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#wLegend span:before {
+  content: "";
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  background: var(--tint);
+  border-radius: 2px;
+  margin-right: 6px;
+}
+#wTrack {
+  margin-top: 14px;
+  padding-top: 12px;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#wTrack button {
+  min-height: 31px;
+  min-width: 32px;
+  font-size: 19px;
+  padding: 2px 8px;
+}
+#wTrack #wMiss {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--sky);
+}
+#wReader {
+  color: var(--dim);
+  font-size: 12.5px;
+}
+#wTrial summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 680;
+  min-height: 26px;
+}
+#wDetail summary {
+  margin-top: 12px;
+}
+#wDetail ol {
+  padding: 0;
+  margin: 7px 0;
+}
+#wDetail li {
+  align-items: start;
+  font-size: 12px;
+  line-height: 1.45;
+  border-top: 1px solid #2d3538;
+  padding: 6px 1px;
+  gap: 18px;
+}
+#wDetail li[data-error] {
+  color: #ffab98;
+  font-weight: 680;
+}
+#wDetail li span {
+  color: var(--dim);
+  font: 11px/1.65 var(--mono);
+  flex: none;
+}
+#wTrial {
+  margin-bottom: 10px;
+}
+@media (max-width: 610px) {
+  .wSheet {
+    padding: 12px;
+  }
+  .wResult {
+    gap: 12px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #wMetric {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #wAmount {
+    font-size: 32px;
+  }
+  #wCount {
+    font-size: 11px;
+  }
+  .wControls select,
+  .wNoise button {
+    font-size: 12px;
+    padding: 2px 7px;
+    min-width: 0;
+  }
+  #wTrack {
+    gap: 6px;
+  }
+  #wTrack #wMiss {
+    margin-left: 0;
+  }
+  #wGrid {
+    gap: 1px;
+  }
+  #wGrid span {
+    height: 6px;
+  }
+  .studyPick button {
+    font-size: 12px;
+  }
+  #wDetail li {
+    gap: 8px;
+  }
+}
+@media (max-width: 420px) {
+  #wTrack #wReader {
+    flex: 1;
+  }
+  #wTrack #wMiss {
+    flex: 1 0 100%;
+  }
+  .wNoise button {
+    flex: 1;
+  }
+  .wNoise,
+  .wControls label,
+  .wControls select {
+    width: 100%;
+  }
+}

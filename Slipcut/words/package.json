@@ -1,0 +1,9 @@
+{
+  "name": "slipcut-letter-lab",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "devDependencies": {
+    "wabt": "1.0.39"
+  }
+}

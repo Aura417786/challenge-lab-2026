@@ -1,7 +1,20 @@
 import "./slip.css";
+import "./words.css";
+import "./queue.css";
+import "./receipts.css";
+import { drawWords } from "./receipts.mjs";
+import { batchStudio } from "./queue-ui.mjs";
+import { wordStudio } from "./words-ui.mjs";
+import swapped from "../assets/swapped.srt";
+import hint from "../assets/phone.srt";
 import {
   createIcons,
   ShieldCheck,
+  Layers,
+  ArrowDownUp,
+  ChevronLeft,
+  ChevronRight,
+  SpellCheck,
   ChartNoAxesCombined,
   CircleHelp,
   FolderOpen,
@@ -45,6 +58,11 @@ import { showBenchmarks } from "./proof.mjs";
 
 const icons = {
   ShieldCheck,
+  Layers,
+  ArrowDownUp,
+  ChevronLeft,
+  ChevronRight,
+  SpellCheck,
   ChartNoAxesCombined,
   CircleHelp,
   FolderOpen,
@@ -75,7 +93,7 @@ const $ = (id) => document.getElementById(id);
 const icon = (root = document) =>
   createIcons({ icons, root, attrs: { "aria-hidden": "true" } });
 icon();
-const tracks = { cut, drift, late, aligned, wrong };
+const tracks = { cut, drift, late, aligned, wrong, swapped, hint };
 const txt = (id, value) => ($(id).textContent = value);
 const esc = (value) =>
   String(value)
@@ -115,10 +133,20 @@ for (const b of document.querySelectorAll("[data-close]"))
   b.onclick = () => b.closest("dialog").close();
 listen("help", () => dialog("about"));
 listen("metric", () => dialog("about"));
-listen("showProof", () => {
-  showBenchmarks($("evidence"));
-  dialog("proof");
-});
+function proofs(showWords) {
+  if (!$("evidence").hasChildNodes()) showBenchmarks($("evidence"));
+  if (showWords && !$("wordEvidence").hasChildNodes())
+    drawWords($("wordEvidence"));
+  $("evidence").hidden = showWords;
+  $("wordEvidence").hidden = !showWords;
+  pressed("timingProof", !showWords);
+  pressed("wordProof", showWords);
+  if (!$("proof").open) dialog("proof");
+  $("proof").scrollTop = 0;
+}
+listen("showProof", () => proofs(false));
+listen("timingProof", () => proofs(false));
+listen("wordProof", () => proofs(true));
 listen("open", () => {
   formError("upload", "");
   dialog("files");
@@ -137,7 +165,32 @@ let selected = 0,
   undo = [],
   lastCue = -2;
 let originalInput;
+const words = wordStudio({
+  player,
+  icon,
+  output,
+  locate(i) {
+    audition(project.kind === "hold" ? "A" : "B");
+    showRow(i, true);
+    $("cues")
+      .querySelector('[data-cue="' + i + '"] .cue-text')
+      ?.focus();
+  },
+});
+const batch = batchStudio({
+  player,
+  demo,
+  tracks,
+  output,
+  async edit(input, review) {
+    if (await start(input)) {
+      if (review) words.open();
+      else $("play").focus();
+    }
+  },
+});
 function busy(yes) {
+  $("openBatch").disabled = yes;
   $("desk").setAttribute("aria-busy", yes);
   $("desk").inert = yes || !project;
   $("loading").hidden = !yes;
@@ -196,6 +249,7 @@ async function start(input, interrupt = false, preserve = null) {
       cues,
       duration,
       digest: fingerprintValue,
+      pcm: samples,
       elapsed,
       demo: input.mode !== "custom",
     };
@@ -241,6 +295,8 @@ async function start(input, interrupt = false, preserve = null) {
       Math.min(duration - 50, Math.max(0, proposed[selected].start + 240)),
     );
     announce(labels[project.kind] + ". " + project.reason);
+    if (["swapped", "hint"].includes(input.mode) && !preserve) words.start();
+    return true;
   } catch (e) {
     if (token === serial) {
       fail(e.message);
@@ -252,7 +308,7 @@ async function start(input, interrupt = false, preserve = null) {
 }
 function sample(mode) {
   if (!Object.hasOwn(tracks, mode)) return;
-  start({
+  return start({
     bytes: demo.slice().buffer,
     text: tracks[mode],
     mode,
@@ -307,7 +363,9 @@ function playhead(ms) {
     $("line").classList.toggle("quiet", current < 0);
     txt(
       "onCue",
-      current < 0 ? "Pause" : number(current) + " / " + number(cues.length - 1),
+      current < 0
+        ? "Pause"
+        : number(current) + " / " + number(cues.length - 1),
     );
     lastCue = current;
   }
@@ -322,7 +380,10 @@ function audition(value) {
   pressed("trackA", value === "A");
   pressed("trackB", value === "B");
   $("captionStage").classList.toggle("a", value === "A");
-  txt("onAir", value === "A" ? "Original" : accepted ? "Accepted" : "Proposed");
+  txt(
+    "onAir",
+    value === "A" ? "Original" : accepted ? "Accepted" : "Proposed",
+  );
   lastCue = -2;
   playhead(player.now);
 }
@@ -359,7 +420,10 @@ function showRow(i, scroll = false) {
   player.seek(
     player.bounds
       ? player.bounds[0]
-      : Math.min(cue.start + (player.source ? 0 : 110), project.duration - 50),
+      : Math.min(
+          cue.start + (player.source ? 0 : 110),
+          project.duration - 50,
+        ),
   );
   redraw();
 }
@@ -519,6 +583,7 @@ function render() {
       kind === "hold",
     );
   rowList();
+  words.bind(project, proposed, accepted);
   if (kind === "hold")
     for (const b of $("cues").querySelectorAll(".edit")) b.disabled = true;
   bounds();
@@ -671,7 +736,10 @@ listen("export", () => {
     proposed.length +
       " captions · " +
       clock(project.duration) +
-      " audio · text and timing checks passed. Listen for subtitle meaning before publishing.",
+      " audio. This export keeps the original text. " +
+      (words.summary()?.flag || words.summary()?.pins
+        ? "Open word review to listen and save your text changes separately."
+        : "Check the wording before publishing."),
   );
   dialog("download");
 });
@@ -736,6 +804,29 @@ function audit() {
         "</p></li>",
     )
     .join("");
+  const data = words.summary();
+  if (data) {
+    $("trace").insertAdjacentHTML(
+      "beforeend",
+      '<li class="' +
+        (data.flag || data.pins ? "hold" : "") +
+        '"><strong>Letter check · English</strong><p>' +
+        data.checked +
+        " assessed · " +
+        data.skip +
+        " skipped · " +
+        data.flag +
+        " flagged · " +
+        data.pairs +
+        " suggested pairs · " +
+        data.pins +
+        " word hints. " +
+        data.mode.toUpperCase() +
+        " · " +
+        data.ms +
+        " ms. Timing unchanged.</p></li>",
+    );
+  }
   dialog("audit");
 }
 listen("trail", audit);
@@ -762,6 +853,7 @@ listen("traceSave", () => {
         retries,
         log,
         trials,
+        wordCheck: words.summary(),
         noiseFit,
         filtered,
       },
@@ -772,4 +864,13 @@ listen("traceSave", () => {
   );
 });
 document.fonts.ready.then(redraw);
-sample("cut");
+sample(
+  location.hash === "#swap"
+    ? "swapped"
+    : location.hash === "#word"
+      ? "hint"
+      : "cut",
+).then((ok) => {
+  if (ok && location.hash === "#queue") batch.open(true);
+  if (ok && ["#evidence", "#exception"].includes(location.hash)) proofs(true);
+});

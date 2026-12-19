@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.wav binary
+*.slp binary
+# Keep the exact bytes in the acoustic experiment, including its provenance.
+words/** -text
